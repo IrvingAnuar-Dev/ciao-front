@@ -121,16 +121,6 @@ $angular-dark-theme: mat.define-dark-theme((
   @import "theme_dark";
 }
 
-@font-face {
-  font-family: 'Noto';
-  src: url('../../assets/fonts/NotoSans-Regular.ttf');
-}
-
-@font-face {
-  font-family: 'NotoBold';
-  src: url('../../assets/fonts/NotoSans-ExtraBold.ttf');
-}
-
 * {
   box-sizing: border-box;
   font-family: Poppins, sans-serif;
