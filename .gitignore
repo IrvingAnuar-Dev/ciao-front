@@ -41,7 +41,7 @@ testem.log
 .DS_Store
 Thumbs.db
 
-./src/assets/scsss/_material.scss
+./src/assets/scss/_material.scss
 
 ./src/environments/environment.prod.ts
 ./src/environments/environment.ts
