@@ -1,0 +1,147 @@
+@use '@angular/material'as mat;
+
+@include mat.all-component-typographies();
+@include mat.core();
+
+// Generate your theme here: http://mcg.mbitson.com/
+// Theme Colors Variables 500
+// Main Colors //
+$primary: #7a2b46;
+$accent: #fb9678;
+$warn: #e46a76;
+
+$contrast: (
+        50 : #000000,
+        100 : #000000,
+        200 : #000000,
+        300 : #ffffff,
+        400 : #ffffff,
+        500 : #ffffff,
+        600 : #ffffff,
+        700 : #ffffff,
+        800 : #ffffff,
+        900 : #ffffff,
+        A100 : #000000,
+        A200 : #000000,
+        A400 : #ffffff,
+        A700 : #ffffff,
+);
+
+$theme-primary: (
+        50 : #efe6e9,
+        100 : #d7bfc8,
+        200 : #bd95a3,
+        300 : #a26b7e,
+        400 : #8e4b62,
+        500 : #7a2b46,
+        600 : #72263f,
+        700 : #672037,
+        800 : #5d1a2f,
+        900 : #4a1020,
+        A100 : #ff84a1,
+        A200 : #ff517a,
+        A400 : #ff1e53,
+        A700 : #ff043f,
+        contrast: $contrast
+);
+
+$theme-accent: (
+        50 : #fff2ef,
+        100 : #fee0d7,
+        200 : #fdcbbc,
+        300 : #fcb6a1,
+        400 : #fca68c,
+        500 : #fb9678,
+        600 : #fa8e70,
+        700 : #fa8365,
+        800 : #f9795b,
+        900 : #f86848,
+        A100 : #ffffff,
+        A200 : #ffffff,
+        A400 : #ffece8,
+        A700 : #ffd7cf,
+        contrast: $contrast
+);
+
+$theme-warn: (
+        50 : #fcedef,
+        100 : #f7d2d6,
+        200 : #f2b5bb,
+        300 : #ec979f,
+        400 : #e8808b,
+        500 : #e46a76,
+        600 : #e1626e,
+        700: #5d363a,
+        800 : #d94d59,
+        900 : #d13c46,
+        A100 : #ffffff,
+        A200 : #ffebed,
+        A400 : #ffb8bd,
+        A700 : #ff9fa5,
+        contrast: $contrast
+);
+
+$theme-angular-theme: mat.define-light-theme((
+        color: (
+                primary: mat.define-palette($theme-primary),
+                accent: mat.define-palette($theme-accent),
+                warn: mat.define-palette($theme-warn),
+        ),
+        typography: mat.define-typography-config(
+                $font-family: "Poppins, sans-serif",
+        ),
+        density: -2
+));
+
+// Density Components Style Small
+@include mat.table-density(-4);
+@include mat.form-field-density(-5);
+@include mat.checkbox-density(-3);
+@include mat.button-density(-2);
+@include mat.icon-button-density(-5);
+@include mat.radio-density(-3);
+
+@include mat.all-component-themes($theme-angular-theme);
+
+//// theme dark
+$angular-dark-theme: mat.define-dark-theme((
+        color: (
+                primary: mat.define-palette($theme-primary, 500, 100, 700),
+                accent: mat.define-palette($theme-accent, A200, A100, A400),
+                warn: mat.define-palette($theme-warn),
+        ),
+        typography: mat.define-typography-config(
+                $font-family: "Poppins, sans-serif",
+        ),
+        density: -2
+));
+
+.dark-theme {
+  @include mat.all-component-colors($angular-dark-theme);
+  @import "theme_dark";
+}
+
+@font-face {
+  font-family: 'Noto';
+  src: url('../../assets/fonts/NotoSans-Regular.ttf');
+}
+
+@font-face {
+  font-family: 'NotoBold';
+  src: url('../../assets/fonts/NotoSans-ExtraBold.ttf');
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Poppins, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}

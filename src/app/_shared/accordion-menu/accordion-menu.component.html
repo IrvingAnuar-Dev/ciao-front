@@ -1,0 +1,27 @@
+<nav class="hs-accordion-group p-2 w-full flex flex-col flex-wrap" data-hs-accordion-always-open>
+    <ul class="space-y-1.5">
+        <li *ngFor="let item of menuItems">
+            <a *ngIf="!item.items" [routerLink]="item.routerLink"
+               [routerLinkActive]="routerActivate" [routerLinkActiveOptions]="{ exact: true }"
+               class="flex items-center gap-x-3.5 p-2 bg-item text-sm rounded-lg">
+                <i *ngIf="item.icon" [ngClass]="item.icon"></i>
+                {{ item.label }}
+            </a>
+
+            <div *ngIf="item.items" class="hs-accordion">
+                <button type="button"
+                        class="hs-accordion-toggle bg-item w-full text-start flex items-center gap-x-3.5 p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100">
+                    <i *ngIf="item.icon" [ngClass]="item.icon"></i>
+                    {{ item.label }}
+                    <i class="hs-accordion-active:block ms-auto hidden size-4 text-gray-600 group-hover:text-gray-500 fas fa-chevron-up"></i>
+                    <i class="hs-accordion-active:hidden ms-auto block size-4 text-gray-600 group-hover:text-gray-500 fas fa-chevron-down"></i>
+                </button>
+
+
+                <div class="hs-accordion-content w-full overflow-hidden transition-[height] duration-300 hidden">
+                    <app-accordion-menu [menuItems]="item.items"></app-accordion-menu>
+                </div>
+            </div>
+        </li>
+    </ul>
+</nav>
