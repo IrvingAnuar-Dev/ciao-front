@@ -2,11 +2,12 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { ThemeService } from './theme.service';
+import { MatIconAnchor } from '@angular/material/button';
 
 @Component({
   selector: 'theme-toggle',
   standalone: true,
-  imports: [CommonModule],
+  imports: [ CommonModule, MatIconAnchor ],
   templateUrl: './theme-toggle.component.html'
 })
 export class ThemeToggleComponent implements OnInit, OnDestroy {
