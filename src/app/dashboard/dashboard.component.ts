@@ -1,17 +1,17 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MaterialModule } from '../material.module';
-import { ThemeToggleComponent } from '../_shared/theme-toggle';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { map, Observable, shareReplay, Subject } from 'rxjs';
 import { BreakpointObserver, Breakpoints, BreakpointState } from '@angular/cdk/layout';
 import { AccordionMenuComponent, MenuItem } from '../_shared/accordion-menu/accordion-menu.component';
 import { Menu } from './menu';
+import { ThemeToggleComponent } from '../_shared/toggle-theme/theme-toggle.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [ CommonModule, MaterialModule, ThemeToggleComponent, RouterLink, RouterOutlet, AccordionMenuComponent ],
+  imports: [ CommonModule, MaterialModule, RouterLink, RouterOutlet, AccordionMenuComponent, ThemeToggleComponent ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })

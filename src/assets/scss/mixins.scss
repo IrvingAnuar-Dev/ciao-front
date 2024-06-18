@@ -43,9 +43,9 @@ $color-value in $color-array {
     color: $color-value !important;
   }
 
-  .bg-#{$color-name} {
-    background-color: $color-value !important;
-  }
+  //.bg-#{$color-name} {
+  //  background-color: $color-value !important;
+  //}
 
   .color-#{$color-name} {
     color: $color-value !important;

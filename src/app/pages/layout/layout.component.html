@@ -1,0 +1,63 @@
+<div class="grid grid-cols-12 gap-4 my-3">
+    <div class="col-span-5">
+        <div class="w-full max-w-md p-4 bg-white border border-gray-200 rounded-lg shadow sm:p-8 dark:bg-gray-800 dark:border-gray-700">
+            <div class="flex items-center justify-between p-3">
+                <h5 class="text-lg font-bold leading-none text-gray-900 dark:text-white">Alumnos Nuevos</h5>
+            </div>
+            <div class="flow-root p-3">
+                <ul role="list" class="divide-y divide-gray-200 dark:divide-gray-700">
+                    @for (item of lastStudents; track item) {
+                        <li class="py-3 sm:py-4">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <img class="w-8 h-8 rounded-full" src="https://avatar.iran.liara.run/public/boy" alt="Neil image">
+                                </div>
+                                <div class="flex-1 min-w-0 ms-4">
+                                    <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
+                                        Neil Sims
+                                    </p>
+                                    <p class="text-sm text-gray-500 truncate dark:text-gray-400">
+                                        emailarwindster.com
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-span-7">
+        <div class="overflow-x-scroll-50">
+            <div class="w-full p-4 bg-white border border-gray-200 rounded-lg shadow sm:p-8 dark:bg-gray-800 dark:border-gray-700">
+                <div class="flex items-center justify-between p-3">
+                    <h5 class="text-lg font-bold leading-none text-gray-900 dark:text-white">Recordatorios</h5>
+                </div>
+                <div class="flow-root p-3">
+                    <ul role="list" class="divide-y divide-gray-200 dark:divide-gray-700">
+                        @for (item of notes; track item) {
+                            <li class="py-3 sm:py-4">
+                                <h5 class="mb-2 text-base font-bold tracking-tight text-gray-900 dark:text-white">
+                                    Noteworthy technology acquisitions 2021</h5>
+                                <p class="font-normal text-gray-700 dark:text-gray-400">
+                                    Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse
+                                    chronological order.
+                                </p>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-span-12">
+        <div class="flex justify-center mt-3">
+            <div class="w-7/12 bg-white rounded-lg shadow dark:bg-gray-800 p-4 md:p-6">
+                <div id="column-chart"></div>
+            </div>
+        </div>
+    </div>
+</div>
+

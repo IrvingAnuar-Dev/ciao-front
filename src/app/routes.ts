@@ -28,7 +28,41 @@ export const routes: Routes = [
         path: 'layout', canActivate: [ authGuard ],
         loadComponent: () => import('./dashboard/dashboard.component').then(m => m.DashboardComponent),
         children: [
-
+            {
+                path: 'dashboard',
+                loadComponent: () => import('./pages/layout/layout.component')
+                .then(m => m.LayoutComponent),
+            },
+            {
+                path: 'students',
+                loadComponent: () => import('./pages/students/students.component')
+                .then(m => m.StudentsComponent)
+            },
+            {
+                path: 'teachers',
+                loadComponent: () => import('./pages/teachers/teachers.component')
+                .then(m => m.TeachersComponent)
+            },
+            {
+                path: 'payments',
+                loadComponent: () => import('./pages/groups/groups.component')
+                .then(m => m.GroupsComponent),
+            },
+            {
+                path: 'classes',
+                loadComponent: () => import('./pages/groups/groups.component')
+                .then(m => m.GroupsComponent),
+            },
+            {
+                path: 'documents',
+                loadComponent: () => import('./pages/registration/documents/documents.component')
+                .then(m => m.DocumentsComponent),
+            },
+            {
+                path: 'qualifications',
+                loadComponent: () => import('./pages/qualifications/qualifications.component')
+                .then(m => m.QualificationsComponent),
+            },
         ],
     },
 

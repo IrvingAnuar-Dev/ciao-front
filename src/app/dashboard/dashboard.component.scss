@@ -1,15 +1,17 @@
 .main-page {
   padding: 16px 16px 16px 16px;
-  max-height: calc(100vh - 30px);
+  //max-height: calc(100vh - 30px);
   overflow-y: auto;
-  height: calc(100vh - 40px);
+  height: 100vh;
+  //height: calc(100vh - 40px);
 }
 
 mat-drawer {
   position: fixed;
-  top: 40px;
+  //top: 40px;
   padding: 15px;
   text-align: center;
+  background-color: #00DD58;
 }
 
 @media (min-width: 768px) {
@@ -20,7 +22,7 @@ mat-drawer {
 
 @media (min-width: 1024px) {
   mat-drawer {
-    width: 350px; /* Ancho para pantallas grandes (lg) */
+    width: 250px; /* Ancho para pantallas grandes (lg) */
   }
 }
 
@@ -28,4 +30,8 @@ mat-drawer {
   mat-drawer {
     width: 50%; /* Ancho para pantallas pequeñas (sm) */
   }
+}
+
+.menu-spacer {
+  flex: 1 1 auto;
 }

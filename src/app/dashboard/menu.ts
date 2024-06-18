@@ -1,58 +1,37 @@
 export const Menu = [
     {
         label: 'Dashboard',
-        icon: 'fa-solid fa-chalkboard-teacher',
-        routerLink: [ '/layout' ],
+        icon: 'fa-solid fa-chalkboard',
+        routerLink: [ '/layout/dashboard' ],
     },
     {
-        label: 'Teachers',
-        icon: 'fa-solid fa-chalkboard-teacher',
-        routerLink: [ '/layout/teacher' ],
-    },
-    {
-        label: 'Subjects',
-        icon: 'fa-solid fa-book-open',
-        routerLink: [ '/layout/subjects' ],
-    },
-    {
-        label: 'Classes',
-        icon: 'fa-solid fa-school',
-        routerLink: [ '/layout/classes' ],
-    },
-    {
-        label: 'Parents',
-        icon: 'fa-solid fa-users',
-        routerLink: [ '/layout/parents' ],
-    },
-    {
-        label: 'Students',
+        label: 'Alumnos',
         icon: 'fa-solid fa-user-graduate',
         routerLink: [ '/layout/students' ],
     },
     {
-        label: 'Roles',
+        label: 'Maestros',
+        icon: 'fa-solid fa-chalkboard-teacher',
+        routerLink: [ '/layout/teachers' ],
+    },
+    {
+        label: 'Pagos',
+        icon: 'fa-solid fa-money-bill-wave',
+        routerLink: [ '/layout/payments' ],
+    },
+    {
+        label: 'Grupos',
+        icon: 'fa-solid fa-users',
+        routerLink: [ '/layout/classes' ],
+    },
+    {
+        label: 'Documentos',
+        icon: 'fa-solid fa-file-alt',
+        routerLink: [ '/layout/documents' ],
+    },
+    {
+        label: 'Calificaciones',
         icon: 'fa-solid fa-user-tag',
-        routerLink: [ '/layout/roles' ],
-    },
-    {
-        label: 'Library',
-        icon: 'fa-solid fa-book',
-        items: [
-            {
-                label: 'Buscar',
-                icon: 'fa-solid fa-search',
-                routerLink: [ '/layout/library' ],
-            },
-            {
-                label: 'Prestamos',
-                icon: 'fa-solid fa-hand-holding',
-                routerLink: [ '/layout/loans-book' ],
-            },
-        ]
-    },
-    {
-        label: 'Settings',
-        icon: 'fa-solid fa-cog',
-        routerLink: [ '/layout/settings' ],
+        routerLink: [ '/layout/qualifications' ],
     },
 ];

@@ -1,27 +1,23 @@
-<mat-toolbar color="primary">
-    <button mat-icon-button [disableRipple]="true"
-            (click)="toggleSidenav()">
-        <i class="fa-solid fa-bars"></i>
-    </button>
-
-    <span>My App</span>
-    <div class="flex-auto"></div>
-
-    <toggle-theme/>
-
-    <a mat-icon-button routerLink="/auth">
-        <i class="fa-solid fa-right-to-bracket"></i>
-    </a>
-
-</mat-toolbar>
-
 <mat-drawer-container autosize>
     <mat-drawer #drawer [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
-                [mode]="(isHandset$ | async) ? 'over' : 'side'" [opened]="!(isHandset$ | async) && isSidenavOpened">
+                [mode]="(isHandset$ | async) ? 'over' : 'side'" [opened]="!(isHandset$ | async)">
 
-        <app-accordion-menu [menuItems]="menuItems"></app-accordion-menu>
+        <div class="flex flex-col h-full">
+            <app-accordion-menu [menuItems]="menuItems"></app-accordion-menu>
 
-        <!-- End Sidebar -->
+            <div class="flex-grow"></div>
+
+            <div class="flex justify-center items-center">
+                <div class="mb-3">
+                    <theme-toggle/>
+                </div>
+                <div class="mb-3">
+                    <a mat-icon-button routerLink="/auth">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
     </mat-drawer>
 
     <mat-drawer-content>
