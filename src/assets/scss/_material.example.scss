@@ -6,8 +6,8 @@
 // Generate your theme here: http://mcg.mbitson.com/
 // Theme Colors Variables 500
 // Main Colors //
-$primary: #7a2b46;
-$accent: #fb9678;
+$primary: #00dd58;
+$accent: #70ffaa;
 $warn: #e46a76;
 
 $contrast: (
@@ -28,38 +28,38 @@ $contrast: (
 );
 
 $theme-primary: (
-        50 : #efe6e9,
-        100 : #d7bfc8,
-        200 : #bd95a3,
-        300 : #a26b7e,
-        400 : #8e4b62,
-        500 : #7a2b46,
-        600 : #72263f,
-        700 : #672037,
-        800 : #5d1a2f,
-        900 : #4a1020,
-        A100 : #ff84a1,
-        A200 : #ff517a,
-        A400 : #ff1e53,
-        A700 : #ff043f,
+        50 : #e0fbeb,
+        100 : #b3f5cd,
+        200 : #80eeac,
+        300 : #4de78a,
+        400 : #26e271,
+        500 : #00dd58,
+        600 : #00d950,
+        700 : #00d447,
+        800 : #00cf3d,
+        900 : #00c72d,
+        A100 : #effff1,
+        A200 : #bcffc6,
+        A400 : #89ff9b,
+        A700 : #6fff86,
         contrast: $contrast
 );
 
 $theme-accent: (
-        50 : #fff2ef,
-        100 : #fee0d7,
-        200 : #fdcbbc,
-        300 : #fcb6a1,
-        400 : #fca68c,
-        500 : #fb9678,
-        600 : #fa8e70,
-        700 : #fa8365,
-        800 : #f9795b,
-        900 : #f86848,
+        50 : #eefff5,
+        100 : #d4ffe6,
+        200 : #b8ffd5,
+        300 : #9bffc4,
+        400 : #85ffb7,
+        500 : #70ffaa,
+        600 : #68ffa3,
+        700 : #5dff99,
+        800 : #53ff90,
+        900 : #41ff7f,
         A100 : #ffffff,
         A200 : #ffffff,
-        A400 : #ffece8,
-        A700 : #ffd7cf,
+        A400 : #e9fff0,
+        A700 : #cfffde,
         contrast: $contrast
 );
 
