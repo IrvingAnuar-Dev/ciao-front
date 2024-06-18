@@ -63,6 +63,11 @@ export const routes: Routes = [
                 loadComponent: () => import('./pages/qualifications/qualifications.component')
                 .then(m => m.QualificationsComponent),
             },
+            {
+                path: 'profile',
+                loadComponent: () => import('./pages/general-information/general-information.component')
+                .then(m => m.GeneralInformationComponent),
+            },
         ],
     },
 

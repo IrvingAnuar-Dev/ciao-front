@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { studentsMockup } from './students.mockup';
 
 @Component({
   selector: 'app-students',
@@ -7,6 +8,10 @@ import { Component } from '@angular/core';
   templateUrl: './students.component.html',
   styleUrl: './students.component.scss'
 })
-export class StudentsComponent {
+export class StudentsComponent implements OnInit {
+  students: any[] = studentsMockup;
+
+  ngOnInit(): void {
+  }
 
 }

@@ -7,6 +7,7 @@ import { BreakpointObserver, Breakpoints, BreakpointState } from '@angular/cdk/l
 import { AccordionMenuComponent, MenuItem } from '../_shared/accordion-menu/accordion-menu.component';
 import { Menu } from './menu';
 import { ThemeToggleComponent } from '../_shared/toggle-theme/theme-toggle.component';
+import { LogoutService } from '@services';
 
 @Component({
   selector: 'app-dashboard',
@@ -28,6 +29,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   constructor(
           public breakpointObserver: BreakpointObserver,
+          public logoutService: LogoutService
   ) { }
 
   ngOnInit(): void {

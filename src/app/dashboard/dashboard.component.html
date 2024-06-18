@@ -12,8 +12,15 @@
                     <theme-toggle/>
                 </div>
                 <div class="mb-3">
-                    <a mat-icon-button routerLink="/auth">
+                    <a mat-icon-button (click)="logoutService.execute()"
+                       matTooltip="Salir" matTooltipPosition="above">
                         <i class="fa-solid fa-right-to-bracket"></i>
+                    </a>
+                </div>
+                <div class="mb-3">
+                    <a mat-icon-button routerLink="/layout/profile"
+                       matTooltip="Perfil" matTooltipPosition="above">
+                        <i class="fa-solid fa-id-badge"></i>
                     </a>
                 </div>
             </div>
