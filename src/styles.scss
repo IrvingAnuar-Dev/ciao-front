@@ -28,3 +28,35 @@
   background-color: transparent !important;
   box-shadow: none !important;
 }
+
+.mat-mdc-menu-content {
+  padding: 0 0 !important;
+}
+
+.mat-mdc-menu-panel {
+  background-color: transparent !important;
+}
+
+.mat-elevation-z8, .mat-mdc-elevation-specific.mat-elevation-z8 {
+  box-shadow: none !important;
+}
+
+.mat-mdc-dialog-container .mat-mdc-dialog-content {
+  padding: 0 !important;
+}
+
+.mdc-dialog .mdc-dialog__content {
+  padding: 0 !important;
+}
+
+.mdc-dialog__title {
+  margin: 0 !important;
+}
+
+.mdc-dialog__title::before {
+  height: 10px !important;
+}
+
+.cdk-global-scrollblock {
+  overflow-y: auto !important;
+}
