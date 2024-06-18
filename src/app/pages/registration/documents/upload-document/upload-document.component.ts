@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { BtnColorDirective } from '../../../../_core/directives/btn-color.directive';
 import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
 import { UploadFileComponent } from '../../../../_shared/upload-file/upload-file.component';
@@ -14,7 +14,7 @@ import { UploadFileComponent } from '../../../../_shared/upload-file/upload-file
   templateUrl: './upload-document.component.html',
   styleUrl: './upload-document.component.scss'
 })
-export class UploadDocumentComponent {
+export class UploadDocumentComponent implements OnInit {
   @Input() dialogData: any;
 
   constructor(

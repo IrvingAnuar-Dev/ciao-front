@@ -48,39 +48,43 @@
                 </thead>
 
                 <tbody class="divide-y divide-gray-200 dark:divide-gray-100">
-                    @for (document of groups | filter : searchText; track document) {
+                    @for (group of groups | filter : searchText; track group) {
                         <tr>
-                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ document.id }}</td>
-                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ document.nombre }}</td>
-                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ document.alumnos }}</td>
+                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ group.id }}</td>
+                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ group.nombre }}</td>
+                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ group.alumnos }}</td>
                             <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">
                                 <button type="button" [matMenuTriggerFor]="menu" btn-color color="primary"
-                                        [raised]="true">
+                                        [raised]="true" (click)="setItem(group)">
                                     <i class="fa-solid fa-ellipsis-vertical"></i>
                                 </button>
 
                                 <mat-menu #menu="matMenu">
                                     <ul class="py-2 dark:bg-dark-theme" aria-labelledby="dropdownButton">
                                         <li>
-                                            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">
+                                            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+                                               (click)="actionGroup(actions.add)">
                                                 <i class="fa-solid fa-plus me-2"></i>
                                                 Agregar
                                             </a>
                                         </li>
                                         <li>
-                                            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">
+                                            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+                                               (click)="actionGroup(actions.edit)">
                                                 <i class="fa-solid fa-pen-to-square"></i>
                                                 Editar
                                             </a>
                                         </li>
                                         <li>
-                                            <a class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">
+                                            <a class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+                                               (click)="deleteItem()">
                                                 <i class="fa-solid fa-trash"></i>
                                                 Eliminar
                                             </a>
                                         </li>
                                         <li>
-                                            <a class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">
+                                            <a class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+                                               (click)="viewStudents()">
                                                 <i class="fa-solid fa-users"></i>
                                                 Ver Estudiantes
                                             </a>

@@ -8,9 +8,10 @@ import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { ActionStudentComponent } from './action-student/action-student.component';
 import { TableActions } from '../../_shared/table/TableActions';
-import { MatDialogConfig } from '@angular/material/dialog';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Utils } from '../../_core/utils/Utils';
 import { DialogService } from '../../_shared/modal/dialog.service';
+import { Modal } from '../../_core/utils/Modal';
 
 @Component({
   selector: 'app-students',
@@ -29,11 +30,16 @@ import { DialogService } from '../../_shared/modal/dialog.service';
 })
 export class StudentsComponent implements OnInit {
   students: any[] = studentsMockup;
+  selectItem: any;
+
   searchText: string;
   viewTable: boolean = true;
+  actions = TableActions;
 
-  constructor(private dialogService: DialogService) {
-  }
+  constructor(
+          private dialogService: DialogService,
+          public dialog: MatDialog
+  ) { }
 
   ngOnInit(): void {
   }
@@ -42,9 +48,13 @@ export class StudentsComponent implements OnInit {
     this.viewTable = type === 'table';
   }
 
-  actionUser(action: string, item = undefined): void {
-    if (action === TableActions.edit && item === undefined) return;
-    const title: string = action === TableActions.add ? 'Nuevo Usuario':'Editar Usuario ' + item.name;
+  setItem(item): void {
+    this.selectItem = item;
+  }
+
+  actionUser(action: string): void {
+    if (action === TableActions.edit && this.selectItem === undefined) return;
+    const title: string = action === TableActions.add ? 'Nuevo Usuario':'Editar Usuario ' + this.selectItem.name;
 
     const config: MatDialogConfig<any> = {
       width: '50%',
@@ -53,7 +63,7 @@ export class StudentsComponent implements OnInit {
         title: title,
         dialogData: {
           action: action,
-          item: item
+          item: this.selectItem
         }
       }
     };
@@ -62,13 +72,33 @@ export class StudentsComponent implements OnInit {
     dialogRef.afterClosed().subscribe(result => {
       if (Utils.isObject(result)) {
         if (result.status) {
-          // if (action === this.actions.add) {
-          //   this.students.push(result.data);
-          // } else {
-          //   this.tableDynamic.updateItem(result.data);
-          // }
+          if (action === this.actions.add) {
+            this.students.push(result.data);
+          } else {
 
+          }
         }
+      }
+    });
+  }
+
+  deleteItem(): void {
+    const item = this.selectItem;
+    console.log(item);
+    Modal.confirmationDialog(this.dialog, {
+      title: '¿Estás seguro?',
+      message: 'Esto realizará una acción irreversible.',
+    }).afterClosed().subscribe((result: boolean) => {
+      if (result) {
+        // this.userService.delete(id).subscribe({
+        //   next: () => {
+        //     console.log('User deleted successfully');
+        //     // Actualizar la lista de usuarios después de eliminar
+        //
+        //   },
+        //   complete: () => { },
+        //   error: (  ) => { }
+        // });
       }
     });
   }

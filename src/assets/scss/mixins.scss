@@ -83,47 +83,6 @@ $color-value in $color-array {
   }
 }
 
-
-// Margins & Paddings //
-
-$max: 70;
-$offset: 4;
-$unit: "px"; // Feel free to change the unit.
-
-@mixin list-loop($className, $styleName) {
-  $i: 0;
-
-  @while $i <=$max {
-    #{$className + $i} {
-      #{$styleName}: #{$i + $unit} !important;
-    }
-
-    $i: $i+$offset;
-  }
-}
-
-// Margins //
-@include list-loop(".mt-", "margin-top");
-@include list-loop(".m-", "margin");
-@include list-loop(".mb-", "margin-bottom");
-@include list-loop(".ml-", "margin-left");
-@include list-loop(".mr-", "margin-right");
-@include list-loop(".ltr .ms-", "margin-left");
-@include list-loop(".ltr .me-", "margin-right");
-@include list-loop(".rtl .ms-", "margin-right");
-@include list-loop(".rtl .me-", "margin-left");
-
-// Paddings //
-@include list-loop(".pt-", "padding-top");
-@include list-loop(".p-", "padding");
-@include list-loop(".pb-", "padding-bottom");
-@include list-loop(".pl-", "padding-left");
-@include list-loop(".pr-", "padding-right");
-@include list-loop(".ltr .ps-", "padding-left");
-@include list-loop(".ltr .pe-", "padding-right");
-@include list-loop(".rtl .pe-", "padding-left");
-@include list-loop(".rtl .ps-", "padding-right");
-
 @mixin overflow-x-scroll($height) {
   .overflow-x-scroll-#{$height} {
     max-height: #{$height + "vh"};
@@ -146,43 +105,6 @@ $unit: "px"; // Feel free to change the unit.
 @include overflow-x-scroll(75);
 @include overflow-x-scroll(80);
 @include overflow-x-scroll(85);
-
-$fff: 10;
-@while $fff <= 1000 {
-  .navbar-container-#{$fff} {
-    width: 1px * $fff
-  }
-
-  $fff: $fff+1;
-}
-
-// Font Sizes //
-$f: 10;
-@while $f <= 80 {
-  .fs-#{$f} {
-    font-size: 1px * $f;
-  }
-
-  $f: $f+1;
-}
-
-$ggg: 5;
-@while $ggg <= 100 {
-  .gap-#{$ggg} {
-    gap: 1px * $ggg !important;
-  }
-
-  $ggg: $ggg+1;
-}
-
-$cg: 5;
-@while $cg <= 100 {
-  .column-gap-#{$cg} {
-    column-gap: 1px * $cg !important;
-  }
-
-  $cg: $cg+1;
-}
 
 // Widths //
 $w: 10;
