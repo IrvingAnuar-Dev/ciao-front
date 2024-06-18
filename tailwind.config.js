@@ -23,6 +23,7 @@ module.exports = {
                     '900':'#07602d',
                     '950':'#003717',
                 },
+                'dark-theme': '#424242',
             }
         },
         fontFamily:{

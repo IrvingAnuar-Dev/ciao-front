@@ -8,11 +8,12 @@ import { AccordionMenuComponent, MenuItem } from '../_shared/accordion-menu/acco
 import { Menu } from './menu';
 import { ThemeToggleComponent } from '../_shared/toggle-theme/theme-toggle.component';
 import { LogoutService } from '@services';
+import { UserDataComponent } from './user-data/user-data.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [ CommonModule, MaterialModule, RouterLink, RouterOutlet, AccordionMenuComponent, ThemeToggleComponent ],
+    imports: [ CommonModule, MaterialModule, RouterLink, RouterOutlet, AccordionMenuComponent, ThemeToggleComponent, UserDataComponent ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })

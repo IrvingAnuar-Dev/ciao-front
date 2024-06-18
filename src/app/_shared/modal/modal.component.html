@@ -1,4 +1,4 @@
-<div mat-dialog-title class="w-full bg-white dark:bg-gray-800">
+<div mat-dialog-title class="w-full bg-white dark:bg-dark-theme">
     <div class="flex justify-between items-center">
         <h5 class="inline-flex items-center text-sm font-semibold text-gray-500 uppercase dark:text-gray-400">
             <i [class]="dialogData.icon" class="mr-2" *ngIf="dialogData.icon"></i>
@@ -13,7 +13,7 @@
 </div>
 
 <mat-dialog-content>
-    <div class="w-full p-4 bg-white dark:bg-gray-800">
+    <div class="w-full p-4 bg-white dark:bg-dark-theme">
         <ng-container renderComponent
                       [component]="dialogData.component"
                       [dialogData]="dialogData.dialogData">

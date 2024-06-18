@@ -1,1 +1,74 @@
-<p>teachers works!</p>
+<div class="w-full p-6">
+    <div class="mb-4">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Maestros</h2>
+    </div>
+
+    <div class="grid grid-cols-12 gap-4 my-3">
+        <div class="col-span-7">
+            <input type="text" placeholder="Search..."
+                   class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-100 dark:text-white">
+        </div>
+
+        <div class="col-span-5">
+            <div class="flex justify-end items-center">
+                <div class="flex space-x-2">
+                    <button class="p-2 rounded-md"
+                            [ngClass]="{'bg-primary-200 text-dark': viewTable, 'bg-gray-200 dark:bg-dark-theme': !viewTable, }"
+                            (click)="changeView('table')">
+                        <i class="fa-solid fa-list"></i>
+                    </button>
+                    <button class="p-2 rounded-md "
+                            [ngClass]="{'bg-primary-200 text-dark': !viewTable, 'bg-gray-200 dark:bg-dark-theme': viewTable }"
+                            (click)="changeView('grid')">
+                        <i class="fa-solid fa-border-all"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overflow-x-scroll-80">
+        <table class="min-w-full bg-white dark:bg-dark-theme">
+            <thead>
+            <tr>
+                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                    ID
+                </th>
+                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                    Nombre
+                </th>
+                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                    Cedula
+                </th>
+                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                    Nacimiento
+                </th>
+                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                    Avatar
+                </th>
+                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                    Opciones
+                </th>
+            </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-100">
+                @for (document of students; track document) {
+                    <tr>
+                        <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">{{ document.id }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">{{ document.name }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">{{ document.cedula }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">{{ document.birthday }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">
+                            <img class="w-16 h-16 rounded-full" src="https://avatar.iran.liara.run/public/boy"
+                                 alt="Profile photo">
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">
+                            ...
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

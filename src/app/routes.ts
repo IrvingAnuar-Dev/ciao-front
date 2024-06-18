@@ -5,7 +5,7 @@ import { authGuard } from './_core/guards/auth.guard';
 export const routes: Routes = [
     { path: '', redirectTo: 'auth', pathMatch: 'full' },
     {
-        canActivate: [ loggedGuard ], path: 'auth', children: [
+        canActivate: [  ], path: 'auth', children: [
             {
                 path: '',
                 loadComponent: () => import('./auth/login/login.component')
@@ -25,7 +25,7 @@ export const routes: Routes = [
     },
 
     {
-        path: 'layout', canActivate: [ authGuard ],
+        path: 'layout', canActivate: [  ],
         loadComponent: () => import('./dashboard/dashboard.component').then(m => m.DashboardComponent),
         children: [
             {
@@ -45,8 +45,8 @@ export const routes: Routes = [
             },
             {
                 path: 'payments',
-                loadComponent: () => import('./pages/groups/groups.component')
-                .then(m => m.GroupsComponent),
+                loadComponent: () => import('./pages/payments/payments.component')
+                .then(m => m.PaymentsComponent),
             },
             {
                 path: 'classes',

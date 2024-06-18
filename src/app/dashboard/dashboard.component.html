@@ -3,7 +3,11 @@
                 [mode]="(isHandset$ | async) ? 'over' : 'side'" [opened]="!(isHandset$ | async)">
 
         <div class="flex flex-col h-full">
-            <app-accordion-menu [menuItems]="menuItems"></app-accordion-menu>
+            <app-user-data/>
+
+            <div class="px-2 mt-3">
+                <app-accordion-menu [menuItems]="menuItems"></app-accordion-menu>
+            </div>
 
             <div class="flex-grow"></div>
 

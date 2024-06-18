@@ -1,7 +1,7 @@
 export const studentsMockup = [
     {
         id: 'FIG-123',
-        nombre: 'Agustin Miguel Cruz Garcia',
+        name: 'Agustin Miguel Cruz Garcia',
         cedula: 'Project 1',
         ver: 'High',
         birthday: 'Dec 5',
@@ -9,7 +9,7 @@ export const studentsMockup = [
     },
     {
         id: 'FIG-122',
-        nombre: 'Irving Anuar Ortiz Chan',
+        name: 'Irving Anuar Ortiz Chan',
         cedula: 'Acme GTM',
         ver: 'Low',
         birthday: 'Dec 5',
@@ -17,7 +17,7 @@ export const studentsMockup = [
     },
     {
         id: 'FIG-121',
-        nombre: 'Rodrigo Vidal Rodriguez',
+        name: 'Rodrigo Vidal Rodriguez',
         cedula: 'Acme GTM',
         ver: 'High',
         birthday: 'Dec 5',
@@ -25,7 +25,7 @@ export const studentsMockup = [
     },
     {
         id: 'FIG-120',
-        nombre: 'Kevin Arath Carrasco Carrasco',
+        name: 'Kevin Arath Carrasco Carrasco',
         cedula: 'Website launch',
         ver: 'Low',
         birthday: 'Dec 5',
@@ -33,7 +33,7 @@ export const studentsMockup = [
     },
     {
         id: 'FIG-119',
-        nombre: 'Gloria Rodriguez Garcia',
+        name: 'Gloria Rodriguez Garcia',
         cedula: 'Design backlog',
         ver: 'Medium',
         birthday: 'Dec 5',
@@ -41,7 +41,7 @@ export const studentsMockup = [
     },
     {
         id: 'FIG-118',
-        nombre: 'Alicia Rodriguez Garcia',
+        name: 'Alicia Rodriguez Garcia',
         cedula: 'Bug fixes',
         ver: 'Medium',
         birthday: 'Dec 5',
@@ -49,7 +49,7 @@ export const studentsMockup = [
     },
     {
         id: 'FIG-117',
-        nombre: 'Libni Yared Sanchez Garcia',
+        name: 'Libni Yared Sanchez Garcia',
         cedula: 'Bug fixes',
         ver: 'Medium',
         birthday: 'Dec 5',
@@ -57,7 +57,7 @@ export const studentsMockup = [
     },
     {
         id: 'FIG-116',
-        nombre: 'Mariana Sanchez Garcia',
+        name: 'Mariana Sanchez Garcia',
         cedula: 'Bug fixes',
         ver: 'Low',
         birthday: 'Dec 5',
@@ -65,7 +65,7 @@ export const studentsMockup = [
     },
     {
         id: 'FIG-115',
-        nombre: 'Ethan Gabriel Cruz Reyes',
+        name: 'Ethan Gabriel Cruz Reyes',
         cedula: 'Website launch',
         ver: 'Low',
         birthday: 'Dec 5',
@@ -73,7 +73,7 @@ export const studentsMockup = [
     },
     {
         id: 'FIG-114',
-        nombre: 'Daniel Rojas Valles',
+        name: 'Daniel Rojas Valles',
         cedula: 'Acme GTM',
         ver: 'Low',
         birthday: 'Dec 5',
@@ -81,7 +81,7 @@ export const studentsMockup = [
     },
     {
         id: 'FIG-113',
-        nombre: 'Enoc Merino',
+        name: 'Enoc Merino',
         cedula: 'Website Launch',
         ver: 'High',
         birthday: 'Dec 5',
@@ -89,7 +89,7 @@ export const studentsMockup = [
     },
     {
         id: 'FIG-112',
-        nombre: 'Yariq?',
+        name: 'Yariq?',
         cedula: 'Design backlog',
         ver: 'High',
         birthday: 'Dec 5',
@@ -97,7 +97,7 @@ export const studentsMockup = [
     },
     {
         id: 'FIG-111',
-        nombre: 'Ya no se me ocurre nada xD',
+        name: 'Ya no se me ocurre nada xD',
         cedula: 'Design backlog',
         ver: 'High',
         birthday: 'Dec 5',

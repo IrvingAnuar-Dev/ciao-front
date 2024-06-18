@@ -1,4 +1,4 @@
-<div class="max-w-7xl mx-auto bg-white dark:bg-gray-800 p-6">
+<div class="w-full p-6">
     <div class="mb-4">
         <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Documento</h2>
     </div>
@@ -6,16 +6,20 @@
     <div class="grid grid-cols-12 gap-4 my-3">
         <div class="col-span-7">
             <input type="text" placeholder="Search..."
-                   class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                   class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-100 dark:text-white">
         </div>
 
         <div class="col-span-5">
             <div class="flex justify-end items-center">
                 <div class="flex space-x-2">
-                    <button class="p-2 bg-gray-200 rounded-md dark:bg-gray-700">
+                    <button class="p-2 rounded-md"
+                            [ngClass]="{'bg-primary-200 text-dark': viewTable, 'bg-gray-200 dark:bg-dark-theme': !viewTable, }"
+                            (click)="changeView('table')">
                         <i class="fa-solid fa-list"></i>
                     </button>
-                    <button class="p-2 bg-gray-200 rounded-md dark:bg-gray-700">
+                    <button class="p-2 rounded-md "
+                            [ngClass]="{'bg-primary-200 text-dark': !viewTable, 'bg-gray-200 dark:bg-dark-theme': viewTable }"
+                            (click)="changeView('grid')">
                         <i class="fa-solid fa-border-all"></i>
                     </button>
                 </div>
@@ -24,100 +28,45 @@
     </div>
 
     <div class="overflow-x-scroll-40">
-        <table class="min-w-full bg-white dark:bg-gray-800">
+        <table class="min-w-full bg-white dark:bg-dark-theme">
             <thead>
             <tr>
-                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-600 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
                     Nombre
                 </th>
-                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-600 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
                     Documento
                 </th>
-                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-600 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
-                    Subir
+                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                    Estatus
                 </th>
-                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-600 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
-                    Dia
-                </th>
-                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-600 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
-                    Modificar
+                <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                    Acciones
                 </th>
             </tr>
             </thead>
 
-            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-            <tr>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Cedula</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Project 1</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">High</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Dec 5</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">
-                    <button class="p-2">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 4.354v15.292m7.071-7.071H4.929"/>
-                        </svg>
-                    </button>
-                </td>
-            </tr>
-            <tr>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Curp</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Acme GTM</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Low</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Dec 5</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">
-                    <button class="p-2">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 4.354v15.292m7.071-7.071H4.929"/>
-                        </svg>
-                    </button>
-                </td>
-            </tr>
-            <tr>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Acta de Nacimiento</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Acme GTM</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">High</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Dec 5</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">
-                    <button class="p-2">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 4.354v15.292m7.071-7.071H4.929"/>
-                        </svg>
-                    </button>
-                </td>
-            </tr>
-            <tr>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">INE</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Website launch</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Low</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Dec 5</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">
-                    <button class="p-2">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 4.354v15.292m7.071-7.071H4.929"/>
-                        </svg>
-                    </button>
-                </td>
-            </tr>
-            <tr>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Carta Pasante</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Bug fixes</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Medium</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Dec 5</td>
-                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">
-                    <button class="p-2">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 4.354v15.292m7.071-7.071H4.929"/>
-                        </svg>
-                    </button>
-                </td>
-            </tr>
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-100">
+                @for (document of documents; track document) {
+                    <tr>
+                        <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">{{ document.name }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">{{ document.document }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">{{ document.upload }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">
+                            <button type="button" matTooltip="Cargar Archivo" (click)="uploadDocument(document)"
+                                    class="text-white bg-[#050708] hover:bg-[#050708]/90 focus:ring-4 focus:outline-none focus:ring-[#050708]/50 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:focus:ring-[#050708]/50 dark:hover:bg-[#050708]/30 me-2 mb-2">
+                                <i class="fa-solid fa-upload"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
             </tbody>
         </table>
     </div>
 
     <div class="mt-6">
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Requerimientos de documentos:</h3>
-        <div class="mt-2 bg-gray-100 dark:bg-gray-700 p-4 rounded-md">
+        <div class="mt-2 bg-gray-100 dark:bg-dark-theme p-5 rounded-md">
             <p class="text-gray-900 dark:text-gray-300">
                 <strong>PDF</strong><br>
                 El Documento debe ser digitalizado en un archivo con extensión PDF (Portable Document Format), que es un

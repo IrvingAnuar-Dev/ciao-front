@@ -38,18 +38,18 @@
                 </tr>
                 <tr mat-row *matRowDef="let row, let i = index; columns: displayedColumns;"
                     (click)="selectRow(row, i)" (dblclick)="selectRow(row, i, true)"
-                    class="hover:bg-gray-100 dark:hover:bg-gray-700 bg-white divide-y divide-gray-200 dark:bg-gray-800 dark:divide-gray-700">
+                    class="hover:bg-gray-100 dark:hover:bg-gray-700 bg-white divide-y divide-gray-200 dark:bg-dark-theme dark:divide-gray-100">
                 </tr>
 
                 <!-- Row shown when there is no matching data. -->
                 <tr *matNoDataRow
-                    class="bg-white divide-y divide-gray-200 dark:bg-gray-800 dark:divide-gray-700">
+                    class="bg-white divide-y divide-gray-200 dark:bg-dark-theme dark:divide-gray-100">
                     <td colspan="4" class=" dark:text-amber-50">No existen datos</td>
                 </tr>
             </table>
 
             <mat-paginator
-                    class="block sticky bottom-0 right-0 items-center w-full p-4 bg-white border-t border-gray-200 sm:flex sm:justify-between dark:bg-gray-800 dark:border-gray-700"
+                    class="block sticky bottom-0 right-0 items-center w-full p-4 bg-white border-t border-gray-200 sm:flex sm:justify-between dark:bg-dark-theme "
                     [pageSizeOptions]="[5, 10, 25, 100]"
                     aria-label="Select page of users">
             </mat-paginator>
