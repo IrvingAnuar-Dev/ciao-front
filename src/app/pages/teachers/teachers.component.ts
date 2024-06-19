@@ -13,6 +13,7 @@ import { Modal } from '../../_core/utils/Modal';
 import { ActionTeacherComponent } from './action-teacher/action-teacher.component';
 import { DialogService } from '../../_shared/modal/dialog.service';
 import { ViewStudentsComponent } from './view-students/view-students.component';
+import { studentsMockup } from '../students/students.mockup';
 
 @Component({
   selector: 'app-teachers',
@@ -121,4 +122,6 @@ export class TeachersComponent {
       }
     });
   }
+
+    protected readonly students = studentsMockup;
 }

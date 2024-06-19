@@ -28,7 +28,7 @@
     </div>
 
     @if (viewTable) {
-        <div class="overflow-x-scroll-80">
+        <div class="overflow-x-scroll-70">
             <table class="min-w-full bg-white dark:bg-dark-theme">
                 <thead>
                 <tr>
@@ -69,32 +69,6 @@
                                         [raised]="true" (click)="setItem(student)">
                                     <i class="fa-solid fa-ellipsis-vertical"></i>
                                 </button>
-
-                                <mat-menu #menu="matMenu">
-                                    <ul class="py-2 dark:bg-dark-theme" aria-labelledby="dropdownButton">
-                                        <li>
-                                            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
-                                               (click)="actionUser(actions.add)">
-                                                <i class="fa-solid fa-plus me-2"></i>
-                                                Agregar
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
-                                               (click)="actionUser(actions.edit)">
-                                                <i class="fa-solid fa-pen-to-square"></i>
-                                                Editar
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
-                                               (click)="deleteItem()">
-                                                <i class="fa-solid fa-trash"></i>
-                                                Eliminar
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </mat-menu>
                             </td>
                         </tr>
                     }
@@ -129,7 +103,57 @@
             </ul>
         </nav>
     } @else {
-        grid
+        <div class="overflow-x-scroll-75">
+            <div class="flex flex-wrap gap-2 justify-center">
+                @for (student of students | filter : searchText; track student) {
+                    <div class="w-1/6 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
+                        <div class="flex justify-end px-4 pt-4">
+                            <button (click)="setItem(student)" [matMenuTriggerFor]="menu"
+                                    class="inline-block text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:ring-4 focus:outline-none focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-1.5"
+                                    type="button">
+                                <span class="sr-only">Open dropdown</span>
+                                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                     fill="currentColor" viewBox="0 0 16 3">
+                                    <path d="M2 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm6.041 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM14 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="flex flex-col items-center pb-10">
+                            <img class="w-24 h-24 mb-3 rounded-full shadow-lg"
+                                 src="https://avatar.iran.liara.run/public/boy" alt="Bonnie image"/>
+                            <h5 class="mb-1 text-sm font-medium text-center text-gray-900 dark:text-white">{{ student.name }}</h5>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">{{ student.cedula }}</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
     }
 
 </div>
+
+<mat-menu #menu="matMenu">
+    <ul class="py-2 dark:bg-dark-theme" aria-labelledby="dropdownButton">
+        <li>
+            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+               (click)="actionUser(actions.add)">
+                <i class="fa-solid fa-plus me-2"></i>
+                Agregar
+            </a>
+        </li>
+        <li>
+            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+               (click)="actionUser(actions.edit)">
+                <i class="fa-solid fa-pen-to-square"></i>
+                Editar
+            </a>
+        </li>
+        <li>
+            <a class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+               (click)="deleteItem()">
+                <i class="fa-solid fa-trash"></i>
+                Eliminar
+            </a>
+        </li>
+    </ul>
+</mat-menu>

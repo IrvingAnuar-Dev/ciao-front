@@ -3,31 +3,26 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@environment';
 
+export interface User {
+  id: number;
+  name: string;
+  email: string;
+  // Agrega otros campos según sea necesario
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class UserService {
-  private readonly baseUrl: string = environment.apiUrl + '/api/users';
+  private readonly baseUrl: string = environment.apiUrl + '/users';
 
   constructor(private http: HttpClient) { }
 
-  getAll(): Observable<any> {
-    return this.http.get(`${this.baseUrl}`);
+  getAll(): Observable<User[]> {
+    return this.http.get<User[]>(`${this.baseUrl}`);
   }
 
-  getById(id: number): Observable<any> {
-    return this.http.get(`${this.baseUrl}/${id}`);
-  }
-
-  create(data: any): Observable<any> {
-    return this.http.post(`${this.baseUrl}`, data);
-  }
-
-  update(id: number, data: any): Observable<any> {
-    return this.http.put(`${this.baseUrl}/${id}`, data);
-  }
-
-  delete(id: number): Observable<any> {
-    return this.http.delete(`${this.baseUrl}/${id}`);
+  createUser(user: User): Observable<string> {
+    return this.http.post<string>(`${this.baseUrl}`, user);
   }
 }
