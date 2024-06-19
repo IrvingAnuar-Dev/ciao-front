@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { NgClass, NgForOf } from '@angular/common';
 import { FilterPipe } from '../../_core/pipes/filter.pipe';
-import { Teacher, TEACHERS } from './teachers.mockup';
+import { Teacher } from './teachers.mockup';
 import { FormsModule } from '@angular/forms';
 import { MatIconButton } from '@angular/material/button';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
@@ -14,6 +14,7 @@ import { ActionTeacherComponent } from './action-teacher/action-teacher.componen
 import { DialogService } from '../../_shared/modal/dialog.service';
 import { ViewStudentsComponent } from './view-students/view-students.component';
 import { studentsMockup } from '../students/students.mockup';
+import { TeacherService } from '@services';
 
 @Component({
   selector: 'app-teachers',
@@ -32,8 +33,8 @@ import { studentsMockup } from '../students/students.mockup';
   templateUrl: './teachers.component.html',
   styleUrl: './teachers.component.scss'
 })
-export class TeachersComponent {
-  teachers: Teacher[] = TEACHERS;
+export class TeachersComponent implements OnInit{
+  teachers: Teacher[] = [];
   searchText: string;
   viewTable: boolean = true;
 
@@ -42,10 +43,19 @@ export class TeachersComponent {
 
   constructor(
           private dialogService: DialogService,
+          private teacherService: TeacherService,
           public dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
+    this.teacherService.getAll().subscribe({
+      next: (data) => {
+        this.teachers = data;
+        console.log(data);
+      },
+      complete: () => { },
+      error: () => { }
+    });
   }
 
   setItem(item): void {

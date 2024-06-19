@@ -2,11 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@environment';
-
-export interface Teacher {
-  id: number;
-  // Agrega otros campos según sea necesario
-}
+import { Teacher } from '../../pages/teachers/teachers.mockup';
 
 @Injectable({
   providedIn: 'root'
@@ -17,10 +13,10 @@ export class TeacherService {
   constructor(private http: HttpClient) { }
 
   getAll(): Observable<Teacher[]> {
-    return this.http.get<Teacher[]>(`${this.baseUrl}`);
+    return this.http.get<Teacher[]>(`${ this.baseUrl }`);
   }
 
-  create(teacher: Teacher): Observable<string> {
-    return this.http.post<string>(`${this.baseUrl}`, teacher);
+  create(teacher: Teacher): Observable<any> {
+    return this.http.post(`${ this.baseUrl }`, teacher);
   }
 }

@@ -1,7 +1,53 @@
 <div class="p-3">
+    <form class="space-y-4" [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+        <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
+            <div class="sm:col-span-3">
+                <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Nombre</label>
+                <input type="text" name="name" id="name" formControlName="name" cs-input required>
+            </div>
+
+            <div class="sm:col-span-3">
+                <label for="lastName"
+                       class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Apellido</label>
+                <input type="text" name="lastName" id="lastName" formControlName="lastName" cs-input required>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
+            <div class="sm:col-span-3">
+                <label for="phone" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Teléfono</label>
+                <input type="text" name="phone" id="phone" formControlName="phone" cs-input required>
+            </div>
+
+            <div class="sm:col-span-3">
+                <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Email</label>
+                <input type="email" name="email" id="email" formControlName="email" cs-input required>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
+            <div class="sm:col-span-3">
+                <label for="curp" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">CURP</label>
+                <input type="text" name="curp" id="curp" formControlName="curp" cs-input required>
+            </div>
+
+            <div class="sm:col-span-3">
+                <label for="cedula" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Cédula</label>
+                <input type="text" name="cedula" id="cedula" formControlName="cedula" cs-input required>
+            </div>
+        </div>
+
+        <div>
+            <label for="ine" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">INE</label>
+            <input type="text" name="ine" id="ine" formControlName="ine" cs-input required>
+        </div>
+
+        <button type="submit" class="hidden"></button>
+    </form>
+
     <div class="flex justify-end">
         <div class="w-full mt-3 space-x-4">
-            <button type="submit" btn-color color="primary">
+            <button type="submit" btn-color color="primary" (click)="onSubmit()">
                 <i class="fa-solid fa-floppy-disk mr-2"></i>
                 Confirmar
             </button>

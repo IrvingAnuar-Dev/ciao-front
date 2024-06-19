@@ -19,3 +19,4 @@ export * from './file-documents.service';
 export * from './students-quali.service';
 export * from './type-documents.service';
 export * from './forgot-password.service';
+export * from './auth.service';

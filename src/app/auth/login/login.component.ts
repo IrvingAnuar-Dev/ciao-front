@@ -3,8 +3,7 @@ import { MaterialModule } from '../../material.module';
 import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../_core/auth/auth.service';
-import { LocalStorageService } from '@services';
+import { AuthenticationService, LocalStorageService } from '@services';
 
 @Component({
   selector: 'app-login',
@@ -15,16 +14,17 @@ import { LocalStorageService } from '@services';
 })
 export class LoginComponent implements OnInit {
   formGroup: FormGroup;
+  loadProcess: boolean = false;
 
   constructor(
           private router: Router,
-          private authService: AuthService,
+          private authService: AuthenticationService,
           private localStorage: LocalStorageService,
   ) { }
 
   ngOnInit(): void {
     this.formGroup = new FormGroup({
-      email: new FormControl('', [ Validators.required, Validators.email ]),
+      email: new FormControl('', [ Validators.required ]), // , Validators.email
       password: new FormControl('', [ Validators.required ]),
       remember: new FormControl(false),
     });
@@ -41,16 +41,22 @@ export class LoginComponent implements OnInit {
       return;
     }
 
-    this.authService.login(this.formGroup.value).subscribe({
+    const params = {
+      userName: this.formGroup.get('email').value,
+      password: this.formGroup.get('password').value,
+    };
+    this.loadProcess = true;
+    this.authService.login(params).subscribe({
       next: (response) => {
-        if (response.status && response.token !== null) {
+        if (response.status && response.jwt !== null) {
           this.remember(this.formGroup.value);
-          this.localStorage.storeToken(response.token);
-          this.localStorage.setSessionStorage('user', response.user);
+          this.localStorage.storeToken(response.jwt);
+          this.localStorage.setSessionStorage('user', response.userName);
           this.router.navigate([ '/layout' ]);
         }
       },
-      error: () => { }
+      error: () => { this.loadProcess = false; },
+      complete: () => { this.loadProcess = false; },
     });
   }
 

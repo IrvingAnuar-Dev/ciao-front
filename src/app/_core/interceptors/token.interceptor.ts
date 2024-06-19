@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 import { LocalStorageService } from '../services';
 
 const allowedWithoutToken = [
-    [ 'POST', /api\/login$/ ]
+    [ 'POST', /auth\/log-in$/ ]
 ];
 
 export const TokenInterceptor: HttpInterceptorFn = (req, next) => {
@@ -20,33 +20,27 @@ export const TokenInterceptor: HttpInterceptorFn = (req, next) => {
                 }));
     }
 
-    if (req.url.match(/api\//)) { // api call
+    let authToken: string = sessionStorage.getToken();
 
-        let authToken: string = sessionStorage.getToken();
+    if (authToken !== null && authToken !== undefined) {
+        let authHeader: string = 'Bearer ' + authToken;
+        loaderService.addCounter();
+        const authReq: HttpRequest<any> = req.clone({
+            setHeaders: {
+                'Accept': 'application/json',
+                'Authorization': authHeader,
+            }
+        });
 
-        if (authToken !== null && authToken !== undefined) {
-            let authHeader: string = 'Bearer ' + authToken;
-            loaderService.addCounter();
-            const authReq: HttpRequest<any> = req.clone({
-                setHeaders: {
-                    'Accept': 'application/json',
-                    'Authorization': authHeader,
-                    'instanceName': ''
-                }
-            });
-
-            return next(authReq).pipe(
-                    finalize((): void => {
-                        loaderService.removeCounter();
-                    })
-            );
-        } else {
-            handleUnauthorized();
-            return EMPTY;
-        }
+        return next(authReq).pipe(
+                finalize((): void => {
+                    loaderService.removeCounter();
+                })
+        );
+    } else {
+        handleUnauthorized();
+        return EMPTY;
     }
-
-    return EMPTY;
 };
 
 function handleUnauthorized(): void {
