@@ -9,6 +9,9 @@ import { Menu } from './menu';
 import { ThemeToggleComponent } from '../_shared/toggle-theme/theme-toggle.component';
 import { LogoutService } from '@services';
 import { UserDataComponent } from './user-data/user-data.component';
+import { PdfViewerComponent } from '../_view/pdf-viewer/pdf-viewer.component';
+import { DialogService } from '../_shared/modal/dialog.service';
+import { MatDialogConfig } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-dashboard',
@@ -30,7 +33,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   constructor(
           public breakpointObserver: BreakpointObserver,
-          public logoutService: LogoutService
+          public logoutService: LogoutService,
+          public dialogService: DialogService
   ) { }
 
   ngOnInit(): void {
@@ -49,6 +53,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
     if (this.isSidenavOpened) {
       this.toggleSidenav();
     }
+  }
+
+  showTestViewerPDF(): void {
+    let dialogConfig = new MatDialogConfig();
+    dialogConfig.disableClose = false;
+    dialogConfig.autoFocus = true;
+    dialogConfig.width = '90%';
+    this.dialogService.open(PdfViewerComponent, dialogConfig);
   }
 
   ngOnDestroy(): void {

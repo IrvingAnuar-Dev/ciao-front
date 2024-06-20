@@ -1,4 +1,5 @@
-<div class="padding-pdf">
+<div class="p-3">
+
     <mat-progress-bar mode="indeterminate" *ngIf="loading" class="my-2"></mat-progress-bar>
 
     <div class="dialog-content-pdf">
@@ -16,10 +17,18 @@
                           viewerId="viewerpdf">
         </ng2-pdfjs-viewer>
     </div>
-</div>
 
-<mat-dialog-actions class="d-flex justify-content-end mt-3">
-    <button mat-button color="primary" [mat-dialog-close]="false" class="btn-muted px-2">
-        <i class="fa-solid fa-ban me-2"></i> Cerrar
-    </button>
-</mat-dialog-actions>
+    <div class="flex justify-end">
+        <div class="w-full mt-3 space-x-4">
+            <button type="submit" btn-color color="primary">
+                <i class="fa-solid fa-floppy-disk mr-2"></i>
+                Confirmar
+            </button>
+
+            <button type="button" btn-color color="danger" mat-dialog-close>
+                <i class="fa-solid fa-xmark mr-2"></i>
+                Cerrar
+            </button>
+        </div>
+    </div>
+</div>
