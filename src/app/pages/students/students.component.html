@@ -1,6 +1,6 @@
 <div class="w-full p-6">
     <div class="mb-4">
-        <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Alumnos</h2>
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Usuarios</h2>
     </div>
 
     <div class="grid grid-cols-12 gap-4 my-3">
@@ -47,17 +47,19 @@
                         Nombre
                     </th>
                     <th class="px-3 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
-                        Cedula
+                        <!-- Cedula-->
+                        Email
                     </th>
                     <th class="px-3 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
-                        Nacimiento
+                        <!--                        Nacimiento-->
+                        Role
                     </th>
                     <th class="px-3 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
                         Avatar
                     </th>
-                    <th class="px-3 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
-                        Opciones
-                    </th>
+                    <!--                    <th class="px-3 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">-->
+                    <!--                        Opciones-->
+                    <!--                    </th>-->
                 </tr>
                 </thead>
 
@@ -66,18 +68,18 @@
                         <tr>
                             <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ student.id }}</td>
                             <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ student.name }}</td>
-                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ student.cedula }}</td>
-                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ student.birthday }}</td>
+                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ student.email }}</td>
+                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ student?.role?.role }}</td>
                             <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">
                                 <img class="w-8 h-8 rounded-full" src="https://avatar.iran.liara.run/public/boy"
                                      alt="Profile photo">
                             </td>
-                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">
-                                <button type="button" [matMenuTriggerFor]="menu" btn-color color="primary"
-                                        [raised]="true" (click)="setItem(student)">
-                                    <i class="fa-solid fa-ellipsis-vertical"></i>
-                                </button>
-                            </td>
+                            <!--                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">-->
+                            <!--                                <button type="button" [matMenuTriggerFor]="menu" btn-color color="primary"-->
+                            <!--                                        [raised]="true" (click)="setItem(student)">-->
+                            <!--                                    <i class="fa-solid fa-ellipsis-vertical"></i>-->
+                            <!--                                </button>-->
+                            <!--                            </td>-->
                         </tr>
                     }
                 </tbody>

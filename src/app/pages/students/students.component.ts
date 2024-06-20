@@ -12,6 +12,7 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Utils } from '../../_core/utils/Utils';
 import { DialogService } from '../../_shared/modal/dialog.service';
 import { Modal } from '../../_core/utils/Modal';
+import { UserService } from '@services';
 
 @Component({
   selector: 'app-students',
@@ -29,7 +30,7 @@ import { Modal } from '../../_core/utils/Modal';
   styleUrl: './students.component.scss'
 })
 export class StudentsComponent implements OnInit {
-  students: any[] = studentsMockup;
+  students: any[] = [];
   selectItem: any;
 
   searchText: string;
@@ -38,10 +39,19 @@ export class StudentsComponent implements OnInit {
 
   constructor(
           private dialogService: DialogService,
+          private userService: UserService,
           public dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
+    this.userService.getAll().subscribe({
+      next: (data) => {
+        this.students = data;
+        console.log(data);
+      },
+      complete: () => { },
+      error: () => { }
+    });
   }
 
   changeView(type: string): void {

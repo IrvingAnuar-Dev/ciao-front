@@ -5,7 +5,7 @@ export const Menu = [
         routerLink: [ '/layout/dashboard' ],
     },
     {
-        label: 'Alumnos',
+        label: 'Usuarios',
         icon: 'fa-solid fa-user-graduate',
         routerLink: [ '/layout/students' ],
     },

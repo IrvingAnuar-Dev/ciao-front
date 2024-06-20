@@ -1,16 +1,21 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { BtnColorDirective } from '../../../_core/directives/btn-color.directive';
 import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TableActions } from '../../../_shared/table/TableActions';
 import { StudentService } from '@services';
+import { CsInputDirective } from '../../../_core/directives/cs-input.directive';
+
+const password_base = '1234567';
 
 @Component({
   selector: 'app-action-student',
   standalone: true,
   imports: [
     BtnColorDirective,
-    MatDialogClose
+    MatDialogClose,
+    ReactiveFormsModule,
+    CsInputDirective
   ],
   templateUrl: './action-student.component.html',
   styleUrl: './action-student.component.scss'
@@ -30,8 +35,9 @@ export class ActionStudentComponent implements OnInit {
     const { action, item } = this.dialogData;
 
     this.formGroup = new FormGroup({
-      course: new FormControl('', [ Validators.required ]),
-      description: new FormControl('', [ Validators.required ]),
+      email: new FormControl('', [ Validators.required ]),
+      name: new FormControl('', [ Validators.required ]),
+      id_role: new FormControl('', [ Validators.required ]),
     });
 
     if (action === TableActions.edit) {
@@ -56,6 +62,9 @@ export class ActionStudentComponent implements OnInit {
   }
 
   private add(params): void {
+    params['password'] = password_base;
+    params['id_role'] = parseInt(params.id_role);
+
     this.studentService.create(params).subscribe({
       next: (response) => {
         console.log(response);

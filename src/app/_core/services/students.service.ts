@@ -3,33 +3,29 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@environment';
 
-export interface Student {
-  id: number;
-  // Agrega otros campos según sea necesario
-}
-
 @Injectable({
   providedIn: 'root'
 })
 export class StudentService {
   private readonly baseUrl: string = environment.apiUrl + '/students';
+  private readonly baseUrl_: string = environment.apiUrl + '/users';
 
   constructor(private http: HttpClient) { }
 
-  getAll(): Observable<Student[]> {
-    return this.http.get<Student[]>(`${this.baseUrl}`);
+  getAll(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}`);
   }
 
-  getById(id: number): Observable<Student> {
-    return this.http.get<Student>(`${this.baseUrl}/${id}`);
+  getById(id: number): Observable<any> {
+    return this.http.get<any>(`${this.baseUrl}/${id}`);
   }
 
-  create(data: Student): Observable<Student> {
-    return this.http.post<Student>(`${this.baseUrl}`, data);
+  create(data: any): Observable<any> {
+    return this.http.post<any>(`${ this.baseUrl_ }`, data);
   }
 
-  update(id: number, data: Student): Observable<Student> {
-    return this.http.put<Student>(`${this.baseUrl}/${id}`, data);
+  update(id: number, data: any): Observable<any> {
+    return this.http.put<any>(`${this.baseUrl}/${id}`, data);
   }
 
   delete(id: number): Observable<void> {

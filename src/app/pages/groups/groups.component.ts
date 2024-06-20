@@ -12,6 +12,7 @@ import { ViewStudentsComponent } from '../teachers/view-students/view-students.c
 import { Modal } from '../../_core/utils/Modal';
 import { DialogService } from '../../_shared/modal/dialog.service';
 import { ActionGroupComponent } from './action-group/action-group.component';
+import { GroupService } from '@services';
 
 @Component({
   selector: 'app-groups',
@@ -37,10 +38,18 @@ export class GroupsComponent {
 
   constructor(
           private dialogService: DialogService,
+          private groupService: GroupService,
           public dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
+    // this.groupService.getAll().subscribe({
+    //   next: (data) => {
+    //     console.log(data);
+    //   },
+    //   complete: () => { },
+    //   error: () => { }
+    // });
   }
 
   setItem(item): void {
