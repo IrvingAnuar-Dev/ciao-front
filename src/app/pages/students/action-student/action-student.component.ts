@@ -63,7 +63,9 @@ export class ActionStudentComponent implements OnInit {
 
   private add(params): void {
     params['password'] = password_base;
-    params['id_role'] = parseInt(params.id_role);
+    params['role'] = {
+      'id': parseInt(params.id_role)
+    };
 
     this.studentService.create(params).subscribe({
       next: (response) => {

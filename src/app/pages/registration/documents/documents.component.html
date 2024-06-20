@@ -8,23 +8,6 @@
             <input type="text" placeholder="Search..."
                    class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-100 dark:text-white">
         </div>
-
-        <div class="col-span-5">
-            <div class="flex justify-end items-center">
-                <div class="flex space-x-2">
-                    <button class="p-2 rounded-md"
-                            [ngClass]="{'bg-primary-200 text-dark': viewTable, 'bg-gray-200 dark:bg-dark-theme': !viewTable, }"
-                            (click)="changeView('table')">
-                        <i class="fa-solid fa-list"></i>
-                    </button>
-                    <button class="p-2 rounded-md "
-                            [ngClass]="{'bg-primary-200 text-dark': !viewTable, 'bg-gray-200 dark:bg-dark-theme': viewTable }"
-                            (click)="changeView('grid')">
-                        <i class="fa-solid fa-border-all"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
     </div>
 
     @if (viewTable) {

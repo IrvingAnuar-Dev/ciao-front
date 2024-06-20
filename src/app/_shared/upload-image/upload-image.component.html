@@ -19,23 +19,23 @@
                (change)="onFileSelected($event)"
                [multiple]="multiple"/>
     </label>
+</div>
 
-    <div class="flex flex-wrap mt-4">
-        <div *ngFor="let file of files; let i = index">
-            <div class="relative p-2">
-                <img *ngIf="file.type.startsWith('image')"
-                     [src]="filePreviewMap.get(file)"
-                     alt="Preview" class="w-32 h-32 mr-2 mb-2">
+<div class="flex flex-wrap mt-4">
+    <div *ngFor="let file of files; let i = index">
+        <div class="relative p-2">
+            <img *ngIf="file.type.startsWith('image')"
+                 [src]="filePreviewMap.get(file)"
+                 alt="Preview" class="w-32 h-32 mr-2 mb-2">
 
-                <button class="absolute top-0 right-0 p-1 bg-red-500 text-white rounded-full"
-                        (click)="removeFile(i)">
-                    <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
+            <button class="absolute top-0 right-0 p-1 bg-red-500 text-white rounded-full"
+                    (click)="removeFile(i)">
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                     stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
         </div>
     </div>
 </div>
