@@ -22,10 +22,11 @@
                 <label for="countries" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                     Seleccione un Rol
                 </label>
-                <select formControlName="id_role" id="countries"
+                <select formControlName="role_id" id="countries"
                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
-                    <option value="1">Maestro / Administrador </option>
-                    <option value="2" selected>Estudiante</option>
+                    <option value="1">Administrador</option>
+                    <option value="2">Maestro</option>
+                    <option value="3" selected>Estudiante</option>
                 </select>
             </div>
         </div>
@@ -33,14 +34,16 @@
         <button type="submit" class="hidden"></button>
     </form>
 
+    <mat-progress-bar mode="indeterminate" *ngIf="loadProcess"></mat-progress-bar>
+
     <div class="flex justify-end">
         <div class="w-full mt-3 space-x-4">
-            <button type="submit" btn-color color="primary" (click)="onSubmit()">
+            <button type="submit" btn-color color="primary" (click)="onSubmit()" [disabled]="loadProcess">
                 <i class="fa-solid fa-floppy-disk mr-2"></i>
                 Confirmar
             </button>
 
-            <button type="button" btn-color color="danger" mat-dialog-close>
+            <button type="button" btn-color color="danger" mat-dialog-close [disabled]="loadProcess">
                 <i class="fa-solid fa-xmark mr-2"></i>
                 Cerrar
             </button>

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { studentsMockup } from './students.mockup';
 import { MatTooltip } from '@angular/material/tooltip';
-import { NgClass } from '@angular/common';
+import { NgClass, NgIf } from '@angular/common';
 import { FilterPipe } from '../../_core/pipes/filter.pipe';
 import { FormsModule } from '@angular/forms';
 import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
@@ -13,6 +13,8 @@ import { Utils } from '../../_core/utils/Utils';
 import { DialogService } from '../../_shared/modal/dialog.service';
 import { Modal } from '../../_core/utils/Modal';
 import { UserService } from '@services';
+import { MatProgressBar } from '@angular/material/progress-bar';
+import { log } from '@angular-devkit/build-angular/src/builders/ssr-dev-server';
 
 @Component({
   selector: 'app-students',
@@ -24,7 +26,9 @@ import { UserService } from '@services';
     FormsModule,
     BtnColorDirective,
     MatMenu,
-    MatMenuTrigger
+    MatMenuTrigger,
+    MatProgressBar,
+    NgIf
   ],
   templateUrl: './students.component.html',
   styleUrl: './students.component.scss'
@@ -36,7 +40,7 @@ export class StudentsComponent implements OnInit {
   searchText: string;
   viewTable: boolean = true;
   actions = TableActions;
-
+  loadProcess: boolean = false;
   constructor(
           private dialogService: DialogService,
           private userService: UserService,
@@ -44,13 +48,13 @@ export class StudentsComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.loadProcess = true;
     this.userService.getAll().subscribe({
       next: (data) => {
         this.students = data;
-        console.log(data);
       },
-      complete: () => { },
-      error: () => { }
+      complete: () => { this.loadProcess =false;},
+      error: () => { this.loadProcess =false;}
     });
   }
 
@@ -94,21 +98,19 @@ export class StudentsComponent implements OnInit {
 
   deleteItem(): void {
     const item = this.selectItem;
-    console.log(item);
     Modal.confirmationDialog(this.dialog, {
       title: '¿Estás seguro?',
       message: 'Esto realizará una acción irreversible.',
     }).afterClosed().subscribe((result: boolean) => {
       if (result) {
-        // this.userService.delete(id).subscribe({
-        //   next: () => {
-        //     console.log('User deleted successfully');
-        //     // Actualizar la lista de usuarios después de eliminar
-        //
-        //   },
-        //   complete: () => { },
-        //   error: (  ) => { }
-        // });
+        this.loadProcess = true;
+        this.userService.delete(item.id).subscribe({
+          next: (response) => {
+            console.log(response);
+          },
+          complete: () => {this.loadProcess = false; },
+          error: () => { this.loadProcess = false; }
+        });
       }
     });
   }

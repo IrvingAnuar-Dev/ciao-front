@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthenticationService, LocalStorageService } from '@services';
+import { AuthService } from '../../_core/auth/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -18,7 +19,7 @@ export class LoginComponent implements OnInit {
 
   constructor(
           private router: Router,
-          private authService: AuthenticationService,
+          private authService: AuthService,
           private localStorage: LocalStorageService,
   ) { }
 
@@ -45,12 +46,11 @@ export class LoginComponent implements OnInit {
     //   userName: this.formGroup.get('email').value,
     //   password: this.formGroup.get('password').value,
     // };
-    this.loadProcess = true;
+    this.loadProcess = true; // this.formGroup.value
     this.authService.login(this.formGroup.value).subscribe({
       next: (response) => {
         if (response.status) {
           this.remember(this.formGroup.value);
-          console.log(response);
           this.localStorage.storeToken(response.token);
           this.localStorage.setSessionStorage('user', response.user);
           this.router.navigate([ '/layout' ]);

@@ -3,36 +3,20 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@environment';
 
-export interface Payment {
-  id: number;
-  // Agrega otros campos según sea necesario
-}
-
 @Injectable({
   providedIn: 'root'
 })
 export class PaymentService {
-  private readonly baseUrl: string = environment.apiUrl + '/payments';
+  private readonly baseUrl: string = environment.apiUrl + '/api/payments';
 
   constructor(private http: HttpClient) { }
 
-  getAll(): Observable<Payment[]> {
-    return this.http.get<Payment[]>(`${this.baseUrl}`);
+  getById(id: number): Observable<any> {
+    return this.http.get<any>(`${ this.baseUrl }/${ id }`);
   }
 
-  getById(id: number): Observable<Payment> {
-    return this.http.get<Payment>(`${this.baseUrl}/${id}`);
+  create(data: any): Observable<any> {
+    return this.http.post<any>(`${ this.baseUrl }`, data);
   }
 
-  create(data: Payment): Observable<Payment> {
-    return this.http.post<Payment>(`${this.baseUrl}`, data);
-  }
-
-  update(id: number, data: Payment): Observable<Payment> {
-    return this.http.put<Payment>(`${this.baseUrl}/${id}`, data);
-  }
-
-  delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`);
-  }
 }

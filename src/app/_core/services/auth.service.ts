@@ -17,11 +17,11 @@ export interface AuthResponse {
   providedIn: 'root'
 })
 export class AuthenticationService {
-  private readonly baseUrl: string = environment.apiUrl + '/auth';
+  private readonly baseUrl: string = environment.apiUrl + '/auth/log-in';
 
   constructor(private http: HttpClient) { }
 
   login(userRequest): Observable<any> {
-    return this.http.post<any>(environment.apiUrl + '/api/login', userRequest);
+    return this.http.post<any>(this.baseUrl, userRequest);
   }
 }

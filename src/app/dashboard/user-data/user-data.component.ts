@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { LocalStorageService } from '@services';
 
 @Component({
   selector: 'app-user-data',
@@ -8,12 +9,14 @@ import { Component, OnInit } from '@angular/core';
 })
 export class UserDataComponent implements OnInit {
 
-  constructor() { }
+  userData: any;
+
+  constructor(private localStorageService: LocalStorageService) { }
 
   ngOnInit(): void {
+    this.userData = this.localStorageService.getUserData;
 
+    console.log(this.userData);
   }
-
-
 
 }

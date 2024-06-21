@@ -21,7 +21,8 @@ export class LogoutService {
     Modal.confirmationLogout(this.dialog)
     .afterClosed().subscribe((result: boolean) => {
       if (result) {
-        this.logout();
+        this.localStorageService.clearSessionStorage();
+        this.router.navigate([ '/auth' ]);
       }
     });
   }

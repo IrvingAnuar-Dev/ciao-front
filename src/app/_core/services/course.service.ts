@@ -14,7 +14,7 @@ export interface Course {
   providedIn: 'root'
 })
 export class CourseService {
-  private readonly baseUrl: string = environment.apiUrl + '/courses';
+  private readonly baseUrl: string = environment.apiUrl + '/api/courses';
 
   constructor(private http: HttpClient) { }
 

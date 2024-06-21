@@ -3,8 +3,10 @@ import { BtnColorDirective } from '../../../_core/directives/btn-color.directive
 import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TableActions } from '../../../_shared/table/TableActions';
-import { StudentService } from '@services';
+import { StudentService, UserService } from '@services';
 import { CsInputDirective } from '../../../_core/directives/cs-input.directive';
+import { MatProgressBar } from '@angular/material/progress-bar';
+import { NgIf } from '@angular/common';
 
 const password_base = '1234567';
 
@@ -15,7 +17,9 @@ const password_base = '1234567';
     BtnColorDirective,
     MatDialogClose,
     ReactiveFormsModule,
-    CsInputDirective
+    CsInputDirective,
+    MatProgressBar,
+    NgIf
   ],
   templateUrl: './action-student.component.html',
   styleUrl: './action-student.component.scss'
@@ -28,7 +32,7 @@ export class ActionStudentComponent implements OnInit {
 
   constructor(
           private dialogRef: MatDialogRef<ActionStudentComponent>,
-          private studentService: StudentService,
+          private userService: UserService,
   ) { }
 
   ngOnInit(): void {
@@ -37,7 +41,7 @@ export class ActionStudentComponent implements OnInit {
     this.formGroup = new FormGroup({
       email: new FormControl('', [ Validators.required ]),
       name: new FormControl('', [ Validators.required ]),
-      id_role: new FormControl('', [ Validators.required ]),
+      role_id: new FormControl('', [ Validators.required ]),
     });
 
     if (action === TableActions.edit) {
@@ -62,18 +66,29 @@ export class ActionStudentComponent implements OnInit {
   }
 
   private add(params): void {
-    params['password'] = password_base;
-    params['role'] = {
-      'id': parseInt(params.id_role)
+    params['password'] = '123456';
+    const paramsAll = {
+      users: params,
+      teacherForm: {
+        first_name: '',
+        last_name: '',
+        curp: '',
+        ine: '',
+        cedula: '',
+        phone: '',
+      },
+      studentForm: {
+        first_name: '',
+        last_name: '',
+        phone: '',
+      }
     };
 
-    this.studentService.create(params).subscribe({
+    this.userService.createUser(paramsAll).subscribe({
       next: (response) => {
-        console.log(response);
-        // if (response.status) {
-        //   this.dialogRef.close(response);
-        //   this.passwordService.sendMail(newUser).subscribe(() => {});
-        // }
+        if (response.status) {
+          this.dialogRef.close(response);
+        }
       },
       complete: () => {  this.loadProcess = false; },
       error: () => {

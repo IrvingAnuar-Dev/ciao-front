@@ -8,7 +8,7 @@ import { Teacher } from '../../pages/teachers/teachers.mockup';
   providedIn: 'root'
 })
 export class TeacherService {
-  private readonly baseUrl: string = environment.apiUrl + '/teachers';
+  private readonly baseUrl: string = environment.apiUrl + '/api/teachers';
 
   constructor(private http: HttpClient) { }
 

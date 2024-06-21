@@ -14,7 +14,7 @@ export interface Document {
   providedIn: 'root'
 })
 export class DocumentService {
-  private readonly baseUrl: string = environment.apiUrl + '/documents';
+  private readonly baseUrl: string = environment.apiUrl + '/api/documents';
 
   constructor(private http: HttpClient) { }
 

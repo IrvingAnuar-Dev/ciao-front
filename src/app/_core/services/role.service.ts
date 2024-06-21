@@ -13,7 +13,7 @@ export interface Role {
   providedIn: 'root'
 })
 export class RoleService {
-  private readonly baseUrl: string = environment.apiUrl + '/roles';
+  private readonly baseUrl: string = environment.apiUrl + '/api/roles';
 
   constructor(private http: HttpClient) { }
 

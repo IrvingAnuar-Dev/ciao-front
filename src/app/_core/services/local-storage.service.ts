@@ -29,7 +29,7 @@ export class LocalStorageService {
     }
 
     public get getUserData() {
-        let userData: any = sessionStorage.getItem('userData');
+        let userData: any = sessionStorage.getItem('user');
 
         return ( !Utils.isNullOrUndefined(userData) ) ? JSON.parse(userData):null;
     }
