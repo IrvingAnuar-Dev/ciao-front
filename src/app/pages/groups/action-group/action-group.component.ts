@@ -33,7 +33,7 @@ export class ActionGroupComponent implements OnInit {
         const { action, item } = this.dialogData;
 
         this.formGroup = new FormGroup({
-            course: new FormControl('', [ Validators.required ]),
+            name: new FormControl('', [ Validators.required ]),
             description: new FormControl('', [ Validators.required ]),
         });
 
@@ -61,11 +61,9 @@ export class ActionGroupComponent implements OnInit {
     private add(params): void {
         this.groupService.create(params).subscribe({
             next: (response) => {
-                console.log(response);
-                // if (response.status) {
-                //   this.dialogRef.close(response);
-                //   this.passwordService.sendMail(newUser).subscribe(() => {});
-                // }
+                if (response.status) {
+                  this.dialogRef.close(response);
+                }
             },
             complete: () => {  this.loadProcess = false; },
             error: () => {

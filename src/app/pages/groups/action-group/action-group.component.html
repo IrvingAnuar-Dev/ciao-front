@@ -3,7 +3,7 @@
         <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
             <div class="sm:col-span-3">
                 <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Nombre</label>
-                <input type="text" name="name" id="name" formControlName="course" cs-input required>
+                <input type="text" name="name" id="name" formControlName="name" cs-input required>
             </div>
 
             <div class="sm:col-span-3">
@@ -18,7 +18,7 @@
 
     <div class="flex justify-end">
         <div class="w-full mt-3 space-x-4">
-            <button type="submit" btn-color color="primary" (click)="onSubmit()">
+            <button type="submit" btn-color color="primary" (click)="onSubmit()" [disabled]="loadProcess">
                 <i class="fa-solid fa-floppy-disk mr-2"></i>
                 Confirmar
             </button>

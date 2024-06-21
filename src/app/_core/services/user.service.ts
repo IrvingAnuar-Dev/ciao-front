@@ -16,6 +16,10 @@ export class UserService {
     return this.http.get<any[]>(`${this.baseUrl}`);
   }
 
+  getLasted(): Observable<any[]> {
+    return this.http.get<any[]>(this.baseUrl + '/lasted');
+  }
+
   createUser(user): Observable<any> {
     return this.http.post<any>(`${this.baseUrl}`, user);
   }

@@ -7,7 +7,7 @@ import { PdfJsViewerModule } from 'ng2-pdfjs-viewer';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { NgIf } from '@angular/common';
 import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
-import { DocumentService } from '@services';
+import { DocumentService, PaymentService } from '@services';
 
 @Component({
   selector: 'app-pdf-viewer',
@@ -23,7 +23,9 @@ export class PdfViewerComponent implements OnInit {
   pdfAssetsPath: string = environment.pdfjsAssetsPath;
   loading: boolean = true;
 
-  constructor( private documentService: DocumentService,) { }
+  constructor(private documentService: DocumentService,
+          private paymentService: PaymentService,
+  ) { }
 
   ngOnInit(): void {
     if (this.dialogData === undefined) {
@@ -32,6 +34,27 @@ export class PdfViewerComponent implements OnInit {
       return;
     }
 
+    if (this.dialogData.action === 'payments') {
+      this.getPayment();
+      return;
+    }
+
+    this.getDocument();
+  }
+
+  private getPayment(): void {
+    this.loading = true;
+    const { id } = this.dialogData.item;
+    this.paymentService.getById(id).subscribe({
+      next: (data) => {
+        this.src = Uint8Array.from(atob(data.document64), c => c.charCodeAt(0));
+      },
+      complete: () => { this.loading = false;},
+      error: () => { this.loading = false;}
+    });
+  }
+
+  private getDocument(): void {
     this.loading = true;
     const { id } = this.dialogData.item;
     this.documentService.getById(id).subscribe({
@@ -41,7 +64,5 @@ export class PdfViewerComponent implements OnInit {
       complete: () => { this.loading = false;},
       error: () => { this.loading = false;}
     });
-
   }
-
 }

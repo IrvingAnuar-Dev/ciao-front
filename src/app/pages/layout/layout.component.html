@@ -20,14 +20,17 @@
                                     </div>
                                     <div class="flex-1 min-w-0 ms-4">
                                         <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
-                                            Neil Sims
+                                            {{ item.name }}
                                         </p>
                                         <p class="text-sm text-gray-500 truncate dark:text-gray-400">
-                                            emailarwindster.com
+                                            {{ item.email }} - <b> Agregado el
+                                            Dia: </b>{{ item.created_at | date:'dd/MM/yyyy' }}
                                         </p>
                                     </div>
                                 </div>
                             </li>
+                        } @empty {
+                            <li>No items found</li>
                         }
                     </ul>
                 </div>
@@ -39,19 +42,34 @@
                 <div class="w-full p-4 bg-white border border-gray-200 rounded-lg shadow sm:p-8 dark:bg-dark-theme ">
                     <div class="flex items-center justify-between p-3">
                         <h5 class="text-lg font-bold leading-none text-gray-900 dark:text-white">Recordatorios</h5>
+
+                        <button class="px-4 py-2 text-sm text-dark font-semibold bg-primary-300 rounded-md mb-3"
+                                (click)="actionNote(actions.add)">
+                            <i class="fa-solid fa-plus me-2"></i>
+                            Agregar
+                        </button>
                     </div>
                     <div class="flow-root p-3">
                         <ul role="list" class="divide-y divide-gray-200 dark:divide-gray-100">
                             @for (item of notes; track item) {
-                                <li class="py-3 sm:py-4">
-                                    <h5 class="mb-2 text-base font-bold tracking-tight text-gray-900 dark:text-white">
-                                        Noteworthy technology acquisitions 2021</h5>
-                                    <p class="font-normal text-gray-700 dark:text-gray-400">
-                                        Here are the biggest enterprise technology acquisitions of 2021 so far, in
-                                        reverse
-                                        chronological order.
-                                    </p>
-                                </li>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <h5 class="mb-2 text-base font-bold tracking-tight text-gray-900 dark:text-white">
+                                            Nota Agregada el Dia: {{ item.created_at | date:'dd/MM/yyyy' }}
+                                        </h5>
+                                        <p class="font-normal text-gray-700 dark:text-gray-400">
+                                            {{ item.description }}
+                                        </p>
+                                    </div>
+                                    <button class="px-4 py-2 text-sm text-white font-semibold bg-red-600 rounded-md"
+                                            [disabled]="loadProcess" matTooltip="Eliminar" matTooltipPosition="above"
+                                            (click)="deleteNote(item)">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            }
+                            @empty {
+                                <li>No items found</li>
                             }
                         </ul>
                     </div>

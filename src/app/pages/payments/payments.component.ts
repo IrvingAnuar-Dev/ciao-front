@@ -1,18 +1,21 @@
 import { Component, OnInit } from '@angular/core';
 import { CardCopyComponent } from './card-copy/card-copy.component';
 import { DialogService } from '../../_shared/modal/dialog.service';
-import { DocumentService, LocalStorageService, PaymentService } from '@services';
+import { LocalStorageService, PaymentService } from '@services';
 import { MatDialogConfig } from '@angular/material/dialog';
 import { Utils } from '../../_core/utils/Utils';
 import { UploadPaymentComponent } from './upload-payment/upload-payment.component';
 import { MatTooltip } from '@angular/material/tooltip';
+import { PdfViewerComponent } from '../../_view/pdf-viewer/pdf-viewer.component';
+import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
 
 @Component({
   selector: 'app-payments',
   standalone: true,
   imports: [
     CardCopyComponent,
-    MatTooltip
+    MatTooltip,
+    BtnColorDirective
   ],
   templateUrl: './payments.component.html',
   styleUrl: './payments.component.scss'
@@ -23,7 +26,7 @@ export class PaymentsComponent implements OnInit {
   isTeacher: boolean = false;
   isStudent: boolean = false;
   loadProcess: boolean = false;
-
+  paymentsAll : any[] = [];
   constructor(
           private dialogService: DialogService,
           private documentService: PaymentService,
@@ -45,9 +48,11 @@ export class PaymentsComponent implements OnInit {
   }
 
   private viewAdmin(): void {
+    this.loadProcess = true;
     this.documentService.getAll().subscribe({
       next: (data) => {
         console.log(data);
+        this.paymentsAll = data.payments;
       },
       complete: () => { this.loadProcess = false;},
       error: () => { this.loadProcess = false;}
@@ -58,7 +63,7 @@ export class PaymentsComponent implements OnInit {
     this.loadProcess = true;
     this.documentService.getByUser().subscribe({
       next: (data) => {
-
+        console.log(data);
       },
       complete: () => { this.loadProcess = false;},
       error: () => { this.loadProcess = false;}
@@ -95,6 +100,21 @@ export class PaymentsComponent implements OnInit {
         // });
       }
     });
+  }
+
+  showTestViewerPDF(document): void {
+    let dialogConfig = new MatDialogConfig();
+    dialogConfig.disableClose = false;
+    dialogConfig.autoFocus = true;
+    dialogConfig.width = '90%';
+    dialogConfig.data = {
+      title: 'Ver Archivo de Pago de ' + document.name,
+      dialogData: {
+        action: 'payments',
+        item: document
+      }
+    };
+    this.dialogService.open(PdfViewerComponent, dialogConfig);
   }
 
 }

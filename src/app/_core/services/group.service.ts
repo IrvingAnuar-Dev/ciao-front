@@ -27,7 +27,7 @@ export class GroupService {
     return this.http.put<any>(`${ this.baseUrl }/${ id }`, data);
   }
 
-  delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${ this.baseUrl }/${ id }`);
+  delete(id: number): Observable<any> {
+    return this.http.delete<any>(`${ this.baseUrl }/${ id }`);
   }
 }

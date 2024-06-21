@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
-import { DocumentService } from '@services';
+import { DocumentService, PaymentService } from '@services';
 import { UploadFileComponent } from '../../../_shared/upload-file/upload-file.component';
 import { BtnColorDirective } from '../../../_core/directives/btn-color.directive';
 
@@ -23,7 +23,7 @@ export class UploadPaymentComponent implements OnInit {
 
   constructor(
           private dialogRef: MatDialogRef<UploadPaymentComponent>,
-          private documentService: DocumentService,
+          private documentService: PaymentService,
   ) { }
 
   ngOnInit(): void { }
@@ -33,10 +33,6 @@ export class UploadPaymentComponent implements OnInit {
       return;
     }
     const params = this.uploadFileComponent.buildFormData;
-    const dataForm = {
-      type:this.dialogData.item.type,
-    }
-    params.append('data', JSON.stringify(dataForm));
 
     this.loadProcess = true;
     this.documentService.create(params).subscribe({

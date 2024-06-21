@@ -4,7 +4,7 @@
     </div>
 
     @if (isStudent) {
-        <div class="flex items-end flex-col gap-3">
+        <div class="flex items-end flex-row justify-end gap-3 mb-3">
             <div class="flex flex-col gap-2">
                 <p class="fw-bold ms-2"> Facturar </p>
                 <app-card-copy/>
@@ -36,7 +36,7 @@
                 <tr>
                     <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300"> Comprobante de Pago</td>
                     <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Comprobante</td>
-                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Sin Carga'</td>
+                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Sin Cargar</td>
                     <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">
                         <button type="button" matTooltip="Cargar Archivo" matTooltipPosition="above"
                                 (click)="uploadDocument()"
@@ -56,6 +56,46 @@
     }
 
     @if (isAdmin) {
+        <div class="overflow-x-scroll-40">
+            <table class="min-w-full bg-white dark:bg-dark-theme">
+                <thead>
+                <tr>
+                    <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                        Nombre del Estudiante
+                    </th>
+                    <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                        Correo del Estudiante
+                    </th>
+                    <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                        Estatus del Comprobante
+                    </th>
+                    <th class="px-6 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                        Acciones
+                    </th>
+                </tr>
+                </thead>
 
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-100">
+                    @for (document of paymentsAll; track document) {
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">{{ document.name }}</td>
+                            <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">{{ document.email }}</td>
+                            <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">
+                                {{ document.payment === null ? 'Sin Cargar': ( document.payment?.status === 0 ? 'En Verificacion': 'Verificado' ) }}
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">
+                                <button type="button" matTooltip="Ver Archivo" class="ms-2"
+                                        matTooltipPosition="above" [disabled]="document.payment === null"
+                                        (click)="showTestViewerPDF(document)" btn-color color="primary">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    } @empty {
+                        No se han cargado documentos
+                    }
+                </tbody>
+            </table>
+        </div>
     }
 </div>

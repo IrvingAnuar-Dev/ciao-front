@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
-import { NgClass } from '@angular/common';
+import { NgClass, NgIf } from '@angular/common';
 import { FilterPipe } from '../../_core/pipes/filter.pipe';
 import { FormsModule } from '@angular/forms';
-import { Course, COURSES } from './groups.mockup';
 import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { TableActions } from '../../_shared/table/TableActions';
@@ -13,6 +12,7 @@ import { Modal } from '../../_core/utils/Modal';
 import { DialogService } from '../../_shared/modal/dialog.service';
 import { ActionGroupComponent } from './action-group/action-group.component';
 import { GroupService } from '@services';
+import { MatProgressBar } from '@angular/material/progress-bar';
 
 @Component({
   selector: 'app-groups',
@@ -23,18 +23,21 @@ import { GroupService } from '@services';
     FormsModule,
     BtnColorDirective,
     MatMenu,
-    MatMenuTrigger
+    MatMenuTrigger,
+    MatProgressBar,
+    NgIf
   ],
   templateUrl: './groups.component.html',
   styleUrl: './groups.component.scss'
 })
 export class GroupsComponent {
-  groups: Course[] = COURSES;
+  groups: any[] = [];
   searchText: string;
   viewTable: boolean = true;
 
   selectItem: any;
   actions = TableActions;
+  loadProcess: boolean = false;
 
   constructor(
           private dialogService: DialogService,
@@ -43,13 +46,14 @@ export class GroupsComponent {
   ) { }
 
   ngOnInit(): void {
-    // this.groupService.getAll().subscribe({
-    //   next: (data) => {
-    //     console.log(data);
-    //   },
-    //   complete: () => { },
-    //   error: () => { }
-    // });
+    this.loadProcess = true;
+    this.groupService.getAll().subscribe({
+      next: (data) => {
+        this.groups = data;
+      },
+      complete: () => {   this.loadProcess = false; },
+      error: () => {   this.loadProcess = false; }
+    });
   }
 
   setItem(item): void {
@@ -90,6 +94,32 @@ export class GroupsComponent {
     });
   }
 
+  actionCourse(): void {
+    const item = this.selectItem;
+    if (item === undefined) {
+      return;
+    }
+
+    const config: MatDialogConfig<any> = {
+      width: '50%',
+      disableClose: true,
+      data: {
+        title: 'Cursos del Grupo: ' + this.selectItem.name,
+        dialogData: {
+          action: 'view',
+          item: this.selectItem
+        }
+      }
+    };
+
+    const dialogRef = this.dialogService.open(ActionGroupComponent, config);
+    dialogRef.afterClosed().subscribe(result => {
+      if (Utils.isObject(result)) {
+
+      }
+    });
+  }
+
   viewStudents(): void {
     const config: MatDialogConfig<any> = {
       width: '50%',
@@ -108,21 +138,27 @@ export class GroupsComponent {
 
   deleteItem(): void {
     const item = this.selectItem;
-    console.log(item);
+    if (item === undefined) {
+      return;
+    }
     Modal.confirmationDialog(this.dialog, {
       title: '¿Estás seguro?',
       message: 'Esto realizará una acción irreversible.',
     }).afterClosed().subscribe((result: boolean) => {
       if (result) {
-        // this.userService.delete(id).subscribe({
-        //   next: () => {
-        //     console.log('User deleted successfully');
-        //     // Actualizar la lista de usuarios después de eliminar
-        //
-        //   },
-        //   complete: () => { },
-        //   error: (  ) => { }
-        // });
+        this.loadProcess = true;
+        this.groupService.delete(item.id).subscribe({
+          next: (response) => {
+            if (response.status) {
+              const index = this.groups.findIndex(student => student.id === item.id);
+              if (index !== -1) {
+                this.groups.splice(index, 1);
+              }
+            }
+          },
+          complete: () => { this.loadProcess = false; },
+          error: () => { this.loadProcess = false; }
+        });
       }
     });
   }
