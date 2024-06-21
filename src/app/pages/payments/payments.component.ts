@@ -1,5 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CardCopyComponent } from './card-copy/card-copy.component';
+import { DialogService } from '../../_shared/modal/dialog.service';
+import { DocumentService, LocalStorageService, PaymentService } from '@services';
+import { MatDialogConfig } from '@angular/material/dialog';
+import { Utils } from '../../_core/utils/Utils';
+import { UploadPaymentComponent } from './upload-payment/upload-payment.component';
 
 @Component({
   selector: 'app-payments',
@@ -10,6 +15,84 @@ import { CardCopyComponent } from './card-copy/card-copy.component';
   templateUrl: './payments.component.html',
   styleUrl: './payments.component.scss'
 })
-export class PaymentsComponent {
+export class PaymentsComponent implements OnInit {
+  userData: any;
+  isAdmin: boolean = false;
+  isTeacher: boolean = false;
+  isStudent: boolean = false;
+  loadProcess: boolean = false;
+
+  constructor(
+          private dialogService: DialogService,
+          private documentService: PaymentService,
+          private localStorageService: LocalStorageService
+  ) {}
+
+  ngOnInit(): void {
+    this.userData = this.localStorageService.getUserData;
+
+    if (this.userData.role.code === 'admin') {
+      this.isAdmin = true;
+      this.viewAdmin();
+      return;
+    }
+    if (this.userData.role.code === 'student') {
+      this.isStudent = true;
+      this.viewStudent();
+    }
+  }
+
+  private viewAdmin(): void {
+    this.documentService.getAll().subscribe({
+      next: (data) => {
+        console.log(data);
+      },
+      complete: () => { this.loadProcess = false;},
+      error: () => { this.loadProcess = false;}
+    });
+  }
+
+  private viewStudent(): void {
+    this.loadProcess = true;
+    this.documentService.getByUser().subscribe({
+      next: (data) => {
+
+      },
+      complete: () => { this.loadProcess = false;},
+      error: () => { this.loadProcess = false;}
+    });
+  }
+
+  uploadDocument(document): void {
+    const config: MatDialogConfig<any> = {
+      width: '50%',
+      disableClose: true,
+      data: {
+        title: 'Cargar Archivo de Pago',
+        dialogData: {
+          action: 'upload',
+          item: document
+        }
+      }
+    };
+
+    const dialogRef = this.dialogService.open(UploadPaymentComponent, config);
+    dialogRef.afterClosed().subscribe(result => {
+      if (Utils.isObject(result)) {
+        // const document = result.data;
+        // this.documentsAll = this.documentsAll.filter(val => val.type !== document.type);
+        // this.documentsAll.push(document);
+        //
+        // this.documents = this.documents.map(val => {
+        //   const search = this.documentsAll.some(document => document.type == val.type);
+        //   if (search) {
+        //     val = this.documentsAll.find(document => document.type == val.type);
+        //   }
+        //   val.upload = search;
+        //   return { ...val };
+        // });
+      }
+    });
+  }
 
 }

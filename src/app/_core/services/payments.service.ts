@@ -7,9 +7,17 @@ import { environment } from '@environment';
   providedIn: 'root'
 })
 export class PaymentService {
-  private readonly baseUrl: string = environment.apiUrl + '/api/payments';
+  private readonly baseUrl: string = environment.apiUrl + '/api/payment';
 
   constructor(private http: HttpClient) { }
+
+  getAll(): Observable<any> {
+    return this.http.get<any>(this.baseUrl);
+  }
+
+  getByUser(): Observable<any> {
+    return this.http.get<any>(this.baseUrl + '/user' );
+  }
 
   getById(id: number): Observable<any> {
     return this.http.get<any>(`${ this.baseUrl }/${ id }`);

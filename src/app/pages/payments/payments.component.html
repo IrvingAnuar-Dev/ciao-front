@@ -3,17 +3,20 @@
         <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Pagos</h2>
     </div>
 
+    @if (isStudent) {
+        <div class="flex items-end flex-col gap-3">
+            <div class="flex flex-col gap-2">
+                <p class="fw-bold ms-2"> Facturar </p>
+                <app-card-copy/>
+            </div>
 
-    <div class="flex items-end flex-col gap-3">
-        <div class="flex flex-col gap-2">
-            <p class="fw-bold ms-2"> Facturar </p>
-            <app-card-copy/>
+            <div class="flex flex-col gap-2">
+                <p class="fw-bold ms-2"> No Requiere Facturar </p>
+                <app-card-copy/>
+            </div>
         </div>
+    }
 
-        <div class="flex flex-col gap-2">
-            <p class="fw-bold ms-2"> No Requiere Facturar </p>
-            <app-card-copy/>
-        </div>
-    </div>
-
+    @if (isAdmin) {
+    }
 </div>
