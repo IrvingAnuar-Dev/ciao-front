@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { PdfJsViewerComponent } from 'ng2-pdfjs-viewer/src/ng2-pdfjs-viewer.component';
 import { environment } from '@environment';
 import { MatButton } from '@angular/material/button';
@@ -7,6 +7,7 @@ import { PdfJsViewerModule } from 'ng2-pdfjs-viewer';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { NgIf } from '@angular/common';
 import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
+import { DocumentService } from '@services';
 
 @Component({
   selector: 'app-pdf-viewer',
@@ -17,16 +18,30 @@ import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
 })
 export class PdfViewerComponent implements OnInit {
   @ViewChild('pdfJsViewerComponent') pdfJsViewerComponent: PdfJsViewerComponent;
-
+  @Input() dialogData: any;
   src: Uint8Array | any;
   pdfAssetsPath: string = environment.pdfjsAssetsPath;
   loading: boolean = true;
 
-  constructor() { }
+  constructor( private documentService: DocumentService,) { }
 
   ngOnInit(): void {
-    this.src = 'https://s29.q4cdn.com/175625835/files/doc_downloads/test.pdf';
-    this.loading = false;
+    if (this.dialogData === undefined) {
+      this.src = 'https://s29.q4cdn.com/175625835/files/doc_downloads/test.pdf';
+      this.loading = false;
+      return;
+    }
+
+    this.loading = true;
+    const { id } = this.dialogData.item;
+    this.documentService.getById(id).subscribe({
+      next: (data) => {
+        this.src = Uint8Array.from(atob(data.document64), c => c.charCodeAt(0));
+      },
+      complete: () => { this.loading = false;},
+      error: () => { this.loading = false;}
+    });
+
   }
 
 }

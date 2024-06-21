@@ -43,13 +43,13 @@ export class GroupsComponent {
   ) { }
 
   ngOnInit(): void {
-    this.groupService.getAll().subscribe({
-      next: (data) => {
-        console.log(data);
-      },
-      complete: () => { },
-      error: () => { }
-    });
+    // this.groupService.getAll().subscribe({
+    //   next: (data) => {
+    //     console.log(data);
+    //   },
+    //   complete: () => { },
+    //   error: () => { }
+    // });
   }
 
   setItem(item): void {
