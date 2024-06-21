@@ -34,7 +34,7 @@
                     <div class="sm:col-span-3">
                         <label for="phone"
                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Teléfono</label>
-                        <input type="text" name="phone" id="phone" cs-input>
+                        <input type="text" name="phone" id="phone" cs-input [value]="userData.teacher.phone">
                     </div>
                 </div>
 
@@ -42,22 +42,25 @@
                     <div class="sm:col-span-3">
                         <label for="curp"
                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">CURP</label>
-                        <input type="text" name="curp" id="curp" cs-input>
+                        <input type="text" name="curp" id="curp" cs-input [value]="userData.teacher.curp">
                     </div>
 
                     <div class="sm:col-span-3">
                         <label for="cedula"
                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Cédula</label>
-                        <input type="text" name="cedula" id="cedula" cs-input>
+                        <input type="text" name="cedula" id="cedula" cs-input [value]="userData.teacher.cedula">
                     </div>
                 </div>
 
                 <div>
                     <label for="ine" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">INE</label>
-                    <input type="text" name="ine" id="ine" cs-input>
+                    <input type="text" name="ine" id="ine" cs-input [value]="userData.teacher.ine">
                 </div>
             </ng-container>
 
+            <ng-container *ngIf="isStudent">
+
+            </ng-container>
 
             <!--            <div class="mb-4">-->
             <!--                <label for="old-password"-->

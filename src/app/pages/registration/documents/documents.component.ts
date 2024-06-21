@@ -7,12 +7,6 @@ import { UploadDocumentComponent } from './upload-document/upload-document.compo
 import { Utils } from '../../../_core/utils/Utils';
 import { DocumentService } from '@services';
 
-interface Documents {
-  name: string
-  document: string
-  upload: string
-}
-
 @Component({
   selector: 'app-documents',
   standalone: true,
@@ -24,16 +18,16 @@ interface Documents {
   styleUrl: './documents.component.scss'
 })
 export class DocumentsComponent implements OnInit {
-  documents: Documents[] = [
-    { name: 'Cedula', document: 'Project 1', upload: 'High' },
-    { name: 'Curp', document: 'Acme GTM', upload: 'Low', },
-    { name: 'Acta de Nacimiento', document: 'Acme GTM', upload: 'High' },
-    { name: 'INE', document: 'Website launch', upload: 'Low' },
-    { name: 'Carta Pasante', document: 'Bug fixes', upload: 'Medium', }
+  documents: any[] = [
+    { name: 'Cedula', type: 'Cedula', upload: '' },
+    { name: 'Curp', type: 'Curp', upload: '', },
+    { name: 'Acta de Nacimiento', type: 'Acta de Nacimiento', upload: '' },
+    { name: 'INE', type: 'WINE', upload: '' },
+    { name: 'Carta Pasante', type: 'Carta Pasante', upload: '', }
   ];
   viewTable: boolean = true;
   loadProcess: boolean = false;
-
+  documentsAll = [];
   constructor(
           private dialogService: DialogService,
           private documentService: DocumentService,
@@ -43,22 +37,23 @@ export class DocumentsComponent implements OnInit {
     this.loadProcess = true;
     this.documentService.getByUser().subscribe({
       next: (data) => {
-        console.log(data);
+        this.documentsAll = data.document;
+        this.documents = this.documents.map(val => {
+          val.upload = this.documentsAll.some(document => document.type == val.type);
+          return { ...val };
+        });
       },
       complete: () => { this.loadProcess =false;},
       error: () => { this.loadProcess =false;}
     });
   }
 
-  uploadDocument(document: Documents): void {
-    console.log(document);
-    // const title: string = action === TableActions.add ? 'Nuevo Usuario':'Editar Usuario ' + item.name;
-
+  uploadDocument(document): void {
     const config: MatDialogConfig<any> = {
       width: '50%',
       disableClose: true,
       data: {
-        title: 'Cargar Archivo ' + document.name,
+        title: 'Cargar Archivo ' + document.type,
         dialogData: {
           action: 'upload',
           item: document
@@ -69,7 +64,14 @@ export class DocumentsComponent implements OnInit {
     const dialogRef = this.dialogService.open(UploadDocumentComponent, config);
     dialogRef.afterClosed().subscribe(result => {
       if (Utils.isObject(result)) {
-        console.log(result);
+        const document = result.data;
+        this.documentsAll = this.documentsAll.filter(val => val.type !== document.type);
+        this.documentsAll.push(document);
+
+        this.documents = this.documents.map(val => {
+          val.upload = this.documentsAll.some(document => document.type == val.type);
+          return { ...val };
+        });
       }
     });
   }

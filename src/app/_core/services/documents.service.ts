@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@environment';
 
-
 @Injectable({
   providedIn: 'root'
 })
@@ -12,8 +11,8 @@ export class DocumentService {
 
   constructor(private http: HttpClient) { }
 
-  getByUser(): Observable<any[]> {
-    return this.http.get<Document[]>(this.baseUrl + '/user' );
+  getByUser(): Observable<any> {
+    return this.http.get<any>(this.baseUrl + '/user' );
   }
 
   getById(id: number): Observable<any> {
