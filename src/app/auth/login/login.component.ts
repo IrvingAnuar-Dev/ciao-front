@@ -41,17 +41,18 @@ export class LoginComponent implements OnInit {
       return;
     }
 
-    const params = {
-      userName: this.formGroup.get('email').value,
-      password: this.formGroup.get('password').value,
-    };
+    // const params = {
+    //   userName: this.formGroup.get('email').value,
+    //   password: this.formGroup.get('password').value,
+    // };
     this.loadProcess = true;
-    this.authService.login(params).subscribe({
+    this.authService.login(this.formGroup.value).subscribe({
       next: (response) => {
-        if (response.status && response.jwt !== null) {
+        if (response.status) {
           this.remember(this.formGroup.value);
-          this.localStorage.storeToken(response.jwt);
-          this.localStorage.setSessionStorage('user', response.userName);
+          console.log(response);
+          this.localStorage.storeToken(response.token);
+          this.localStorage.setSessionStorage('user', response.user);
           this.router.navigate([ '/layout' ]);
         }
       },

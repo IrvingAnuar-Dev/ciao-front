@@ -21,7 +21,7 @@ export class AuthenticationService {
 
   constructor(private http: HttpClient) { }
 
-  login(userRequest: AuthLoginRequest): Observable<any> {
-    return this.http.post<any>(`${this.baseUrl}/log-in`, userRequest);
+  login(userRequest): Observable<any> {
+    return this.http.post<any>(environment.apiUrl + '/api/login', userRequest);
   }
 }
