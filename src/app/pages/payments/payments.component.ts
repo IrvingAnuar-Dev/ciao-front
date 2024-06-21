@@ -5,13 +5,15 @@ import { DocumentService, LocalStorageService, PaymentService } from '@services'
 import { MatDialogConfig } from '@angular/material/dialog';
 import { Utils } from '../../_core/utils/Utils';
 import { UploadPaymentComponent } from './upload-payment/upload-payment.component';
+import { MatTooltip } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-payments',
   standalone: true,
-    imports: [
-        CardCopyComponent
-    ],
+  imports: [
+    CardCopyComponent,
+    MatTooltip
+  ],
   templateUrl: './payments.component.html',
   styleUrl: './payments.component.scss'
 })
@@ -63,7 +65,7 @@ export class PaymentsComponent implements OnInit {
     });
   }
 
-  uploadDocument(document): void {
+  uploadDocument(): void {
     const config: MatDialogConfig<any> = {
       width: '50%',
       disableClose: true,
@@ -71,7 +73,7 @@ export class PaymentsComponent implements OnInit {
         title: 'Cargar Archivo de Pago',
         dialogData: {
           action: 'upload',
-          item: document
+          item: ''
         }
       }
     };
