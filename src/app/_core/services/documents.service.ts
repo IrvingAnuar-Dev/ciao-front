@@ -11,6 +11,10 @@ export class DocumentService {
 
   constructor(private http: HttpClient) { }
 
+  getAll(): Observable<any> {
+    return this.http.get<any>(this.baseUrl);
+  }
+
   getByUser(): Observable<any> {
     return this.http.get<any>(this.baseUrl + '/user' );
   }

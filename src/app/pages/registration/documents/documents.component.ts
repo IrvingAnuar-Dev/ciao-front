@@ -5,15 +5,17 @@ import { DialogService } from '../../../_shared/modal/dialog.service';
 import { MatDialogConfig } from '@angular/material/dialog';
 import { UploadDocumentComponent } from './upload-document/upload-document.component';
 import { Utils } from '../../../_core/utils/Utils';
-import { DocumentService } from '@services';
+import { DocumentService, LocalStorageService } from '@services';
 import { PdfViewerComponent } from '../../../_view/pdf-viewer/pdf-viewer.component';
+import { BtnColorDirective } from '../../../_core/directives/btn-color.directive';
 
 @Component({
   selector: 'app-documents',
   standalone: true,
   imports: [
     MatTooltip,
-    NgClass
+    NgClass,
+    BtnColorDirective
   ],
   templateUrl: './documents.component.html',
   styleUrl: './documents.component.scss'
@@ -29,12 +31,43 @@ export class DocumentsComponent implements OnInit {
   viewTable: boolean = true;
   loadProcess: boolean = false;
   documentsAll = [];
+
+  userData: any;
+  isAdmin: boolean = false;
+  isTeacher: boolean = false;
+  isStudent: boolean = false;
+
   constructor(
           private dialogService: DialogService,
           private documentService: DocumentService,
+          private localStorageService: LocalStorageService
           ) {}
 
   ngOnInit(): void {
+    this.userData = this.localStorageService.getUserData;
+
+    if (this.userData.role.code === 'admin') {
+      this.isAdmin = true;
+      this.viewAdmin();
+      return;
+    }
+    if (this.userData.role.code === 'student') {
+      this.isStudent = true;
+      this.viewStudent();
+    }
+  }
+
+  private viewAdmin(): void {
+    this.documentService.getAll().subscribe({
+      next: (data) => {
+        this.documentsAll = data.document;
+      },
+      complete: () => { this.loadProcess = false;},
+      error: () => { this.loadProcess = false;}
+    });
+  }
+
+  private viewStudent(): void {
     this.loadProcess = true;
     this.documentService.getByUser().subscribe({
       next: (data) => {
@@ -48,8 +81,8 @@ export class DocumentsComponent implements OnInit {
           return { ...val };
         });
       },
-      complete: () => { this.loadProcess =false;},
-      error: () => { this.loadProcess =false;}
+      complete: () => { this.loadProcess = false;},
+      error: () => { this.loadProcess = false;}
     });
   }
 
