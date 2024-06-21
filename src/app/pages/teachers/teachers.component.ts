@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NgClass, NgForOf } from '@angular/common';
+import { NgClass, NgForOf, NgIf } from '@angular/common';
 import { FilterPipe } from '../../_core/pipes/filter.pipe';
 import { Teacher } from './teachers.mockup';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +14,8 @@ import { ActionTeacherComponent } from './action-teacher/action-teacher.componen
 import { DialogService } from '../../_shared/modal/dialog.service';
 import { ViewStudentsComponent } from './view-students/view-students.component';
 import { studentsMockup } from '../students/students.mockup';
-import { TeacherService } from '@services';
+import { TeacherService, UserService } from '@services';
+import { MatProgressBar } from '@angular/material/progress-bar';
 
 @Component({
   selector: 'app-teachers',
@@ -28,22 +29,26 @@ import { TeacherService } from '@services';
     MatMenuItem,
     NgForOf,
     MatMenuTrigger,
-    BtnColorDirective
+    BtnColorDirective,
+    MatProgressBar,
+    NgIf
   ],
   templateUrl: './teachers.component.html',
   styleUrl: './teachers.component.scss'
 })
-export class TeachersComponent implements OnInit{
+export class TeachersComponent implements OnInit {
   teachers: Teacher[] = [];
   searchText: string;
   viewTable: boolean = true;
 
   selectItem: any;
   actions = TableActions;
+  loadProcess: boolean = false;
 
   constructor(
           private dialogService: DialogService,
           private teacherService: TeacherService,
+          private userService: UserService,
           public dialog: MatDialog
   ) { }
 
@@ -51,7 +56,6 @@ export class TeachersComponent implements OnInit{
     this.teacherService.getAll().subscribe({
       next: (data) => {
         this.teachers = data;
-        console.log(data);
       },
       complete: () => { },
       error: () => { }
@@ -114,24 +118,26 @@ export class TeachersComponent implements OnInit{
 
   deleteItem(): void {
     const item = this.selectItem;
-    console.log(item);
     Modal.confirmationDialog(this.dialog, {
       title: '¿Estás seguro?',
       message: 'Esto realizará una acción irreversible.',
     }).afterClosed().subscribe((result: boolean) => {
       if (result) {
-        // this.userService.delete(id).subscribe({
-        //   next: () => {
-        //     console.log('User deleted successfully');
-        //     // Actualizar la lista de usuarios después de eliminar
-        //
-        //   },
-        //   complete: () => { },
-        //   error: (  ) => { }
-        // });
+        this.loadProcess = true;
+        this.userService.delete(item.id).subscribe({
+          next: (response) => {
+            if (response.status) {
+              const index = this.teachers.findIndex(student => student.id === item.id);
+              if (index !== -1) {
+                this.teachers.splice(index, 1);
+              }
+            }
+          },
+          complete: () => {this.loadProcess = false; },
+          error: () => { this.loadProcess = false; }
+        });
       }
     });
   }
 
-    protected readonly students = studentsMockup;
 }

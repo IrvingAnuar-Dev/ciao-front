@@ -15,8 +15,6 @@ export class UserDataComponent implements OnInit {
 
   ngOnInit(): void {
     this.userData = this.localStorageService.getUserData;
-
-    console.log(this.userData);
   }
 
 }

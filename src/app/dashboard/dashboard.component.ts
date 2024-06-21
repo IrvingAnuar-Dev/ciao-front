@@ -7,7 +7,7 @@ import { BreakpointObserver, Breakpoints, BreakpointState } from '@angular/cdk/l
 import { AccordionMenuComponent, MenuItem } from '../_shared/accordion-menu/accordion-menu.component';
 import { Menu } from './menu';
 import { ThemeToggleComponent } from '../_shared/toggle-theme/theme-toggle.component';
-import { LogoutService } from '@services';
+import { LocalStorageService, LogoutService } from '@services';
 import { UserDataComponent } from './user-data/user-data.component';
 import { PdfViewerComponent } from '../_view/pdf-viewer/pdf-viewer.component';
 import { DialogService } from '../_shared/modal/dialog.service';
@@ -23,7 +23,7 @@ import { MatDialogConfig } from '@angular/material/dialog';
 export class DashboardComponent implements OnInit, OnDestroy {
   @ViewChild('drawer', { static: true }) sidenav: any;
 
-  menuItems: MenuItem[] = Menu;
+  menuItems: MenuItem[] = [];
 
   isSidenavOpened: boolean = false;
 
@@ -34,11 +34,27 @@ export class DashboardComponent implements OnInit, OnDestroy {
   constructor(
           public breakpointObserver: BreakpointObserver,
           public logoutService: LogoutService,
-          public dialogService: DialogService
+          public dialogService: DialogService,
+          private localStorageService: LocalStorageService
   ) { }
 
   ngOnInit(): void {
+    const userData = this.localStorageService.getUserData;
 
+    if (userData.role.code === 'admin') {
+      this.menuItems = Menu;
+      return;
+    }
+    if (userData.role.code === 'teacher') {
+      const labelTeacher = [ 'Grupos', 'Calificaciones' ];
+      this.menuItems = Menu.filter(val => labelTeacher.includes(val.label));
+      return;
+    }
+    if (userData.role.code === 'student') {
+      const labelStudents = [ 'Pagos', 'Documentos' ];
+      this.menuItems = Menu.filter(val => labelStudents.includes(val.label));
+      return;
+    }
   }
 
   toggleSidenav(): any {

@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { studentsMockup } from './students.mockup';
 import { MatTooltip } from '@angular/material/tooltip';
 import { NgClass, NgIf } from '@angular/common';
 import { FilterPipe } from '../../_core/pipes/filter.pipe';
@@ -14,7 +13,6 @@ import { DialogService } from '../../_shared/modal/dialog.service';
 import { Modal } from '../../_core/utils/Modal';
 import { UserService } from '@services';
 import { MatProgressBar } from '@angular/material/progress-bar';
-import { log } from '@angular-devkit/build-angular/src/builders/ssr-dev-server';
 
 @Component({
   selector: 'app-students',
@@ -107,6 +105,12 @@ export class StudentsComponent implements OnInit {
         this.userService.delete(item.id).subscribe({
           next: (response) => {
             console.log(response);
+            if (response.status) {
+              const index = this.students.findIndex(student => student.id === item.id);
+              if (index !== -1) {
+                this.students.splice(index, 1);
+              }
+            }
           },
           complete: () => {this.loadProcess = false; },
           error: () => { this.loadProcess = false; }

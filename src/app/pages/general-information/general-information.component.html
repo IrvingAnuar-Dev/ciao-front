@@ -14,44 +14,77 @@
     <div class="w-3/4">
         <form>
             <div class="mb-4">
+
                 <label for="username"
                        class="block text-sm font-bold text-gray-700 dark:text-gray-300">Username</label>
                 <input type="text" id="username"
                        class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white"
-                       value="Jacqueline Calderon Neira">
+                       [value]="userData.name">
             </div>
+
             <div class="mb-4">
                 <label for="email" class="block text-sm font-bold mt-2 text-gray-700 dark:text-gray-300">Email</label>
                 <input type="email" id="email"
                        class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white"
-                       value="ciao-dental@ciaos-salud.com">
-            </div>
-            <div class="mb-4">
-                <label for="old-password"
-                       class="block text-sm font-bold mt-2 text-gray-700 dark:text-gray-300">Password</label>
-                <input type="password" id="old-password" placeholder="Anterior contraseña"
-                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white">
-            </div>
-            <div class="mb-4">
-                <input type="password" id="new-password" placeholder="Nueva contraseña"
-                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white">
-            </div>
-            <div class="mb-4">
-                <input type="password" id="confirm-password" placeholder="Vuelve a ingresar la nueva contraseña"
-                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white">
-            </div>
-            <div class="mb-4">
-                <label for="bio" class="block text-sm font-bold mt-2 text-gray-700 dark:text-gray-300">Bio</label>
-                <textarea id="bio" rows="3"
-                          class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white">Dra especializada en Ortodoncia.</textarea>
+                       [value]="userData.email">
             </div>
 
-            <div class="w-1/4 mt-3">
-                <button type="submit"
-                        class="w-full py-2 px-4 bg-black text-white font-semibold rounded-md shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600">
-                    Guardar cambios
-                </button>
-            </div>
+            <ng-container *ngIf="isTeacher">
+                <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
+                    <div class="sm:col-span-3">
+                        <label for="phone"
+                               class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Teléfono</label>
+                        <input type="text" name="phone" id="phone" cs-input>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
+                    <div class="sm:col-span-3">
+                        <label for="curp"
+                               class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">CURP</label>
+                        <input type="text" name="curp" id="curp" cs-input>
+                    </div>
+
+                    <div class="sm:col-span-3">
+                        <label for="cedula"
+                               class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Cédula</label>
+                        <input type="text" name="cedula" id="cedula" cs-input>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="ine" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">INE</label>
+                    <input type="text" name="ine" id="ine" cs-input>
+                </div>
+            </ng-container>
+
+
+            <!--            <div class="mb-4">-->
+            <!--                <label for="old-password"-->
+            <!--                       class="block text-sm font-bold mt-2 text-gray-700 dark:text-gray-300">Password</label>-->
+            <!--                <input type="password" id="old-password" placeholder="Anterior contraseña"-->
+            <!--                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white">-->
+            <!--            </div>-->
+            <!--            <div class="mb-4">-->
+            <!--                <input type="password" id="new-password" placeholder="Nueva contraseña"-->
+            <!--                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white">-->
+            <!--            </div>-->
+            <!--            <div class="mb-4">-->
+            <!--                <input type="password" id="confirm-password" placeholder="Vuelve a ingresar la nueva contraseña"-->
+            <!--                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white">-->
+            <!--            </div>-->
+            <!--            <div class="mb-4">-->
+            <!--                <label for="bio" class="block text-sm font-bold mt-2 text-gray-700 dark:text-gray-300">Bio</label>-->
+            <!--                <textarea id="bio" rows="3"-->
+            <!--                          class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white">Dra especializada en Ortodoncia.</textarea>-->
+            <!--            </div>-->
+
+            <!--            <div class="w-1/4 mt-3">-->
+            <!--                <button type="submit"-->
+            <!--                        class="w-full py-2 px-4 bg-black text-white font-semibold rounded-md shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600">-->
+            <!--                    Guardar cambios-->
+            <!--                </button>-->
+            <!--            </div>-->
         </form>
     </div>
 </div>

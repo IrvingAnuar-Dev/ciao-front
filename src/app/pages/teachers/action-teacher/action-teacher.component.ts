@@ -3,8 +3,10 @@ import { BtnColorDirective } from '../../../_core/directives/btn-color.directive
 import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TableActions } from '../../../_shared/table/TableActions';
-import { TeacherService } from '@services';
+import { TeacherService, UserService } from '@services';
 import { CsInputDirective } from '../../../_core/directives/cs-input.directive';
+import { MatProgressBar } from '@angular/material/progress-bar';
+import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-action-teacher',
@@ -13,7 +15,9 @@ import { CsInputDirective } from '../../../_core/directives/cs-input.directive';
     BtnColorDirective,
     MatDialogClose,
     ReactiveFormsModule,
-    CsInputDirective
+    CsInputDirective,
+    MatProgressBar,
+    NgIf
   ],
   templateUrl: './action-teacher.component.html',
   styleUrl: './action-teacher.component.scss'
@@ -22,24 +26,31 @@ export class ActionTeacherComponent implements OnInit {
   @Input() dialogData: any;
 
   formGroup: FormGroup;
+  formGroupTeacher: FormGroup;
   loadProcess: boolean = false;
 
   constructor(
           private dialogRef: MatDialogRef<ActionTeacherComponent>,
           private teacherService: TeacherService,
+          private userService: UserService,
   ) { }
 
   ngOnInit(): void {
     const { action, item } = this.dialogData;
 
     this.formGroup = new FormGroup({
-      name: new FormControl('', [Validators.required]),
-      lastName: new FormControl('', [Validators.required]),
-      phone: new FormControl('', [Validators.required]),
-      email: new FormControl('', [Validators.required, Validators.email]),
+      email: new FormControl('', [ Validators.required ]),
+      name: new FormControl('', [ Validators.required ]),
+      role_id: new FormControl(2, [ Validators.required ]),
+    });
+
+    this.formGroupTeacher = new FormGroup({
+      // first_name: new FormControl('', [Validators.required]),
+      last_name: new FormControl('', [Validators.required]),
       curp: new FormControl('', [Validators.required]),
+      ine: new FormControl('', [Validators.required]),
       cedula: new FormControl('', [Validators.required]),
-      ine: new FormControl('', [Validators.required])
+      phone: new FormControl('', [Validators.required])
     });
 
     if (action === TableActions.edit) {
@@ -48,7 +59,7 @@ export class ActionTeacherComponent implements OnInit {
   }
 
   onSubmit(): void {
-    if (this.formGroup.invalid) {
+    if (this.formGroup.invalid && this.formGroupTeacher.invalid) {
       return;
     }
 
@@ -64,13 +75,21 @@ export class ActionTeacherComponent implements OnInit {
   }
 
   private add(params): void {
-    this.teacherService.create(params).subscribe({
+    const teacherValue = this.formGroupTeacher.value;
+    params['password'] = '123456';
+    const paramsAll = {
+      users: params,
+      teacherForm: {
+        first_name: params.name,
+        ...teacherValue
+      },
+    };
+
+    this.userService.createUser(paramsAll).subscribe({
       next: (response) => {
-        console.log(response);
-        // if (response.status) {
-        //   this.dialogRef.close(response);
-        //   this.passwordService.sendMail(newUser).subscribe(() => {});
-        // }
+        if (response.status) {
+          this.dialogRef.close(response);
+        }
       },
       complete: () => {  this.loadProcess = false; },
       error: () => {

@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatTooltip } from '@angular/material/tooltip';
 import { NgClass } from '@angular/common';
 import { DialogService } from '../../../_shared/modal/dialog.service';
 import { MatDialogConfig } from '@angular/material/dialog';
 import { UploadDocumentComponent } from './upload-document/upload-document.component';
 import { Utils } from '../../../_core/utils/Utils';
+import { DocumentService } from '@services';
 
 interface Documents {
   name: string
@@ -22,7 +23,7 @@ interface Documents {
   templateUrl: './documents.component.html',
   styleUrl: './documents.component.scss'
 })
-export class DocumentsComponent {
+export class DocumentsComponent implements OnInit {
   documents: Documents[] = [
     { name: 'Cedula', document: 'Project 1', upload: 'High' },
     { name: 'Curp', document: 'Acme GTM', upload: 'Low', },
@@ -31,8 +32,23 @@ export class DocumentsComponent {
     { name: 'Carta Pasante', document: 'Bug fixes', upload: 'Medium', }
   ];
   viewTable: boolean = true;
+  loadProcess: boolean = false;
 
-  constructor(private dialogService: DialogService) {}
+  constructor(
+          private dialogService: DialogService,
+          private documentService: DocumentService,
+          ) {}
+
+  ngOnInit(): void {
+    this.loadProcess = true;
+    this.documentService.getByUser().subscribe({
+      next: (data) => {
+        console.log(data);
+      },
+      complete: () => { this.loadProcess =false;},
+      error: () => { this.loadProcess =false;}
+    });
+  }
 
   uploadDocument(document: Documents): void {
     console.log(document);
@@ -61,4 +77,5 @@ export class DocumentsComponent {
   changeView(type: string): void {
     this.viewTable = type === 'table';
   }
+
 }
