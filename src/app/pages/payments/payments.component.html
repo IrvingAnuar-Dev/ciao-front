@@ -16,6 +16,8 @@
             </div>
         </div>
 
+        <mat-progress-bar mode="indeterminate" *ngIf="loadProcess"></mat-progress-bar>
+
         <div class="overflow-x-scroll-40">
             <table class="min-w-full bg-white dark:bg-dark-theme">
                 <thead>
@@ -34,9 +36,8 @@
 
                 <tbody class="divide-y divide-gray-200 dark:divide-gray-100">
                 <tr>
-                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300"> Comprobante de Pago</td>
-                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Comprobante</td>
-                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Sin Cargar</td>
+                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">{{ payment.name_file }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">{{ payment.status_field }}</td>
                     <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">
                         <button type="button" matTooltip="Cargar Archivo" matTooltipPosition="above"
                                 (click)="uploadDocument()"
@@ -44,7 +45,7 @@
                             <i class="fa-solid fa-upload"></i>
                         </button>
 
-                        <button type="button" matTooltip="Ver Archivo" matTooltipPosition="above"
+                        <button type="button" matTooltip="Ver Archivo" matTooltipPosition="above" (click)="showTestViewerPDF(payment)"
                                 class="text-white bg-[#050708] hover:bg-[#050708]/90 focus:ring-4 focus:outline-none focus:ring-[#050708]/50 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:focus:ring-[#050708]/50 dark:hover:bg-[#050708]/30 me-2 mb-2">
                             <i class="fa-solid fa-eye"></i>
                         </button>

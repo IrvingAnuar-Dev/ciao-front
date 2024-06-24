@@ -1,12 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import ApexCharts from 'apexcharts';
 import { Chart } from './chart.mockup';
-import { NotesService } from '../../_core/services/notes.service';
-import { UserService } from '@services';
+import { NotesService, UserService } from '@services';
 import { Modal } from '../../_core/utils/Modal';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { TableActions } from '../../_shared/table/TableActions';
-import { ActionGroupComponent } from '../groups/action-group/action-group.component';
 import { Utils } from '../../_core/utils/Utils';
 import { DialogService } from '../../_shared/modal/dialog.service';
 import { ActionNoteComponent } from './action-note/action-note.component';
@@ -43,14 +41,12 @@ export class LayoutComponent implements OnInit {
     this.notesService.getAll().subscribe({
       next: (response) => {
         this.notes = response;
-        console.log(response);
       },
     });
 
     this.userService.getLasted().subscribe({
       next: (response) => {
         this.lastStudents = response;
-        console.log(this.lastStudents);
       },
     });
   }

@@ -44,10 +44,18 @@ export class PdfViewerComponent implements OnInit {
 
   private getPayment(): void {
     this.loading = true;
-    const { id } = this.dialogData.item;
-    this.paymentService.getById(id).subscribe({
+    let user_id: number
+    if (this.dialogData.item.hasOwnProperty('student_id')){
+      user_id = this.dialogData.item.student_id;
+    } else {
+      user_id =  this.dialogData.item.id
+    }
+
+    this.paymentService.getById(user_id).subscribe({
       next: (data) => {
-        this.src = Uint8Array.from(atob(data.document64), c => c.charCodeAt(0));
+        if (data.status){
+          this.src = Uint8Array.from(atob(data.document64), c => c.charCodeAt(0));
+        }
       },
       complete: () => { this.loading = false;},
       error: () => { this.loading = false;}

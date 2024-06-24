@@ -27,7 +27,7 @@ export class LogoutService {
     });
   }
 
-  private logout(): void {
+  public logout(): void {
     this.authService.logout().subscribe({
       next: (response) => {
         if (response.status) {

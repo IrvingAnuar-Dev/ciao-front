@@ -5,7 +5,7 @@ import { FilterPipe } from '../../_core/pipes/filter.pipe';
 import { FormsModule } from '@angular/forms';
 import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
-import { ActionStudentComponent } from './action-student/action-student.component';
+import { ActionUserComponent } from './action-user/action-user.component';
 import { TableActions } from '../../_shared/table/TableActions';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Utils } from '../../_core/utils/Utils';
@@ -15,7 +15,7 @@ import { UserService } from '@services';
 import { MatProgressBar } from '@angular/material/progress-bar';
 
 @Component({
-  selector: 'app-students',
+  selector: 'app-users',
   standalone: true,
   imports: [
     MatTooltip,
@@ -28,10 +28,10 @@ import { MatProgressBar } from '@angular/material/progress-bar';
     MatProgressBar,
     NgIf
   ],
-  templateUrl: './students.component.html',
-  styleUrl: './students.component.scss'
+  templateUrl: './users.component.html',
+  styleUrl: './users.component.scss'
 })
-export class StudentsComponent implements OnInit {
+export class UsersComponent implements OnInit {
   students: any[] = [];
   selectItem: any;
 
@@ -80,7 +80,7 @@ export class StudentsComponent implements OnInit {
       }
     };
 
-    const dialogRef = this.dialogService.open(ActionStudentComponent, config);
+    const dialogRef = this.dialogService.open(ActionUserComponent, config);
     dialogRef.afterClosed().subscribe(result => {
       if (Utils.isObject(result)) {
         if (result.status) {
@@ -104,7 +104,6 @@ export class StudentsComponent implements OnInit {
         this.loadProcess = true;
         this.userService.delete(item.id).subscribe({
           next: (response) => {
-            console.log(response);
             if (response.status) {
               const index = this.students.findIndex(student => student.id === item.id);
               if (index !== -1) {

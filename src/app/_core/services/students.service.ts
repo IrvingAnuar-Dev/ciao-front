@@ -7,7 +7,7 @@ import { environment } from '@environment';
   providedIn: 'root'
 })
 export class StudentService {
-  private readonly baseUrl: string = environment.apiUrl + '/api/students';
+  private readonly baseUrl: string = environment.apiUrl + '/api/users';
 
   constructor(private http: HttpClient) { }
 

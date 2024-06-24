@@ -13,7 +13,6 @@ import { Modal } from '../../_core/utils/Modal';
 import { ActionTeacherComponent } from './action-teacher/action-teacher.component';
 import { DialogService } from '../../_shared/modal/dialog.service';
 import { ViewStudentsComponent } from './view-students/view-students.component';
-import { studentsMockup } from '../students/students.mockup';
 import { TeacherService, UserService } from '@services';
 import { MatProgressBar } from '@angular/material/progress-bar';
 
@@ -107,7 +106,7 @@ export class TeachersComponent implements OnInit {
       data: {
         title: 'Ver Estudiantes',
         dialogData: {
-          action: 'view-students',
+          action: 'view-users',
           item: this.selectItem
         }
       }

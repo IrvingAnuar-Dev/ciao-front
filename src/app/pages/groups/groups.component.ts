@@ -7,12 +7,13 @@ import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { TableActions } from '../../_shared/table/TableActions';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Utils } from '../../_core/utils/Utils';
-import { ViewStudentsComponent } from '../teachers/view-students/view-students.component';
 import { Modal } from '../../_core/utils/Modal';
 import { DialogService } from '../../_shared/modal/dialog.service';
 import { ActionGroupComponent } from './action-group/action-group.component';
-import { GroupService } from '@services';
+import { GroupService, LocalStorageService } from '@services';
 import { MatProgressBar } from '@angular/material/progress-bar';
+import { ViewCourseComponent } from './course/view-course/view-course.component';
+import { StudentTeacherComponent } from './student-teacher/student-teacher.component';
 
 @Component({
   selector: 'app-groups',
@@ -38,14 +39,29 @@ export class GroupsComponent {
   selectItem: any;
   actions = TableActions;
   loadProcess: boolean = false;
+  isAdmin: boolean = false;
+  userData: any;
 
   constructor(
           private dialogService: DialogService,
           private groupService: GroupService,
-          public dialog: MatDialog
+          public dialog: MatDialog,
+          private localStorageService: LocalStorageService
   ) { }
 
   ngOnInit(): void {
+    this.userData = this.localStorageService.getUserData;
+
+    if (this.userData.role.code === 'admin') {
+      this.isAdmin = true;
+      this.viewAdmin();
+      return;
+    }
+
+    this.viewUser();
+  }
+
+  private viewAdmin(): void {
     this.loadProcess = true;
     this.groupService.getAll().subscribe({
       next: (data) => {
@@ -55,6 +71,18 @@ export class GroupsComponent {
       error: () => {   this.loadProcess = false; }
     });
   }
+
+  private viewUser(): void {
+    this.loadProcess = true;
+    this.groupService.byUser().subscribe({
+      next: (data) => {
+        this.groups = data.data;
+      },
+      complete: () => {   this.loadProcess = false; },
+      error: () => {   this.loadProcess = false; }
+    });
+  }
+
 
   setItem(item): void {
     this.selectItem = item;
@@ -112,7 +140,7 @@ export class GroupsComponent {
       }
     };
 
-    const dialogRef = this.dialogService.open(ActionGroupComponent, config);
+    const dialogRef = this.dialogService.open(ViewCourseComponent, config);
     dialogRef.afterClosed().subscribe(result => {
       if (Utils.isObject(result)) {
 
@@ -120,20 +148,21 @@ export class GroupsComponent {
     });
   }
 
-  viewStudents(): void {
+  viewUsers(type): void {
+    const message = type === 'student' ? 'Estudiantes':'Maestros';
     const config: MatDialogConfig<any> = {
       width: '50%',
       disableClose: true,
       data: {
-        title: 'Ver Estudiantes',
+        title: 'Ver ' + message,
         dialogData: {
-          action: 'view-students',
+          action: type,
           item: this.selectItem
         }
       }
     };
 
-    this.dialogService.open(ViewStudentsComponent, config);
+    this.dialogService.open(StudentTeacherComponent, config);
   }
 
   deleteItem(): void {

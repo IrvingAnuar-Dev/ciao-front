@@ -3,38 +3,35 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@environment';
 
-export interface CourseModuleTheme {
-  id: number;
-  name: string;
-  description: string;
-  // Agrega otros campos según sea necesario
-}
-
 @Injectable({
   providedIn: 'root'
 })
 export class CourseThemeService {
-  private readonly baseUrl: string = environment.apiUrl + '/coursemoduletheme';
+  private readonly baseUrl: string = environment.apiUrl + '/api/module_theme';
 
   constructor(private http: HttpClient) { }
 
-  getAll(): Observable<CourseModuleTheme[]> {
-    return this.http.get<CourseModuleTheme[]>(`${this.baseUrl}`);
+  getAll(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}`);
   }
 
-  getById(id: number): Observable<CourseModuleTheme> {
-    return this.http.get<CourseModuleTheme>(`${this.baseUrl}/${id}`);
+  getByModule(group_id: number): Observable<any[]> {
+    return this.http.get<any[]>(this.baseUrl + '/getByModule/' + group_id);
   }
 
-  create(data: CourseModuleTheme): Observable<CourseModuleTheme> {
-    return this.http.post<CourseModuleTheme>(`${this.baseUrl}`, data);
+  getById(id: number): Observable<any> {
+    return this.http.get<any>(`${this.baseUrl}/${id}`);
   }
 
-  update(id: number, data: CourseModuleTheme): Observable<CourseModuleTheme> {
-    return this.http.put<CourseModuleTheme>(`${this.baseUrl}/${id}`, data);
+  create(data: any): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}`, data);
   }
 
-  delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  update(id: number, data: any): Observable<any> {
+    return this.http.put<any>(`${this.baseUrl}/${id}`, data);
+  }
+
+  delete(id: number): Observable<any> {
+    return this.http.delete<any>(`${this.baseUrl}/${id}`);
   }
 }

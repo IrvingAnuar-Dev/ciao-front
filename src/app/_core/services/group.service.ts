@@ -15,8 +15,28 @@ export class GroupService {
     return this.http.get<any[]>(`${ this.baseUrl }`);
   }
 
+  byUser(): Observable<any> {
+    return this.http.get<any>(this.baseUrl + '/byUser');
+  }
+
   getById(id: number): Observable<any> {
     return this.http.get<any>(`${ this.baseUrl }/${ id }`);
+  }
+
+  getTeachers(id: number): Observable<any> {
+    return this.http.get<any>(this.baseUrl + '/' + id + '/teachers');
+  }
+
+  getStudents(id: number): Observable<any> {
+    return this.http.get<any>(this.baseUrl + '/' + id + '/students');
+  }
+
+  linkUser(params): Observable<any> {
+    return this.http.post<any>(this.baseUrl + '/link-user', params);
+  }
+
+  unLinkUser(params): Observable<any> {
+    return this.http.post<any>(this.baseUrl + '/unLink-user', params);
   }
 
   create(data: any): Observable<any> {

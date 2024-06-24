@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialogConfig } from '@angular/material/dialog';
-import { Utils } from '../../_core/utils/Utils';
 import { DialogService } from '../../_shared/modal/dialog.service';
-import { UploadProfileComponent } from './upload-profile/upload-profile.component';
 import { LocalStorageService } from '@services';
 import { NgIf } from '@angular/common';
 import { CsInputDirective } from '../../_core/directives/cs-input.directive';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ChangePasswordComponent } from './change-password/change-password.component';
+import { UploadProfileComponent } from './upload-profile/upload-profile.component';
+import { Utils } from '../../_core/utils/Utils';
 
 @Component({
   selector: 'app-general-information',
@@ -35,7 +36,6 @@ export class GeneralInformationComponent implements OnInit {
   ngOnInit(): void {
     this.userData = this.localStorageService.getUserData;
 
-    console.log( this.userData);
     if (this.userData.role.code === 'admin') {
       this.isAdmin = true;
     }
@@ -47,27 +47,43 @@ export class GeneralInformationComponent implements OnInit {
     }
   }
 
+  changePassword(): void {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.disableClose = true;
+    dialogConfig.autoFocus = true;
+    dialogConfig.hasBackdrop = false;
+    dialogConfig.width = '30%';
+    dialogConfig.panelClass = 'dialog-no-padding';
+    dialogConfig.data = {
+      icon: 'fa-solid fa-lock',
+      title: 'Cambiar Contraseña',
+    };
+
+    this.dialogService.open(ChangePasswordComponent, dialogConfig);
+  }
+
   uploadProfile(): void {
-    // // const title: string = action === TableActions.add ? 'Nuevo Usuario':'Editar Usuario ' + item.name;
-    //
-    // const config: MatDialogConfig<any> = {
-    //   width: '50%',
-    //   disableClose: true,
-    //   data: {
-    //     title: 'Cargar Foto de Perfil ',
-    //     dialogData: {
-    //       action: 'upload',
-    //       item: ''
-    //     }
-    //   }
-    // };
-    //
-    // const dialogRef = this.dialogService.open(UploadProfileComponent, config);
-    // dialogRef.afterClosed().subscribe(result => {
-    //   if (Utils.isObject(result)) {
-    //     console.log(result);
-    //   }
-    // });
+    return
+    // const title: string = action === TableActions.add ? 'Nuevo Usuario':'Editar Usuario ' + item.name;
+
+    const config: MatDialogConfig<any> = {
+      width: '50%',
+      disableClose: true,
+      data: {
+        title: 'Cargar Foto de Perfil ',
+        dialogData: {
+          action: 'upload',
+          item: ''
+        }
+      }
+    };
+
+    const dialogRef = this.dialogService.open(UploadProfileComponent, config);
+    dialogRef.afterClosed().subscribe(result => {
+      if (Utils.isObject(result)) {
+        console.log(result);
+      }
+    });
   }
 
 }

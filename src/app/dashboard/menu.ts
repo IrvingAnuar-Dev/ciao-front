@@ -7,7 +7,7 @@ export const Menu = [
     {
         label: 'Usuarios',
         icon: 'fa-solid fa-user-graduate',
-        routerLink: [ '/layout/students' ],
+        routerLink: [ '/layout/users' ],
     },
     {
         label: 'Maestros',

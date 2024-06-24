@@ -1,9 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { BtnColorDirective } from '../../../_core/directives/btn-color.directive';
-import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
+import { MatDialogClose } from '@angular/material/dialog';
 
 @Component({
-  selector: 'app-view-students',
+  selector: 'app-view-users',
   standalone: true,
   imports: [
     BtnColorDirective,
@@ -15,9 +15,7 @@ import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
 export class ViewStudentsComponent implements OnInit {
   @Input() dialogData: any;
 
-  constructor(
-          private dialogRef: MatDialogRef<ViewStudentsComponent>,
-  ) { }
+  constructor() { }
 
   ngOnInit(): void {
     console.log(this.dialogData);

@@ -8,6 +8,8 @@ import { UploadPaymentComponent } from './upload-payment/upload-payment.componen
 import { MatTooltip } from '@angular/material/tooltip';
 import { PdfViewerComponent } from '../../_view/pdf-viewer/pdf-viewer.component';
 import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
+import { MatProgressBar } from '@angular/material/progress-bar';
+import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-payments',
@@ -15,7 +17,9 @@ import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
   imports: [
     CardCopyComponent,
     MatTooltip,
-    BtnColorDirective
+    BtnColorDirective,
+    MatProgressBar,
+    NgIf
   ],
   templateUrl: './payments.component.html',
   styleUrl: './payments.component.scss'
@@ -27,6 +31,11 @@ export class PaymentsComponent implements OnInit {
   isStudent: boolean = false;
   loadProcess: boolean = false;
   paymentsAll : any[] = [];
+  payment = {
+    name_file: 'Comprobante',
+    status_field: 'Sin cargar',
+    not_file: true,
+  };
   constructor(
           private dialogService: DialogService,
           private documentService: PaymentService,
@@ -51,7 +60,6 @@ export class PaymentsComponent implements OnInit {
     this.loadProcess = true;
     this.documentService.getAll().subscribe({
       next: (data) => {
-        console.log(data);
         this.paymentsAll = data.payments;
       },
       complete: () => { this.loadProcess = false;},
@@ -63,7 +71,9 @@ export class PaymentsComponent implements OnInit {
     this.loadProcess = true;
     this.documentService.getByUser().subscribe({
       next: (data) => {
-        console.log(data);
+        if (data.status) {
+          this.payment = data.document;
+        }
       },
       complete: () => { this.loadProcess = false;},
       error: () => { this.loadProcess = false;}
@@ -86,29 +96,22 @@ export class PaymentsComponent implements OnInit {
     const dialogRef = this.dialogService.open(UploadPaymentComponent, config);
     dialogRef.afterClosed().subscribe(result => {
       if (Utils.isObject(result)) {
-        // const document = result.data;
-        // this.documentsAll = this.documentsAll.filter(val => val.type !== document.type);
-        // this.documentsAll.push(document);
-        //
-        // this.documents = this.documents.map(val => {
-        //   const search = this.documentsAll.some(document => document.type == val.type);
-        //   if (search) {
-        //     val = this.documentsAll.find(document => document.type == val.type);
-        //   }
-        //   val.upload = search;
-        //   return { ...val };
-        // });
+        this.payment = result.data
       }
     });
   }
 
   showTestViewerPDF(document): void {
+    if (document.hasOwnProperty('not_file')){
+      return
+    }
+    const nameFile = document.name ?? document.name_file;
     let dialogConfig = new MatDialogConfig();
     dialogConfig.disableClose = false;
     dialogConfig.autoFocus = true;
     dialogConfig.width = '90%';
     dialogConfig.data = {
-      title: 'Ver Archivo de Pago de ' + document.name,
+      title: 'Ver Archivo de Pago de ' + nameFile,
       dialogData: {
         action: 'payments',
         item: document
