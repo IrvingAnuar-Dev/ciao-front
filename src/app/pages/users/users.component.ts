@@ -32,13 +32,13 @@ import { MatProgressBar } from '@angular/material/progress-bar';
   styleUrl: './users.component.scss'
 })
 export class UsersComponent implements OnInit {
-  students: any[] = [];
+  usersSystem: any[] = [];
   selectItem: any;
-
   searchText: string;
   viewTable: boolean = true;
   actions = TableActions;
   loadProcess: boolean = false;
+
   constructor(
           private dialogService: DialogService,
           private userService: UserService,
@@ -49,7 +49,7 @@ export class UsersComponent implements OnInit {
     this.loadProcess = true;
     this.userService.getAll().subscribe({
       next: (data) => {
-        this.students = data;
+        this.usersSystem = data;
       },
       complete: () => { this.loadProcess =false;},
       error: () => { this.loadProcess =false;}
@@ -66,7 +66,7 @@ export class UsersComponent implements OnInit {
 
   actionUser(action: string): void {
     if (action === TableActions.edit && this.selectItem === undefined) return;
-    const title: string = action === TableActions.add ? 'Nuevo Usuario':'Editar Usuario ' + this.selectItem.name;
+    const title: string = action === TableActions.add ? 'Nuevo Usuario': 'Editar Usuario ' + this.selectItem.name;
 
     const config: MatDialogConfig<any> = {
       width: '50%',
@@ -85,9 +85,13 @@ export class UsersComponent implements OnInit {
       if (Utils.isObject(result)) {
         if (result.status) {
           if (action === this.actions.add) {
-            this.students.push(result.data);
+            this.usersSystem.push(result.data);
           } else {
-
+            const index = this.usersSystem.findIndex(teacher => teacher.id === result.data.user.id);
+            if (index !== -1) {
+              this.selectItem.name = result.data.name;
+              this.usersSystem[index] = this.selectItem;
+            }
           }
         }
       }
@@ -105,9 +109,9 @@ export class UsersComponent implements OnInit {
         this.userService.delete(item.id).subscribe({
           next: (response) => {
             if (response.status) {
-              const index = this.students.findIndex(student => student.id === item.id);
+              const index = this.usersSystem.findIndex(student => student.id === item.id);
               if (index !== -1) {
-                this.students.splice(index, 1);
+                this.usersSystem.splice(index, 1);
               }
             }
           },

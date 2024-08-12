@@ -44,12 +44,27 @@ export const routes: Routes = [
                 .then(m => m.TeachersComponent)
             },
             {
-                path: 'payments',
-                loadComponent: () => import('./pages/payments/payments.component')
-                .then(m => m.PaymentsComponent),
+                path: 'groups-teacher',
+                loadComponent: () => import('./pages/groups-teacher/groups-teacher.component')
+                .then(m => m.GroupsTeacherComponent)
             },
             {
-                path: 'classes',
+                path: 'payment-teacher',
+                loadComponent: () => import('./pages/payments-teacher/payments-teacher.component')
+                .then(m => m.PaymentsTeacherComponent)
+            },
+            {
+                path: 'payments',
+                loadComponent: () => import('./pages/payments/payments-students.component')
+                .then(m => m.PaymentsStudentsComponent),
+            },
+            {
+                path: 'diploma',
+                loadComponent: () => import('./pages/diploma/diploma.component')
+                .then(m => m.DiplomaComponent),
+            },
+            {
+                path: 'diploma/groups/:id',
                 loadComponent: () => import('./pages/groups/groups.component')
                 .then(m => m.GroupsComponent),
             },
@@ -67,6 +82,11 @@ export const routes: Routes = [
                 path: 'profile',
                 loadComponent: () => import('./pages/general-information/general-information.component')
                 .then(m => m.GeneralInformationComponent),
+            },
+            {
+                path: 'application-enrollment',
+                loadComponent: () => import('./pages/application-enrollment/application-enrollment.component')
+                .then(m => m.ApplicationEnrollmentComponent),
             },
         ],
     },

@@ -3,7 +3,7 @@ import { MaterialModule } from '../../material.module';
 import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AuthenticationService, LocalStorageService } from '@services';
+import { LocalStorageService } from '@services';
 import { AuthService } from '../../_core/auth/auth.service';
 
 @Component({
@@ -16,6 +16,7 @@ import { AuthService } from '../../_core/auth/auth.service';
 export class LoginComponent implements OnInit {
   formGroup: FormGroup;
   loadProcess: boolean = false;
+  errorMessage: string | null = null;
 
   constructor(
           private router: Router,
@@ -42,10 +43,6 @@ export class LoginComponent implements OnInit {
       return;
     }
 
-    // const params = {
-    //   userName: this.formGroup.get('email').value,
-    //   password: this.formGroup.get('password').value,
-    // };
     this.loadProcess = true; // this.formGroup.value
     this.authService.login(this.formGroup.value).subscribe({
       next: (response) => {
@@ -54,9 +51,14 @@ export class LoginComponent implements OnInit {
           this.localStorage.storeToken(response.token);
           this.localStorage.setSessionStorage('user', response.user);
           this.router.navigate([ '/layout' ]);
+        } else {
+          this.errorMessage = 'Error: Invalid credentials.';
         }
       },
-      error: () => { this.loadProcess = false; },
+      error: () => {
+        this.loadProcess = false;
+        this.errorMessage = 'Error: Something went wrong. Please try again.';
+      },
       complete: () => { this.loadProcess = false; },
     });
   }

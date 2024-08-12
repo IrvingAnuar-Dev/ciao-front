@@ -10,9 +10,10 @@ import { PdfViewerComponent } from '../../_view/pdf-viewer/pdf-viewer.component'
 import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { NgIf } from '@angular/common';
+import { initFlowbite } from 'flowbite';
 
 @Component({
-  selector: 'app-payments',
+  selector: 'app-payments-students',
   standalone: true,
   imports: [
     CardCopyComponent,
@@ -21,13 +22,12 @@ import { NgIf } from '@angular/common';
     MatProgressBar,
     NgIf
   ],
-  templateUrl: './payments.component.html',
-  styleUrl: './payments.component.scss'
+  templateUrl: './payments-students.component.html',
+  styleUrl: './payments-students.component.scss'
 })
-export class PaymentsComponent implements OnInit {
+export class PaymentsStudentsComponent implements OnInit {
   userData: any;
   isAdmin: boolean = false;
-  isTeacher: boolean = false;
   isStudent: boolean = false;
   loadProcess: boolean = false;
   paymentsAll : any[] = [];
@@ -36,6 +36,7 @@ export class PaymentsComponent implements OnInit {
     status_field: 'Sin cargar',
     not_file: true,
   };
+
   constructor(
           private dialogService: DialogService,
           private documentService: PaymentService,
@@ -54,6 +55,8 @@ export class PaymentsComponent implements OnInit {
       this.isStudent = true;
       this.viewStudent();
     }
+
+    initFlowbite();
   }
 
   private viewAdmin(): void {

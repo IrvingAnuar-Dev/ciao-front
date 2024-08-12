@@ -71,7 +71,8 @@ export class TeachersComponent implements OnInit {
 
   actionTeacher(action: string): void {
     if (action === TableActions.edit && this.selectItem === undefined) return;
-    const title: string = action === TableActions.add ? 'Nuevo Maestro':'Editar Maestro ' + this.selectItem.nombre;
+
+    const title: string = action === TableActions.add ? 'Nuevo Maestro':'Editar Maestro ' + this.selectItem.name;
 
     const config: MatDialogConfig<any> = {
       width: '50%',
@@ -91,8 +92,13 @@ export class TeachersComponent implements OnInit {
         if (result.status) {
           if (action === this.actions.add) {
             this.teachers.push(result.data);
-          } else {
-
+          } else { // edit
+            const index = this.teachers.findIndex(teacher => teacher.id === result.data.user.id);
+            if (index !== -1) {
+              this.selectItem.teacher = result.data.teacher;
+              this.selectItem.name = result.data.user.name;
+              this.teachers[index] = this.selectItem;
+            }
           }
         }
       }

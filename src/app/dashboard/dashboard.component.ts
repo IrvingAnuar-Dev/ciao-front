@@ -42,17 +42,21 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const userData = this.localStorageService.getUserData;
 
     if (userData.role.code === 'admin') {
-      this.menuItems = Menu;
+      const labelTeacher = [ 'layout', 'users', 'teachers',
+        'diploma', 'payment_students',
+        'payment_teacher', 'document_registration', 'application_enrollment'
+      ];
+      this.menuItems = Menu.filter(val => labelTeacher.includes(val.code));
       return;
     }
     if (userData.role.code === 'teacher') {
-      const labelTeacher = [ 'Grupos', 'Calificaciones' ];
-      this.menuItems = Menu.filter(val => labelTeacher.includes(val.label));
+      const labelTeacher = [ 'groups_teacher', 'diploma', 'payment_teacher' ];
+      this.menuItems = Menu.filter(val => labelTeacher.includes(val.code));
       return;
     }
     if (userData.role.code === 'student') {
-      const labelStudents = [ 'Pagos', 'Documentos' ];
-      this.menuItems = Menu.filter(val => labelStudents.includes(val.label));
+      const labelStudents = [ 'payment_students', 'document_registration', 'application_enrollment' ];
+      this.menuItems = Menu.filter(val => labelStudents.includes(val.code));
       return;
     }
   }

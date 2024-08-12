@@ -1,4 +1,8 @@
-<div class="p-3">
+<div class="w-full p-6">
+    <div class="mb-4">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Diplomados</h2>
+    </div>
+
     <div class="grid grid-cols-12 gap-4 my-3">
         <div class="col-span-7">
             <input type="text" placeholder="Search..." [(ngModel)]="searchText"
@@ -24,17 +28,17 @@
     </div>
 
     <div class="my-3 flex justify-end gap-3">
-        <button class="px-4 py-2 text-sm text-dark font-semibold bg-primary-300 rounded-md"
-                (click)="actionCourse(actions.add)">
+        <button class="px-4 py-2 text-sm text-dark font-semibold bg-primary-300 rounded-md" *ngIf="isAdmin"
+                (click)="actionDiploma(actions.add)">
             <i class="fa-solid fa-plus me-2"></i>
-            Agregar Curso
+            Agregar
         </button>
     </div>
 
     <mat-progress-bar mode="indeterminate" *ngIf="loadProcess"></mat-progress-bar>
 
     @if (viewTable) {
-        <div class="overflow-x-scroll-50">
+        <div class="overflow-x-scroll-70">
             <table class="min-w-full bg-white dark:bg-dark-theme">
                 <thead>
                 <tr>
@@ -51,7 +55,7 @@
                 </thead>
 
                 <tbody class="divide-y divide-gray-200 dark:divide-gray-100">
-                    @for (group of courses | filter : searchText; track group) {
+                    @for (group of groups | filter : searchText; track group) {
                         <tr>
                             <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ group.name }}</td>
                             <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ group.description }}</td>
@@ -63,7 +67,7 @@
                             </td>
                         </tr>
                     } @empty {
-                        Sin Cursos para Mostrar
+                        Sin Diplomados para Mostrar
                     }
                 </tbody>
             </table>
@@ -96,9 +100,9 @@
             </ul>
         </nav>
     } @else {
-        <div class="overflow-x-scroll-50">
+        <div class="overflow-x-scroll-75">
             <div class="flex flex-wrap gap-2 justify-center">
-                @for (student of courses | filter : searchText; track student) {
+                @for (student of groups | filter : searchText; track student) {
                     <div class="w-1/6 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
                         <div class="flex justify-end px-4 pt-4">
                             <button (click)="setItem(student)" [matMenuTriggerFor]="menu"
@@ -113,47 +117,49 @@
                         </div>
                         <div class="flex flex-col items-center pb-10">
                             <h5 class="mb-1 text-sm font-medium text-center text-gray-900 dark:text-white">{{ student.name }}</h5>
-                            <span class="text-sm text-gray-500 dark:text-gray-400">{{ student.description }}</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">No. de Alumnos: {{ student.student_users_count }}</span>
                         </div>
                     </div>
                 } @empty {
-                    Sin Cursos para Mostrar
+                    Sin Diplomados para Mostrar
                 }
             </div>
         </div>
     }
-
-    <div class="flex justify-end">
-        <div class="w-full mt-3 space-x-4">
-            <button type="button" btn-color color="danger" mat-dialog-close [disabled]="loadProcess">
-                <i class="fa-solid fa-xmark mr-2"></i>
-                Cerrar
-            </button>
-        </div>
-    </div>
 </div>
 
+
 <mat-menu #menu="matMenu">
-    <ul class="py-2 dark:bg-dark-theme">
+    <ul class="py-2 dark:bg-dark-theme" aria-labelledby="dropdownButton">
         <li>
             <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
-               (click)="actionCourse(actions.add)">
+               *ngIf="isAdmin"
+               (click)="actionDiploma(actions.add)">
                 <i class="fa-solid fa-plus me-2"></i>
                 Agregar
             </a>
         </li>
         <li>
             <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
-               (click)="viewModules()">
-                <i class="fa-solid fa-chalkboard me-2"></i>
-                Ver Modulos
+               *ngIf="isAdmin"
+               (click)="actionDiploma(actions.edit)">
+                <i class="fa-solid fa-pen-to-square"></i>
+                Editar
             </a>
         </li>
         <li>
-            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+            <a class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+               *ngIf="isAdmin"
                (click)="deleteItem()">
-                <i class="fa-solid fa-trash me-2"></i>
+                <i class="fa-solid fa-trash"></i>
                 Eliminar
+            </a>
+        </li>
+        <li>
+            <a class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+               (click)="actionGroups()">
+                <i class="fa-brands fa-google-scholar"></i>
+                Ver Grupos
             </a>
         </li>
     </ul>

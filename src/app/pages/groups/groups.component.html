@@ -1,5 +1,7 @@
 <div class="w-full p-6">
-    <div class="mb-4">
+    <div class="mb-4 flex flex-row gap-2 items-center">
+        <a mat-button (click)="backRoute()"> <i class="fa-solid fa-arrow-left"></i></a>
+
         <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Grupos</h2>
     </div>
 
@@ -58,7 +60,7 @@
                     @for (group of groups | filter : searchText; track group) {
                         <tr>
                             <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ group.name }}</td>
-                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ group.users_count }}</td>
+                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ group.student_users_count }}</td>
                             <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">
                                 <button type="button" [matMenuTriggerFor]="menu" btn-color color="primary"
                                         [raised]="true" (click)="setItem(group)">
@@ -117,7 +119,7 @@
                         </div>
                         <div class="flex flex-col items-center pb-10">
                             <h5 class="mb-1 text-sm font-medium text-center text-gray-900 dark:text-white">{{ student.name }}</h5>
-                            <span class="text-sm text-gray-500 dark:text-gray-400">No. de Alumnos: {{ student.users_count }}</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">No. de Alumnos: {{ student.student_users_count }}</span>
                         </div>
                     </div>
                 } @empty {
@@ -140,13 +142,14 @@
                 Agregar
             </a>
         </li>
-        <!--        <li>-->
-        <!--            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"-->
-        <!--               (click)="actionGroup(actions.edit)">-->
-        <!--                <i class="fa-solid fa-pen-to-square"></i>-->
-        <!--                Editar-->
-        <!--            </a>-->
-        <!--        </li>-->
+        <li>
+            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+               *ngIf="isAdmin"
+               (click)="actionGroup(actions.edit)">
+                <i class="fa-solid fa-pen-to-square"></i>
+                Editar
+            </a>
+        </li>
         <li>
             <a class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                *ngIf="isAdmin"
@@ -159,7 +162,7 @@
             <a class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                (click)="actionCourse()">
                 <i class="fa-brands fa-google-scholar"></i>
-                Ver Curso
+                Ver Modulos
             </a>
         </li>
         <li>

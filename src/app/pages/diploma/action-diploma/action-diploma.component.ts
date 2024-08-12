@@ -1,44 +1,41 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { BtnColorDirective } from '../../../../_core/directives/btn-color.directive';
-import { CsInputDirective } from '../../../../_core/directives/cs-input.directive';
+import { BtnColorDirective } from '../../../_core/directives/btn-color.directive';
 import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CourseService } from '@services';
-import { TableActions } from '../../../../_shared/table/TableActions';
+import { TableActions } from '../../../_shared/table/TableActions';
+import { DiplomaService } from '@services';
+import { CsInputDirective } from '../../../_core/directives/cs-input.directive';
 
 @Component({
-  selector: 'app-action-course',
+  selector: 'app-action-group',
   standalone: true,
     imports: [
         BtnColorDirective,
-        CsInputDirective,
         MatDialogClose,
+        CsInputDirective,
         ReactiveFormsModule
     ],
-  templateUrl: './action-course.component.html',
-  styleUrl: './action-course.component.scss'
+  templateUrl: './action-diploma.component.html',
+  styleUrl: './action-diploma.component.scss'
 })
-export class ActionCourseComponent implements OnInit{
+export class ActionDiplomaComponent implements OnInit {
     @Input() dialogData: any;
 
     formGroup: FormGroup;
     loadProcess: boolean = false;
 
     constructor(
-            private dialogRef: MatDialogRef<ActionCourseComponent>,
-            private courseService: CourseService,
+            private dialogRef: MatDialogRef<ActionDiplomaComponent>,
+            private groupService: DiplomaService,
     ) { }
 
     ngOnInit(): void {
-        const { action, item, group } = this.dialogData;
+        const { action, item } = this.dialogData;
 
         this.formGroup = new FormGroup({
             name: new FormControl('', [ Validators.required ]),
             description: new FormControl('', [ Validators.required ]),
-            group_id: new FormControl('', [ Validators.required ]),
         });
-
-        this.formGroup.get('group_id').setValue(group.id);
 
         if (action === TableActions.edit) {
             this.formGroup.patchValue(item);
@@ -58,11 +55,25 @@ export class ActionCourseComponent implements OnInit{
 
         const { id } = this.dialogData.item;
 
-        // this.update(id, this.formGroup.value);
+        this.update(id, this.formGroup.value);
     }
 
     private add(params): void {
-        this.courseService.create(params).subscribe({
+        this.groupService.create(params).subscribe({
+            next: (response) => {
+                if (response.status) {
+                  this.dialogRef.close(response);
+                }
+            },
+            complete: () => {  this.loadProcess = false; },
+            error: () => {
+                this.loadProcess = false;
+            }
+        });
+    }
+
+    private update(id, params): void {
+        this.groupService.update(id, params).subscribe({
             next: (response) => {
                 if (response.status) {
                     this.dialogRef.close(response);

@@ -12,8 +12,10 @@ import { DialogService } from '../../_shared/modal/dialog.service';
 import { ActionGroupComponent } from './action-group/action-group.component';
 import { GroupService, LocalStorageService } from '@services';
 import { MatProgressBar } from '@angular/material/progress-bar';
-import { ViewCourseComponent } from './course/view-course/view-course.component';
 import { StudentTeacherComponent } from './student-teacher/student-teacher.component';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ModuleComponent } from './module/module.component';
+import { MatAnchor } from '@angular/material/button';
 
 @Component({
   selector: 'app-groups',
@@ -26,7 +28,8 @@ import { StudentTeacherComponent } from './student-teacher/student-teacher.compo
     MatMenu,
     MatMenuTrigger,
     MatProgressBar,
-    NgIf
+    NgIf,
+    MatAnchor
   ],
   templateUrl: './groups.component.html',
   styleUrl: './groups.component.scss'
@@ -42,18 +45,25 @@ export class GroupsComponent {
   isAdmin: boolean = false;
   userData: any;
 
+  id: number; // id del diplomado
   constructor(
           private dialogService: DialogService,
           private groupService: GroupService,
           public dialog: MatDialog,
-          private localStorageService: LocalStorageService
+          private localStorageService: LocalStorageService,
+          private route: ActivatedRoute, private router: Router
   ) { }
 
   ngOnInit(): void {
+    this.route.paramMap.subscribe(params => {
+      this.id = parseInt(params.get('id'));
+    });
+
     this.userData = this.localStorageService.getUserData;
 
-    if (this.userData.role.code === 'admin') {
-      this.isAdmin = true;
+    this.isAdmin = this.userData.role.code === 'admin';
+
+    if (this.isAdmin || this.userData.role.code === 'teacher') {
       this.viewAdmin();
       return;
     }
@@ -63,9 +73,11 @@ export class GroupsComponent {
 
   private viewAdmin(): void {
     this.loadProcess = true;
-    this.groupService.getAll().subscribe({
+    this.groupService.getByDiploma(this.id).subscribe({
       next: (data) => {
-        this.groups = data;
+        if (data.status){
+          this.groups = data.data;
+        }
       },
       complete: () => {   this.loadProcess = false; },
       error: () => {   this.loadProcess = false; }
@@ -82,7 +94,6 @@ export class GroupsComponent {
       error: () => {   this.loadProcess = false; }
     });
   }
-
 
   setItem(item): void {
     this.selectItem = item;
@@ -103,7 +114,8 @@ export class GroupsComponent {
         title: title,
         dialogData: {
           action: action,
-          item: this.selectItem
+          item: this.selectItem,
+          diploma_id: this.id
         }
       }
     };
@@ -114,8 +126,15 @@ export class GroupsComponent {
         if (result.status) {
           if (action === this.actions.add) {
             this.groups.push(result.data);
-          } else {
-
+          } else { // edit
+            const { name, description, id, limit } = result.data;
+            const index = this.groups.findIndex(teacher => teacher.id === id);
+            if (index !== -1) {
+              this.selectItem.name = name;
+              this.selectItem.description = description;
+              this.selectItem.limit = limit;
+              this.groups[index] = this.selectItem;
+            }
           }
         }
       }
@@ -132,7 +151,7 @@ export class GroupsComponent {
       width: '50%',
       disableClose: true,
       data: {
-        title: 'Cursos del Grupo: ' + this.selectItem.name,
+        title: 'Modulos del Grupo: ' + this.selectItem.name,
         dialogData: {
           action: 'view',
           item: this.selectItem
@@ -140,7 +159,7 @@ export class GroupsComponent {
       }
     };
 
-    const dialogRef = this.dialogService.open(ViewCourseComponent, config);
+    const dialogRef = this.dialogService.open(ModuleComponent, config);
     dialogRef.afterClosed().subscribe(result => {
       if (Utils.isObject(result)) {
 
@@ -192,4 +211,7 @@ export class GroupsComponent {
     });
   }
 
+  backRoute(): void {
+    this.router.navigate([`layout/diploma`]);
+  }
 }

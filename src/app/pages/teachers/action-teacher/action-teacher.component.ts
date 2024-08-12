@@ -45,8 +45,6 @@ export class ActionTeacherComponent implements OnInit {
     });
 
     this.formGroupTeacher = new FormGroup({
-      // first_name: new FormControl('', [Validators.required]),
-      last_name: new FormControl('', [Validators.required]),
       curp: new FormControl('', [Validators.required]),
       ine: new FormControl('', [Validators.required]),
       cedula: new FormControl('', [Validators.required]),
@@ -55,6 +53,7 @@ export class ActionTeacherComponent implements OnInit {
 
     if (action === TableActions.edit) {
       this.formGroup.patchValue(item);
+      this.formGroupTeacher.patchValue(item.teacher);
     }
   }
 
@@ -71,7 +70,11 @@ export class ActionTeacherComponent implements OnInit {
 
     const { id } = this.dialogData.item;
 
-    // this.update(id, this.formGroup.value);
+    const params = {
+      ...this.formGroup.value,
+      ...this.formGroupTeacher.value,
+    };
+    this.update(id, params);
   }
 
   private add(params): void {
@@ -98,15 +101,15 @@ export class ActionTeacherComponent implements OnInit {
     });
   }
 
-  // private update(id, params): void {
-  //   this.userService.update(id, params).subscribe({
-  //     next: (response) => {
-  //       if (response.status) {
-  //         this.dialogRef.close(response);
-  //       }
-  //     }, error: () => {
-  //       this.loadProcess = false;
-  //     }, complete: () => {}
-  //   });
-  // }
+  private update(id, params): void {
+    this.teacherService.teacherUpdate(id, params).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.dialogRef.close(response);
+        }
+      }, error: () => {
+        this.loadProcess = false;
+      }, complete: () => {}
+    });
+  }
 }

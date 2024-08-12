@@ -1,0 +1,63 @@
+<div class="w-full p-6">
+    <div class="mb-4">
+        @if (isAdmin) {
+            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Solicitudes de Estudiantes</h2>
+        } @else {
+            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Solicitar Grupo</h2>
+
+            <div class="my-3 flex justify-end">
+                <button (click)="addEnrollment()"
+                        class="px-4 py-2 text-sm text-dark font-semibold bg-primary-300 rounded-md">
+                    <i class="fa-solid fa-plus me-2"></i>
+                    Realizar Solicitud
+                </button>
+            </div>
+        }
+
+        <div class="overflow-x-scroll-70">
+            <table class="min-w-full bg-white dark:bg-dark-theme">
+                <thead>
+                <tr>
+                    <th class="px-3 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                        Grupo Solicitado
+                    </th>
+
+                    @if (isAdmin) {
+                        <th class="px-3 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                            Alumno Solicitante
+                        </th>
+                        <th class="px-3 py-3 border-b-2 border-gray-200 dark:border-gray-100 text-left text-sm font-semibold text-gray-900 dark:text-gray-300">
+                            Accion
+                        </th>
+                    }
+                </tr>
+                </thead>
+
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-100">
+                    @for (student of enrollments | filter : searchText; track student) {
+                        <tr>
+                            <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ student.group.name }}</td>
+
+                            @if (isAdmin) {
+                                <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">{{ student.student.name }}</td>
+
+                                <td class="px-3 py-4 text-sm text-gray-900 dark:text-gray-300">
+                                    <button type="button" (click)="verifyEnrollments(student)"
+                                            btn-color color="primary" [raised]="true">
+                                        Validar
+                                    </button>
+                                </td>
+                            }
+                        </tr>
+                    } @empty {
+                        @if (isAdmin) {
+                            No ah recibido ninguna solicitud
+                        } @else {
+                            No ah enviado ninguna solicitud
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

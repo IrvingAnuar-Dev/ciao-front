@@ -13,3 +13,4 @@ export * from './course-theme.service';
 export * from './course-module.service';
 export * from './local-storage.service';
 export * from './forgot-password.service';
+export * from './diploma.service';

@@ -35,7 +35,11 @@ export class ActionGroupComponent implements OnInit {
         this.formGroup = new FormGroup({
             name: new FormControl('', [ Validators.required ]),
             description: new FormControl('', [ Validators.required ]),
+            diploma_id: new FormControl('', [ Validators.required ]),
+            limit: new FormControl('', [ Validators.required ]),
         });
+
+        this.formGroup.get('diploma_id').setValue(this.dialogData.diploma_id);
 
         if (action === TableActions.edit) {
             this.formGroup.patchValue(item);
@@ -55,7 +59,7 @@ export class ActionGroupComponent implements OnInit {
 
         const { id } = this.dialogData.item;
 
-        // this.update(id, this.formGroup.value);
+        this.update(id, this.formGroup.value);
     }
 
     private add(params): void {
@@ -63,6 +67,20 @@ export class ActionGroupComponent implements OnInit {
             next: (response) => {
                 if (response.status) {
                   this.dialogRef.close(response);
+                }
+            },
+            complete: () => {  this.loadProcess = false; },
+            error: () => {
+                this.loadProcess = false;
+            }
+        });
+    }
+
+    private update(id, params): void {
+        this.groupService.update(id, params).subscribe({
+            next: (response) => {
+                if (response.status) {
+                    this.dialogRef.close(response);
                 }
             },
             complete: () => {  this.loadProcess = false; },

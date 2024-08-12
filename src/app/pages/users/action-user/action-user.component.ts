@@ -48,6 +48,7 @@ export class ActionUserComponent implements OnInit {
 
     if (action === TableActions.edit) {
       this.formGroup.patchValue(item);
+      this.formGroup.get('email').disable();
     }
   }
 
@@ -64,7 +65,7 @@ export class ActionUserComponent implements OnInit {
 
     const { id } = this.dialogData.item;
 
-    // this.update(id, this.formGroup.value);
+    this.update(id, this.formGroup.value);
   }
 
   private add(params): void {
@@ -93,4 +94,17 @@ export class ActionUserComponent implements OnInit {
     });
   }
 
+  private update(id, params): void {
+    this.userService.update(id, params).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.dialogRef.close(response);
+        }
+      },
+      complete: () => { this.loadProcess = false; },
+      error: () => {
+        this.loadProcess = false;
+      }
+    });
+  }
 }

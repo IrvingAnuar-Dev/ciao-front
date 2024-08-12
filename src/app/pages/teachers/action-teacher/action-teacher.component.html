@@ -18,17 +18,9 @@
     </form>
 
 
-    <form class="space-y-4" [formGroup]="formGroupTeacher">
+    <form class="space-y-4 mt-2" [formGroup]="formGroupTeacher">
         <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
-            <div class="sm:col-span-3">
-                <label for="lastName"
-                       class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Apellido</label>
-                <input type="text" name="last_name" id="lastName" formControlName="last_name" cs-input required>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
-            <div class="sm:col-span-3">
+            <div class="sm:col-span-6">
                 <label for="phone" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Teléfono</label>
                 <input type="text" name="phone" id="phone" formControlName="phone" cs-input required>
             </div>

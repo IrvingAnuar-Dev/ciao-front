@@ -15,8 +15,8 @@ export class CourseModuleService {
     return this.http.get<any[]>(`${this.baseUrl}`);
   }
 
-  getByCourse(group_id: number): Observable<any[]> {
-    return this.http.get<any[]>(this.baseUrl + '/getByCourse/' + group_id);
+  getByGroup(group_id: number): Observable<any[]> {
+    return this.http.get<any[]>(this.baseUrl + '/getByGroup/' + group_id);
   }
 
   getById(id: number): Observable<any> {

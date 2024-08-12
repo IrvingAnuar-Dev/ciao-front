@@ -23,6 +23,10 @@ export class GroupService {
     return this.http.get<any>(`${ this.baseUrl }/${ id }`);
   }
 
+  getByDiploma(id: number): Observable<any> {
+    return this.http.get<any>(`${ this.baseUrl }/byDiploma/${ id }`);
+  }
+
   getTeachers(id: number): Observable<any> {
     return this.http.get<any>(this.baseUrl + '/' + id + '/teachers');
   }

@@ -1,20 +1,20 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { BtnColorDirective } from '../../../../_core/directives/btn-color.directive';
-import { FilterPipe } from '../../../../_core/pipes/filter.pipe';
+import { TableActions } from '../../../_shared/table/TableActions';
+import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { DialogService } from '../../../_shared/modal/dialog.service';
 import { MatDialog, MatDialogClose, MatDialogConfig } from '@angular/material/dialog';
+import { CourseModuleService, LocalStorageService } from '@services';
+import { Utils } from '../../../_core/utils/Utils';
+import { ActionModuleComponent } from './action-module/action-module.component';
+import { BtnColorDirective } from '../../../_core/directives/btn-color.directive';
+import { FilterPipe } from '../../../_core/pipes/filter.pipe';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { NgClass, NgIf } from '@angular/common';
-import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { TableActions } from '../../../../_shared/table/TableActions';
-import { DialogService } from '../../../../_shared/modal/dialog.service';
-import { CourseThemeService } from '@services';
-import { Utils } from '../../../../_core/utils/Utils';
-import { Modal } from '../../../../_core/utils/Modal';
-import { ActionThemeComponent } from '../action-theme/action-theme.component';
+import { Modal } from '../../../_core/utils/Modal';
 
 @Component({
-  selector: 'app-view-theme',
+  selector: 'app-view-module',
   standalone: true,
   imports: [
     BtnColorDirective,
@@ -28,11 +28,11 @@ import { ActionThemeComponent } from '../action-theme/action-theme.component';
     NgClass,
     MatMenuTrigger
   ],
-  templateUrl: './view-theme.component.html',
-  styleUrl: './view-theme.component.scss'
+  templateUrl: './module.component.html',
+  styleUrl: './module.component.scss'
 })
-export class ViewThemeComponent implements OnInit{
-  themes: any[] = [];
+export class ModuleComponent implements OnInit{
+  modules: any[] = [];
   searchText: string;
   viewTable: boolean = true;
   actions = TableActions;
@@ -42,20 +42,25 @@ export class ViewThemeComponent implements OnInit{
 
   formGroup: FormGroup;
   loadProcess: boolean = false;
-
+  isAdmin: boolean = false;
   constructor(
           private dialogService: DialogService,
-          private courseThemeService: CourseThemeService,
-          public dialog: MatDialog
+          private courseModuleService: CourseModuleService,
+          public dialog: MatDialog,
+          private localStorageService: LocalStorageService
   ) { }
 
   ngOnInit(): void {
-    const { action, item } = this.dialogData;
+    if (this.localStorageService.getUserData.role.code === 'admin') {
+      this.isAdmin = true;
+    }
+
+    const { item } = this.dialogData;
 
     this.loadProcess = true;
-    this.courseThemeService.getByModule(item.id).subscribe({
+    this.courseModuleService.getByGroup(item.id).subscribe({
       next: (data) => {
-        this.themes = data;
+        this.modules = data;
       },
       complete: () => { this.loadProcess = false; },
       error: () => { this.loadProcess = false; }
@@ -66,9 +71,9 @@ export class ViewThemeComponent implements OnInit{
     this.selectItem = item;
   }
 
-  actionTheme(action: string): void {
+  actionModule(action: string): void {
     if (action === TableActions.edit && this.selectItem === undefined) return;
-    const title: string = action === TableActions.add ? 'Nuevo Tema' : 'Editar Tema ' + this.selectItem.nombre;
+    const title: string = action === TableActions.add ? 'Nuevo Modulo' : 'Editar Modulo ' + this.selectItem.nombre;
 
     const config: MatDialogConfig<any> = {
       width: '50%',
@@ -78,19 +83,25 @@ export class ViewThemeComponent implements OnInit{
         dialogData: {
           action: action,
           item: this.selectItem,
-          module: this.dialogData.item
+          course: this.dialogData.item
         }
       }
     };
 
-    const dialogRef = this.dialogService.open(ActionThemeComponent, config);
+    const dialogRef = this.dialogService.open(ActionModuleComponent, config);
     dialogRef.afterClosed().subscribe(result => {
       if (Utils.isObject(result)) {
         if (result.status) {
           if (action === this.actions.add) {
-            this.themes.push(result.data);
-          } else {
-
+            this.modules.push(result.data);
+          } else { // edit
+            const { name, description, id } = result.data;
+            const index = this.modules.findIndex(teacher => teacher.id === id);
+            if (index !== -1) {
+              this.selectItem.name = name;
+              this.selectItem.description = description;
+              this.modules[index] = this.selectItem;
+            }
           }
         }
       }
@@ -108,12 +119,13 @@ export class ViewThemeComponent implements OnInit{
     }).afterClosed().subscribe((result: boolean) => {
       if (result) {
         this.loadProcess = true;
-        this.courseThemeService.delete(item.id).subscribe({
+        this.courseModuleService.delete(item.id).subscribe({
           next: (response) => {
             if (response.status) {
-              const index = this.themes.findIndex(student => student.id === item.id);
+              const index = this.modules.findIndex(student => student.id === item.id);
               if (index !== -1) {
-                this.themes.splice(index, 1);
+                this.modules.splice(index, 1);
+                this.selectItem = null;
               }
             }
           },

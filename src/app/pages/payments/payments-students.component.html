@@ -4,16 +4,29 @@
     </div>
 
     @if (isStudent) {
-        <div class="flex items-end flex-row justify-end gap-3 mb-3">
-            <div class="flex flex-col gap-2">
-                <p class="fw-bold ms-2"> Facturar </p>
-                <app-card-copy/>
-            </div>
+        <div class="flex justify-end">
+            <button data-popover-target="popover-user-profile" type="button"
+                    class="mb-3 text-white bg-blue-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+                Metodos de Pago
+            </button>
+        </div>
 
-            <div class="flex flex-col gap-2">
-                <p class="fw-bold ms-2"> No Requiere Facturar </p>
-                <app-card-copy/>
+        <div data-popover id="popover-user-profile" role="tooltip"
+             class="absolute z-10 invisible inline-block w-1/2 text-sm text-gray-500 transition-opacity duration-300 bg-white border border-gray-200 rounded-lg shadow-sm opacity-0 dark:text-gray-400 dark:bg-gray-800 dark:border-gray-600">
+            <div class="p-3">
+                <div class="flex items-end flex-row justify-end gap-3 mb-3">
+                    <div class="flex flex-col gap-2">
+                        <p class="fw-bold ms-2"> Facturar </p>
+                        <app-card-copy/>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <p class="fw-bold ms-2"> No Requiere Facturar </p>
+                        <app-card-copy/>
+                    </div>
+                </div>
             </div>
+            <div data-popper-arrow></div>
         </div>
 
         <mat-progress-bar mode="indeterminate" *ngIf="loadProcess"></mat-progress-bar>
@@ -45,7 +58,8 @@
                             <i class="fa-solid fa-upload"></i>
                         </button>
 
-                        <button type="button" matTooltip="Ver Archivo" matTooltipPosition="above" (click)="showTestViewerPDF(payment)"
+                        <button type="button" matTooltip="Ver Archivo" matTooltipPosition="above"
+                                (click)="showTestViewerPDF(payment)"
                                 class="text-white bg-[#050708] hover:bg-[#050708]/90 focus:ring-4 focus:outline-none focus:ring-[#050708]/50 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:focus:ring-[#050708]/50 dark:hover:bg-[#050708]/30 me-2 mb-2">
                             <i class="fa-solid fa-eye"></i>
                         </button>

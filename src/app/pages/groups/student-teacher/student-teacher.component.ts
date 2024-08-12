@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { BtnColorDirective } from '../../../_core/directives/btn-color.directive';
 import { FilterPipe } from '../../../_core/pipes/filter.pipe';
-import { MatDialog, MatDialogClose, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog, MatDialogClose } from '@angular/material/dialog';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { NgClass, NgIf } from '@angular/common';
@@ -35,16 +35,14 @@ import { Modal } from '../../../_core/utils/Modal';
 })
 export class StudentTeacherComponent implements OnInit {
     @ViewChild('tabGroup') tabGroup;
-    courses: any[] = [];
+    @Input() dialogData: any;
+
+    users: any[] = [];
     freeUsers: any[] = [];
     searchText: string;
     viewTable: boolean = true;
     actions = TableActions;
     selectItem: any;
-
-    @Input() dialogData: any;
-
-    indexTab: number = 0;
 
     formGroup: FormGroup;
     loadProcess: boolean = false;
@@ -52,7 +50,6 @@ export class StudentTeacherComponent implements OnInit {
     fieldEmpty: string = 'Sin Estudiantes para Mostrar';
 
     constructor(
-            private dialogRef: MatDialogRef<StudentTeacherComponent>,
             private groupService: GroupService,
             public dialog: MatDialog
     ) { }
@@ -63,8 +60,10 @@ export class StudentTeacherComponent implements OnInit {
         if (action === 'student') {
             return this.getStudent(item);
         }
+
         this.isStudentModule = false;
         this.fieldEmpty = 'Sin Maestros para Mostrar';
+
         return this.getTeacher(item);
     }
 
@@ -72,8 +71,8 @@ export class StudentTeacherComponent implements OnInit {
         this.loadProcess = true;
         this.groupService.getStudents(item.id).subscribe({
             next: (data) => {
-                this.courses = data.data;
-                this.freeUsers = data.users;
+                this.users = data.users;
+                this.freeUsers = data.freeUsers;
             },
             complete: () => { this.loadProcess = false; },
             error: () => { this.loadProcess = false; }
@@ -84,8 +83,8 @@ export class StudentTeacherComponent implements OnInit {
         this.loadProcess = true;
         this.groupService.getTeachers(item.id).subscribe({
             next: (data) => {
-                this.courses = data.data;
-                this.freeUsers = data.users;
+                this.users = data.users;
+                this.freeUsers = data.freeUsers;
             },
             complete: () => { this.loadProcess = false; },
             error: () => { this.loadProcess = false; }
@@ -114,6 +113,7 @@ export class StudentTeacherComponent implements OnInit {
                 if (action === this.actions.add) {
                     return this.linkUser(params);
                 }
+
                 return this.unLinkUser(params);
             }
         });
@@ -124,7 +124,7 @@ export class StudentTeacherComponent implements OnInit {
         this.groupService.linkUser(params).subscribe({
             next: (data) => {
                 if (data.status) {
-                    this.courses.push(data.data);
+                    this.users.push(data.data);
                     this.freeUsers = this.freeUsers.filter(val => val.id !== params.user_id);
                     this.tabGroup.selectedIndex = 0;
                 }
@@ -139,7 +139,7 @@ export class StudentTeacherComponent implements OnInit {
         this.groupService.unLinkUser(params).subscribe({
             next: (data) => {
                 if (data.status) {
-                    this.courses.push(data.data);
+                    this.users.push(this.selectItem);
                     this.freeUsers = this.freeUsers.filter(val => val.id !== params.user_id);
                 }
             },

@@ -24,6 +24,10 @@ export class UserService {
     return this.http.post<any>(`${this.baseUrl}`, user);
   }
 
+  update(id: number, user): Observable<any> {
+    return this.http.put<any>(`${this.baseUrl}/${id}`, user);
+  }
+
   delete(id: number): Observable<any> {
     return this.http.delete<any>(`${this.baseUrl}/${id}`);
   }

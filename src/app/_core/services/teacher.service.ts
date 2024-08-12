@@ -19,4 +19,8 @@ export class TeacherService {
   create(teacher: Teacher): Observable<any> {
     return this.http.post(`${ this.baseUrl }`, teacher);
   }
+
+  teacherUpdate(id, params): Observable<any> {
+    return this.http.put<any>(`${this.baseUrl}/${id}`, params);
+  }
 }
