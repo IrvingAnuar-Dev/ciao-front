@@ -1,22 +1,24 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MaterialModule } from '../../material.module';
 import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { LocalStorageService } from '@services';
 import { AuthService } from '../../_core/auth/auth.service';
+import { AlertBannerComponent } from '../../_shared/alert-banner/alert-banner.component';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ CommonModule, MaterialModule, ReactiveFormsModule, RouterLink ],
+  imports: [ CommonModule, MaterialModule, ReactiveFormsModule, RouterLink, AlertBannerComponent ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
 export class LoginComponent implements OnInit {
+  @ViewChild('alertBannerComponent') alertBannerComponent: AlertBannerComponent;
+
   formGroup: FormGroup;
   loadProcess: boolean = false;
-  errorMessage: string | null = null;
 
   constructor(
           private router: Router,
@@ -43,7 +45,7 @@ export class LoginComponent implements OnInit {
       return;
     }
 
-    this.loadProcess = true; // this.formGroup.value
+    this.loadProcess = true;
     this.authService.login(this.formGroup.value).subscribe({
       next: (response) => {
         if (response.status) {
@@ -52,12 +54,12 @@ export class LoginComponent implements OnInit {
           this.localStorage.setSessionStorage('user', response.user);
           this.router.navigate([ '/layout' ]);
         } else {
-          this.errorMessage = 'Error: Invalid credentials.';
+          this.alertBannerComponent.setMessage('Error: Credenciales no válidas.', 'error')
         }
       },
       error: () => {
         this.loadProcess = false;
-        this.errorMessage = 'Error: Something went wrong. Please try again.';
+        this.alertBannerComponent.setMessage('Error: Algo ha ido mal. Vuelva a intentarlo.', 'error');
       },
       complete: () => { this.loadProcess = false; },
     });

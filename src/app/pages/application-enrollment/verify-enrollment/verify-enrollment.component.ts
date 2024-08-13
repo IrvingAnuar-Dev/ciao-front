@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { BtnColorDirective } from '../../../_core/directives/btn-color.directive';
 import { MAT_DIALOG_DATA, MatDialogClose, MatDialogRef } from '@angular/material/dialog';
-import { EnrollmentStudentsService } from '../../../_core/services/enrollment-students.service';
+import { EnrollmentStudentsService } from '@services';
 
 @Component({
   selector: 'app-verify-enrollment',

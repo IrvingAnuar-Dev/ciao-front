@@ -4,19 +4,22 @@
     </div>
 
     <div class="flex items-center space-x-4 mb-6 mt-5">
-        <img class="w-16 h-16 rounded-full" src="https://avatar.iran.liara.run/public/boy" alt="Profile photo">
+        <img class="w-16 h-16 rounded-full" [src]="profileUrl" alt="Profile photo">
         <div>
-            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Dra. Jacqui Calderon</h2>
-            <a class="text-sm text-primary-600 dark:text-primary-400 cursor-pointer" (click)="uploadProfile()">Change profile photo</a>
+            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">{{ userData?.name }}</h2>
+            <a class="text-sm text-primary-600 dark:text-primary-400 cursor-pointer" (click)="uploadProfile()">
+                Cambiar la foto de perfil
+            </a>
             <br>
-            <a class="text-sm text-primary-600 dark:text-primary-400 cursor-pointer" (click)="changePassword()">Change password</a>
+            <a class="text-sm text-primary-600 dark:text-primary-400 cursor-pointer" (click)="changePassword()">
+                Cambiar contraseña
+            </a>
         </div>
     </div>
 
     <div class="w-3/4">
         <form>
             <div class="mb-4">
-
                 <label for="username"
                        class="block text-sm font-bold text-gray-700 dark:text-gray-300">Username</label>
                 <input type="text" id="username"
@@ -63,33 +66,6 @@
             <ng-container *ngIf="isStudent">
 
             </ng-container>
-
-            <!--            <div class="mb-4">-->
-            <!--                <label for="old-password"-->
-            <!--                       class="block text-sm font-bold mt-2 text-gray-700 dark:text-gray-300">Password</label>-->
-            <!--                <input type="password" id="old-password" placeholder="Anterior contraseña"-->
-            <!--                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white">-->
-            <!--            </div>-->
-            <!--            <div class="mb-4">-->
-            <!--                <input type="password" id="new-password" placeholder="Nueva contraseña"-->
-            <!--                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white">-->
-            <!--            </div>-->
-            <!--            <div class="mb-4">-->
-            <!--                <input type="password" id="confirm-password" placeholder="Vuelve a ingresar la nueva contraseña"-->
-            <!--                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white">-->
-            <!--            </div>-->
-            <!--            <div class="mb-4">-->
-            <!--                <label for="bio" class="block text-sm font-bold mt-2 text-gray-700 dark:text-gray-300">Bio</label>-->
-            <!--                <textarea id="bio" rows="3"-->
-            <!--                          class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-theme dark:border-gray-600 dark:text-white">Dra especializada en Ortodoncia.</textarea>-->
-            <!--            </div>-->
-
-            <!--            <div class="w-1/4 mt-3">-->
-            <!--                <button type="submit"-->
-            <!--                        class="w-full py-2 px-4 bg-black text-white font-semibold rounded-md shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600">-->
-            <!--                    Guardar cambios-->
-            <!--                </button>-->
-            <!--            </div>-->
         </form>
     </div>
 </div>

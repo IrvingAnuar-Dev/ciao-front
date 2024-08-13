@@ -3,10 +3,10 @@
    (click)="themeService.toggleTheme()">
 
     <div *ngIf="themeService.$theme.getValue() === 'light'">
-        <i class="fa-regular fa-sun"></i>
-    </div>
-    <div *ngIf="themeService.$theme.getValue() === 'dark'">
         <i class="fa-solid fa-moon"></i>
     </div>
 
+    <div *ngIf="themeService.$theme.getValue() === 'dark'">
+        <i class="fa-regular fa-sun"></i>
+    </div>
 </a>

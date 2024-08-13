@@ -22,6 +22,8 @@ import { MatTooltip } from '@angular/material/tooltip';
   styleUrl: './layout.component.scss'
 })
 export class LayoutComponent implements OnInit {
+
+  protected readonly actions = TableActions;
   lastStudents: any[] = [];
   notes: any[] = [];
   loadProcess: boolean = false;
@@ -74,8 +76,6 @@ export class LayoutComponent implements OnInit {
       }
     });
   }
-
-  protected readonly actions = TableActions;
 
   actionNote(action: string): void {
     const config: MatDialogConfig<any> = {

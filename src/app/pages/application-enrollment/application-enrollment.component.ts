@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { LocalStorageService } from '@services';
+import { LocalStorageService, EnrollmentStudentsService } from '@services';
 import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
 import { FilterPipe } from '../../_core/pipes/filter.pipe';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
@@ -7,7 +7,6 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Utils } from '../../_core/utils/Utils';
 import { AddEnrollmentsComponent } from './add-enrollments/add-enrollments.component';
 import { DialogService } from '../../_shared/modal/dialog.service';
-import { EnrollmentStudentsService } from '../../_core/services/enrollment-students.service';
 import { VerifyEnrollmentComponent } from './verify-enrollment/verify-enrollment.component';
 
 @Component({
@@ -37,8 +36,7 @@ export class ApplicationEnrollmentComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    const userData = this.localStorageService.getUserData;
-    this.isAdmin = userData.role.code === 'admin';
+    this.isAdmin = this.localStorageService.isAdmin;
     if (this.isAdmin) {
       return this.viewAdmin();
     }

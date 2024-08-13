@@ -28,13 +28,11 @@ export class DocumentsComponent implements OnInit {
     { name: 'INE', type: 'WINE', upload: '' },
     { name: 'Carta Pasante', type: 'Carta Pasante', upload: '', }
   ];
+
   viewTable: boolean = true;
   loadProcess: boolean = false;
   documentsAll = [];
-
-  userData: any;
   isAdmin: boolean = false;
-  isTeacher: boolean = false;
   isStudent: boolean = false;
 
   constructor(
@@ -44,14 +42,12 @@ export class DocumentsComponent implements OnInit {
           ) {}
 
   ngOnInit(): void {
-    this.userData = this.localStorageService.getUserData;
-
-    if (this.userData.role.code === 'admin') {
+    if (this.localStorageService.isAdmin) {
       this.isAdmin = true;
       this.viewAdmin();
       return;
     }
-    if (this.userData.role.code === 'student') {
+    if (this.localStorageService.isStudent) {
       this.isStudent = true;
       this.viewStudent();
     }

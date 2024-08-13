@@ -2,32 +2,11 @@ import { MatDialogConfig } from '@angular/material/dialog';
 import { DialogConfirmationComponent } from '../../_shared/dialog-confirmation/dialog-confirmation.component';
 import { LogoutComponent } from '../../_shared/logout/logout.component';
 
-export enum typeConfirmation {
-    SUCCESS = 'success',
-    INFO = 'info',
-    WARNING = 'warning',
-    DANGER = 'danger'
-}
-
 export interface DialogData {
     title: string;
     message: any;
     type?: string;
     hiddeCanceled?: boolean;
-}
-
-export interface DialogDataOptions {
-    title: string;
-    message: any;
-    options: any[];
-    default: number;
-    type: string;
-    hiddeCanceled?: boolean;
-}
-
-export interface ShowData {
-    message: any;
-    type: string;
 }
 
 export class Modal {

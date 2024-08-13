@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
-import { DocumentService, PaymentService } from '@services';
+import { PaymentService } from '@services';
 import { UploadFileComponent } from '../../../_shared/upload-file/upload-file.component';
 import { BtnColorDirective } from '../../../_core/directives/btn-color.directive';
 

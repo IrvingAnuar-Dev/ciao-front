@@ -15,9 +15,8 @@ import { MatInput } from '@angular/material/input';
 import { MatButton } from '@angular/material/button';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { AlertBannerComponent } from '../../../_shared/alert-banner/alert-banner.component';
-import { EnrollmentStudentsService } from '../../../_core/services/enrollment-students.service';
 import { CsInputDirective } from '../../../_core/directives/cs-input.directive';
-import { DiplomaService } from '@services';
+import { DiplomaService, EnrollmentStudentsService } from '@services';
 
 @Component({
   selector: 'app-add-enrollments',

@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@environment';
 
-
 @Injectable({
   providedIn: 'root'
 })
@@ -31,4 +30,22 @@ export class UserService {
   delete(id: number): Observable<any> {
     return this.http.delete<any>(`${this.baseUrl}/${id}`);
   }
+
+  // Profile Pictures
+  public addUserPicture(data): Observable<any> {
+    return this.http.post(this.baseUrl + '/addProfilePicture', data);
+  }
+
+  public deleteProfile(data): Observable<any> {
+    return this.http.delete(this.baseUrl + '/deleteProfilePicture/' + data.user_id);
+  }
+
+  public profileSetting(data): Observable<any> {
+    return this.http.get(this.baseUrl + '/profileSetting/' + data);
+  }
+
+  public getProfile(data): any {
+    return this.http.get(this.baseUrl + '/getProfilePicture/' + data + '/original_', { responseType: 'blob' });
+  }
+
 }

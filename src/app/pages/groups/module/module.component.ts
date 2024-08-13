@@ -12,6 +12,7 @@ import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { NgClass, NgIf } from '@angular/common';
 import { Modal } from '../../../_core/utils/Modal';
+import { ADMIN } from '../../../_core/constants/Roles.constants';
 
 @Component({
   selector: 'app-view-module',
@@ -51,7 +52,7 @@ export class ModuleComponent implements OnInit{
   ) { }
 
   ngOnInit(): void {
-    if (this.localStorageService.getUserData.role.code === 'admin') {
+    if (this.localStorageService.getUserData.role.code === ADMIN) {
       this.isAdmin = true;
     }
 

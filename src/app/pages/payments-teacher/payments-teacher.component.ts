@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { LocalStorageService } from '@services';
-import { PaymentsTeacherService } from '../../_core/services/payments-teacher.service';
+import { LocalStorageService, PaymentsTeacherService } from '@services';
 import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
 import { FilterPipe } from '../../_core/pipes/filter.pipe';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
@@ -8,6 +7,7 @@ import { MatDialogConfig } from '@angular/material/dialog';
 import { Utils } from '../../_core/utils/Utils';
 import { AddPaymentComponent } from './add-payment/add-payment.component';
 import { DialogService } from '../../_shared/modal/dialog.service';
+import { ADMIN } from '../../_core/constants/Roles.constants';
 
 @Component({
   selector: 'app-payments-teacher',
@@ -36,7 +36,7 @@ export class PaymentsTeacherComponent implements OnInit {
 
   ngOnInit(): void {
     const userData = this.localStorageService.getUserData;
-    this.isAdmin = userData.role.code === 'admin';
+    this.isAdmin = userData.role.code === ADMIN;
     if (this.isAdmin) {
       return this.viewAdmin();
     }

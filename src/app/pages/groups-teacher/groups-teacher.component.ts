@@ -12,6 +12,7 @@ import { GroupService, LocalStorageService } from '@services';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ModuleComponent } from '../groups/module/module.component';
 import { StudentTeacherComponent } from '../groups/student-teacher/student-teacher.component';
+import { STUDENT } from '../../_core/constants/Roles.constants';
 
 @Component({
   selector: 'app-groups-teacher',
@@ -39,7 +40,6 @@ export class GroupsTeacherComponent implements OnInit{
     actions = TableActions;
     loadProcess: boolean = false;
     isAdmin: boolean = false;
-    userData: any;
 
     constructor(
             private dialogService: DialogService,
@@ -49,11 +49,9 @@ export class GroupsTeacherComponent implements OnInit{
     ) { }
 
     ngOnInit(): void {
-        this.userData = this.localStorageService.getUserData;
+        this.isAdmin = this.localStorageService.isAdmin;
 
-        this.isAdmin = this.userData.role.code === 'admin';
-
-        if (this.isAdmin || this.userData.role.code === 'teacher') {
+        if (this.isAdmin || this.localStorageService.isTeacher) {
             this.viewAdmin();
             return;
         }
@@ -94,7 +92,7 @@ export class GroupsTeacherComponent implements OnInit{
     }
 
     viewUsers(type): void {
-        const message = type === 'student' ? 'Estudiantes':'Maestros';
+        const message = type === STUDENT ? 'Estudiantes':'Maestros';
         const config: MatDialogConfig<any> = {
             width: '50%',
             disableClose: true,
@@ -109,7 +107,6 @@ export class GroupsTeacherComponent implements OnInit{
 
         this.dialogService.open(StudentTeacherComponent, config);
     }
-
 
     setItem(item): void {
         this.selectItem = item;

@@ -11,6 +11,7 @@ import { GroupService } from '@services';
 import { MatTableModule } from '@angular/material/table';
 import { MatTab, MatTabGroup } from '@angular/material/tabs';
 import { Modal } from '../../../_core/utils/Modal';
+import { STUDENT } from '../../../_core/constants/Roles.constants';
 
 @Component({
     selector: 'app-student-teacher',
@@ -57,7 +58,7 @@ export class StudentTeacherComponent implements OnInit {
     ngOnInit(): void {
         const { action, item } = this.dialogData;
 
-        if (action === 'student') {
+        if (action === STUDENT) {
             return this.getStudent(item);
         }
 

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { environment } from '../../../environments/environment';
+import { environment } from '@environment';
 
 const httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' })
@@ -23,4 +23,7 @@ export class AuthService {
         return this.http.get<any>(this.url + '/auth/logout', httpOptions);
     }
 
+    public register(data: any): Observable<any> {
+        return this.http.post<any>(this.url + '/register', data);
+    }
 }

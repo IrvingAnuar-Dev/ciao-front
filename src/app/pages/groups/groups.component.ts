@@ -16,6 +16,7 @@ import { StudentTeacherComponent } from './student-teacher/student-teacher.compo
 import { ActivatedRoute, Router } from '@angular/router';
 import { ModuleComponent } from './module/module.component';
 import { MatAnchor } from '@angular/material/button';
+import { STUDENT } from '../../_core/constants/Roles.constants';
 
 @Component({
   selector: 'app-groups',
@@ -43,9 +44,8 @@ export class GroupsComponent {
   actions = TableActions;
   loadProcess: boolean = false;
   isAdmin: boolean = false;
-  userData: any;
-
   id: number; // id del diplomado
+
   constructor(
           private dialogService: DialogService,
           private groupService: GroupService,
@@ -59,11 +59,9 @@ export class GroupsComponent {
       this.id = parseInt(params.get('id'));
     });
 
-    this.userData = this.localStorageService.getUserData;
+    this.isAdmin = this.localStorageService.isAdmin;
 
-    this.isAdmin = this.userData.role.code === 'admin';
-
-    if (this.isAdmin || this.userData.role.code === 'teacher') {
+    if (this.isAdmin || this.localStorageService.isTeacher) {
       this.viewAdmin();
       return;
     }
@@ -168,7 +166,7 @@ export class GroupsComponent {
   }
 
   viewUsers(type): void {
-    const message = type === 'student' ? 'Estudiantes':'Maestros';
+    const message = type === STUDENT ? 'Estudiantes':'Maestros';
     const config: MatDialogConfig<any> = {
       width: '50%',
       disableClose: true,
@@ -214,4 +212,5 @@ export class GroupsComponent {
   backRoute(): void {
     this.router.navigate([`layout/diploma`]);
   }
+
 }

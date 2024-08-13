@@ -6,8 +6,9 @@ import { NgIf } from '@angular/common';
 import { CsInputDirective } from '../../_core/directives/cs-input.directive';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ChangePasswordComponent } from './change-password/change-password.component';
-import { UploadProfileComponent } from './upload-profile/upload-profile.component';
 import { Utils } from '../../_core/utils/Utils';
+import { UserProfilePictureComponent } from '../users/user-profile-picture/user-profile-picture.component';
+import { environment } from '@environment';
 
 @Component({
   selector: 'app-general-information',
@@ -23,6 +24,7 @@ import { Utils } from '../../_core/utils/Utils';
 })
 export class GeneralInformationComponent implements OnInit {
 
+  profileUrl: string | ArrayBuffer | any;
   userData: any;
   isAdmin: boolean = false;
   isTeacher: boolean = false;
@@ -35,16 +37,10 @@ export class GeneralInformationComponent implements OnInit {
 
   ngOnInit(): void {
     this.userData = this.localStorageService.getUserData;
-
-    if (this.userData.role.code === 'admin') {
-      this.isAdmin = true;
-    }
-    if (this.userData.role.code === 'teacher') {
-      this.isTeacher = true;
-    }
-    if (this.userData.role.code === 'student') {
-      this.isStudent = true;
-    }
+    this.isAdmin = this.localStorageService.isAdmin;
+    this.isTeacher = this.localStorageService.isTeacher;
+    this.isStudent = this.localStorageService.isStudent;
+    this.profileUrl = environment.apiUrl + '/api/users/getProfilePicture/' + this.userData.id;
   }
 
   changePassword(): void {
@@ -63,27 +59,36 @@ export class GeneralInformationComponent implements OnInit {
   }
 
   uploadProfile(): void {
-    return
-    // const title: string = action === TableActions.add ? 'Nuevo Usuario':'Editar Usuario ' + item.name;
-
-    const config: MatDialogConfig<any> = {
-      width: '50%',
-      disableClose: true,
-      data: {
-        title: 'Cargar Foto de Perfil ',
-        dialogData: {
-          action: 'upload',
-          item: ''
-        }
-      }
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.disableClose = true;
+    dialogConfig.autoFocus = true;
+    dialogConfig.hasBackdrop = false;
+    dialogConfig.width = '744px';
+    dialogConfig.panelClass = 'dialog-no-padding';
+    dialogConfig.data = {
+      dialogData: this.userData,
+      icon: 'fa-solid fa-id-card-clip',
+      title: 'Editar Foto de Perfil',
+      secondModalLevel: true,
     };
 
-    const dialogRef = this.dialogService.open(UploadProfileComponent, config);
-    dialogRef.afterClosed().subscribe(result => {
-      if (Utils.isObject(result)) {
-        console.log(result);
+    const dialogRef = this.dialogService.open(UserProfilePictureComponent, dialogConfig);
+    dialogRef.afterClosed().subscribe(response => {
+      if (Utils.isObject(response)){
+        if (response.status && response.type == 'delete_image') {
+          this.profileUrl = environment.apiUrl + '/api/users/getProfilePicture/0';
+        } else {
+          this.preview(response);
+        }
       }
     });
   }
 
+  preview(file): void {
+    let reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = (_event) => {
+      this.profileUrl = reader.result;
+    };
+  }
 }

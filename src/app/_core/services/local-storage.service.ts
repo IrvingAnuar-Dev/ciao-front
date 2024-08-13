@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Utils } from '../utils/Utils';
+import { ADMIN, STUDENT, TEACHER } from '../constants/Roles.constants';
 
 @Injectable({
     providedIn: 'root'
@@ -32,6 +33,18 @@ export class LocalStorageService {
         let userData: any = sessionStorage.getItem('user');
 
         return ( !Utils.isNullOrUndefined(userData) ) ? JSON.parse(userData):null;
+    }
+
+    get isAdmin(): boolean {
+        return this.getUserData.role.code === ADMIN;
+    }
+
+    get isTeacher(): boolean {
+        return this.getUserData.role.code === TEACHER;
+    }
+
+    get isStudent(): boolean {
+        return this.getUserData.role.code === STUDENT;
     }
 
     public clearSessionStorage(): void {

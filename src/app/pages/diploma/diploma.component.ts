@@ -39,7 +39,6 @@ export class DiplomaComponent {
     actions = TableActions;
     loadProcess: boolean = false;
     isAdmin: boolean = false;
-    userData: any;
 
     constructor(
             private dialogService: DialogService,
@@ -50,9 +49,7 @@ export class DiplomaComponent {
     ) { }
 
     ngOnInit(): void {
-        this.userData = this.localStorageService.getUserData;
-
-        if (this.userData.role.code === 'admin') {
+        if (this.localStorageService.isAdmin) {
             this.isAdmin = true;
         }
 

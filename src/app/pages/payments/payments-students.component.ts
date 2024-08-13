@@ -26,7 +26,6 @@ import { initFlowbite } from 'flowbite';
   styleUrl: './payments-students.component.scss'
 })
 export class PaymentsStudentsComponent implements OnInit {
-  userData: any;
   isAdmin: boolean = false;
   isStudent: boolean = false;
   loadProcess: boolean = false;
@@ -44,14 +43,12 @@ export class PaymentsStudentsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.userData = this.localStorageService.getUserData;
-
-    if (this.userData.role.code === 'admin') {
+    if (this.localStorageService.isAdmin) {
       this.isAdmin = true;
       this.viewAdmin();
       return;
     }
-    if (this.userData.role.code === 'student') {
+    if (this.localStorageService.isStudent) {
       this.isStudent = true;
       this.viewStudent();
     }

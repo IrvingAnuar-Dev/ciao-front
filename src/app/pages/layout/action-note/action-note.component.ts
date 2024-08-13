@@ -5,7 +5,7 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { NgIf } from '@angular/common';
-import { NotesService, UserService } from '@services';
+import { NotesService } from '@services';
 import { TableActions } from '../../../_shared/table/TableActions';
 
 @Component({
@@ -57,9 +57,6 @@ export class ActionNoteComponent  implements OnInit{
       return this.add(this.formGroup.value);
     }
 
-    const { id } = this.dialogData.item;
-
-    // this.update(id, this.formGroup.value);
   }
 
   private add(params): void {
