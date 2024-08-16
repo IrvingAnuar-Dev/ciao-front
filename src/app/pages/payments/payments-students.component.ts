@@ -30,11 +30,7 @@ export class PaymentsStudentsComponent implements OnInit {
   isStudent: boolean = false;
   loadProcess: boolean = false;
   paymentsAll : any[] = [];
-  payment = {
-    name_file: 'Comprobante',
-    status_field: 'Sin cargar',
-    not_file: true,
-  };
+  payment: any[] = [];
 
   constructor(
           private dialogService: DialogService,
@@ -80,7 +76,7 @@ export class PaymentsStudentsComponent implements OnInit {
     });
   }
 
-  uploadDocument(): void {
+  uploadDocument(document): void {
     const config: MatDialogConfig<any> = {
       width: '50%',
       disableClose: true,
