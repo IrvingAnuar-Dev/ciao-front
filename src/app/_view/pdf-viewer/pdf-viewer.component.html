@@ -19,16 +19,32 @@
     </div>
 
     <div class="flex justify-end">
-        <div class="w-full mt-3 space-x-4">
-            <button type="submit" btn-color color="primary">
-                <i class="fa-solid fa-floppy-disk mr-2"></i>
-                Confirmar
-            </button>
+        <ng-container *ngIf="verifyPayment; else simpleButton">
+            <div class="w-full mt-3 space-x-4">
+                <button type="submit" btn-color color="primary">
+                    <i class="fa-solid fa-floppy-disk mr-2"></i>
+                    Validar
+                </button>
 
-            <button type="button" btn-color color="danger" mat-dialog-close>
-                <i class="fa-solid fa-xmark mr-2"></i>
-                Cerrar
-            </button>
-        </div>
+                <button type="submit" btn-color color="warning">
+                    <i class="fa-solid fa-floppy-disk mr-2"></i>
+                    Denegar
+                </button>
+
+                <button type="button" btn-color color="danger" mat-dialog-close>
+                    <i class="fa-solid fa-xmark mr-2"></i>
+                    Cerrar
+                </button>
+            </div>
+        </ng-container>
+
+        <ng-template #simpleButton>
+            <div class="w-full mt-3 space-x-4">
+                <button type="button" btn-color color="danger" mat-dialog-close>
+                    <i class="fa-solid fa-xmark mr-2"></i>
+                    Cerrar
+                </button>
+            </div>
+        </ng-template>
     </div>
 </div>

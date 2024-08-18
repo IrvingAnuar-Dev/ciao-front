@@ -121,10 +121,7 @@ export class DocumentsComponent implements OnInit {
     dialogConfig.width = '90%';
     dialogConfig.data = {
       title: 'Ver Archivo ' + document.name,
-      dialogData: {
-        action: 'view',
-        item: document
-      }
+      dialogData: { action: 'view', item: document }
     };
     this.dialogService.open(PdfViewerComponent, dialogConfig);
   }

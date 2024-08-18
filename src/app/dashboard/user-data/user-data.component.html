@@ -1,15 +1,15 @@
-<div class="bg-primary-500 container-user-data">
+<div class="bg-primary-400 container-user-data">
     <div class="p-3 pt-5">
-        <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-3 mb-2">
             <img class="w-15 h-15 rounded-full" [src]="profileUrl" alt="Profile photo">
 
-            <div class="flex flex-col">
-                <span class="me-2">Hola! Sr. {{ userData.name }}</span>
-                <span class="me-2">Rol {{ userData.role.name }}</span>
+            <div class="flex flex-col text-black">
+                <span class="me-2 font-bold">Hola! Sr. {{ userData.name }}</span>
+                <span class="me-2 font-bold">Rol {{ userData.role.name }}</span>
             </div>
         </div>
 
-        <p class="text-lg mt-3 font-bold leading-none text-gray-900 dark:text-white">
+        <p class="text-lg mt-3 font-bold leading-none text-black">
             <a>CIAOSIE</a>
         </p>
     </div>

@@ -8,6 +8,8 @@ import { MatDialogConfig } from '@angular/material/dialog';
 import { PdfViewerComponent } from '../../../_view/pdf-viewer/pdf-viewer.component';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { NgForOf, NgIf } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FilterPipe } from '../../../_core/pipes/filter.pipe';
 
 @Component({
   selector: 'app-administrator',
@@ -17,7 +19,10 @@ import { NgForOf, NgIf } from '@angular/common';
     MatTooltip,
     MatProgressBar,
     NgIf,
-    NgForOf
+    NgForOf,
+    ReactiveFormsModule,
+    FormsModule,
+    FilterPipe
   ],
   templateUrl: './administrator.component.html',
   styleUrl: './administrator.component.scss'
@@ -37,8 +42,8 @@ export class AdministratorComponent implements OnInit {
     this.loadProcess = true;
     this.documentService.getAll().subscribe({
       next: (data) => {
-        this.paymentsAll = data.payments.map(val => {
-          return { ...val, isOpen: false };
+        this.paymentsAll = data.payments.map((val, index) => {
+          return { ...val, isOpen: index === 0 }; // El primer elemento tendrá isOpen: true
         });
         console.log(this.paymentsAll);
       },
@@ -63,10 +68,7 @@ export class AdministratorComponent implements OnInit {
     dialogConfig.width = '90%';
     dialogConfig.data = {
       title: 'Ver Archivo de Pago de ' + nameFile,
-      dialogData: {
-        action: 'payments',
-        item: document
-      }
+      dialogData: { action: 'verify', item: document }
     };
     this.dialogService.open(PdfViewerComponent, dialogConfig);
   }

@@ -1,8 +1,7 @@
 <mat-drawer-container autosize>
     <mat-drawer #drawer [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
                 [mode]="(isHandset$ | async) ? 'over' : 'side'" [opened]="!(isHandset$ | async)">
-
-        <div class="flex flex-col h-full">
+        <div class="flex flex-col h-full bg-white dark:bg-gray-800">
             <app-user-data/>
 
             <div class="px-2 mt-3">
@@ -17,13 +16,15 @@
                 </div>
                 <div class="mb-3">
                     <a mat-icon-button (click)="logoutService.execute()"
-                       matTooltip="Salir" matTooltipPosition="above">
+                       matTooltip="Salir" matTooltipPosition="above"
+                       class="text-gray-900 dark:text-white">
                         <i class="fa-solid fa-right-to-bracket"></i>
                     </a>
                 </div>
                 <div class="mb-3">
                     <a mat-icon-button routerLink="/layout/profile"
-                       matTooltip="Perfil" matTooltipPosition="above">
+                       matTooltip="Perfil" matTooltipPosition="above"
+                       class="text-gray-900 dark:text-white">
                         <i class="fa-solid fa-id-badge"></i>
                     </a>
                 </div>
@@ -32,7 +33,19 @@
     </mat-drawer>
 
     <mat-drawer-content>
-        <div class="main-page" (click)="flipSidenav()" (contextmenu)="false">
+        <!-- Toolbar para dispositivos móviles -->
+        <div class="hidden sm:block">
+            <mat-toolbar class="bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <button mat-icon-button (click)="drawer.toggle()" aria-label="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h1 class="font-bold ml-2">CIAO</h1>
+            </mat-toolbar>
+        </div>
+
+        <div class="main-page bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white"
+             (click)="flipSidenav()" (contextmenu)="false">
             <router-outlet></router-outlet>
         </div>
     </mat-drawer-content>

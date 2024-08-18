@@ -32,7 +32,12 @@ export class UploadPaymentComponent implements OnInit {
     if (this.uploadFileComponent.files.length === 0) {
       return;
     }
+
     const params = this.uploadFileComponent.buildFormData;
+    const { id, type_payment } = this.dialogData.item;
+    console.log(this.dialogData);
+    params.append('payment_id', id);
+    params.append('type_payment', type_payment);
 
     this.loadProcess = true;
     this.documentService.create(params).subscribe({

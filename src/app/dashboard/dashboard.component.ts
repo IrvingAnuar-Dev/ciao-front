@@ -9,14 +9,12 @@ import { Menu } from './menu';
 import { ThemeToggleComponent } from '../_shared/toggle-theme/theme-toggle.component';
 import { LocalStorageService, LogoutService } from '@services';
 import { UserDataComponent } from './user-data/user-data.component';
-import { PdfViewerComponent } from '../_view/pdf-viewer/pdf-viewer.component';
 import { DialogService } from '../_shared/modal/dialog.service';
-import { MatDialogConfig } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-    imports: [ CommonModule, MaterialModule, RouterLink, RouterOutlet, AccordionMenuComponent, ThemeToggleComponent, UserDataComponent ],
+  imports: [ CommonModule, MaterialModule, RouterLink, RouterOutlet, AccordionMenuComponent, ThemeToggleComponent, UserDataComponent ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
@@ -71,14 +69,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     if (this.isSidenavOpened) {
       this.toggleSidenav();
     }
-  }
-
-  showTestViewerPDF(): void {
-    let dialogConfig = new MatDialogConfig();
-    dialogConfig.disableClose = false;
-    dialogConfig.autoFocus = true;
-    dialogConfig.width = '90%';
-    this.dialogService.open(PdfViewerComponent, dialogConfig);
   }
 
   ngOnDestroy(): void {

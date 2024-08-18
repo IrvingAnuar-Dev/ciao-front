@@ -1,9 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CardCopyComponent } from './card-copy/card-copy.component';
 import { LocalStorageService } from '@services';
-import { MatTooltip } from '@angular/material/tooltip';
-import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
-import { MatProgressBar } from '@angular/material/progress-bar';
 import { NgIf } from '@angular/common';
 import { AdministratorComponent } from './administrator/administrator.component';
 import { StudentsComponent } from './students/students.component';
@@ -12,10 +8,6 @@ import { StudentsComponent } from './students/students.component';
   selector: 'app-payments-students',
   standalone: true,
   imports: [
-    CardCopyComponent,
-    MatTooltip,
-    BtnColorDirective,
-    MatProgressBar,
     NgIf,
     AdministratorComponent,
     StudentsComponent

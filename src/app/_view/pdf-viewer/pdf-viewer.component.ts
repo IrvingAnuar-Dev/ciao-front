@@ -22,6 +22,7 @@ export class PdfViewerComponent implements OnInit {
   src: Uint8Array | any;
   pdfAssetsPath: string = environment.pdfjsAssetsPath;
   loading: boolean = true;
+  verifyPayment: boolean = false;
 
   constructor(private documentService: DocumentService,
           private paymentService: PaymentService,
@@ -34,7 +35,8 @@ export class PdfViewerComponent implements OnInit {
       return;
     }
 
-    if (this.dialogData.action === 'payments') {
+    this.verifyPayment = this.dialogData.action === 'verify';
+    if (this.dialogData.action === 'payments' || this.verifyPayment) {
       this.getPayment();
       return;
     }
@@ -44,16 +46,20 @@ export class PdfViewerComponent implements OnInit {
 
   private getPayment(): void {
     this.loading = true;
-    let user_id: number
-    if (this.dialogData.item.hasOwnProperty('student_id')){
-      user_id = this.dialogData.item.student_id;
+    let user_id: number;
+    if (this.verifyPayment) {
+      user_id = this.dialogData.item.id;
     } else {
-      user_id =  this.dialogData.item.id
+      if (this.dialogData.item.hasOwnProperty('student_id')) {
+        user_id = this.dialogData.item.student_id;
+      } else {
+        user_id = this.dialogData.item.id;
+      }
     }
 
     this.paymentService.getById(user_id).subscribe({
       next: (data) => {
-        if (data.status){
+        if (data.status) {
           this.src = Uint8Array.from(atob(data.document64), c => c.charCodeAt(0));
         }
       },
