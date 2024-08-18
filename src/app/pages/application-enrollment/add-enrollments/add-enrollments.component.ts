@@ -70,7 +70,6 @@ export class AddEnrollmentsComponent implements OnInit {
       next: (response) => {
         if (response.status) {
           this.diplomas = response.data;
-          console.log(this.diplomas);
         }
       }
     });

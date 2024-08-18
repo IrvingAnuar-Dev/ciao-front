@@ -1,16 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CardCopyComponent } from './card-copy/card-copy.component';
-import { DialogService } from '../../_shared/modal/dialog.service';
-import { LocalStorageService, PaymentService } from '@services';
-import { MatDialogConfig } from '@angular/material/dialog';
-import { Utils } from '../../_core/utils/Utils';
-import { UploadPaymentComponent } from './upload-payment/upload-payment.component';
+import { LocalStorageService } from '@services';
 import { MatTooltip } from '@angular/material/tooltip';
-import { PdfViewerComponent } from '../../_view/pdf-viewer/pdf-viewer.component';
 import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { NgIf } from '@angular/common';
-import { initFlowbite } from 'flowbite';
+import { AdministratorComponent } from './administrator/administrator.component';
+import { StudentsComponent } from './students/students.component';
 
 @Component({
   selector: 'app-payments-students',
@@ -20,7 +16,9 @@ import { initFlowbite } from 'flowbite';
     MatTooltip,
     BtnColorDirective,
     MatProgressBar,
-    NgIf
+    NgIf,
+    AdministratorComponent,
+    StudentsComponent
   ],
   templateUrl: './payments-students.component.html',
   styleUrl: './payments-students.component.scss'
@@ -28,92 +26,15 @@ import { initFlowbite } from 'flowbite';
 export class PaymentsStudentsComponent implements OnInit {
   isAdmin: boolean = false;
   isStudent: boolean = false;
-  loadProcess: boolean = false;
-  paymentsAll : any[] = [];
-  payment: any[] = [];
 
   constructor(
-          private dialogService: DialogService,
-          private documentService: PaymentService,
           private localStorageService: LocalStorageService
   ) {}
 
   ngOnInit(): void {
-    if (this.localStorageService.isAdmin) {
-      this.isAdmin = true;
-      this.viewAdmin();
-      return;
-    }
-    if (this.localStorageService.isStudent) {
-      this.isStudent = true;
-      this.viewStudent();
-    }
+    this.isAdmin = this.localStorageService.isAdmin;
+    this.isStudent = this.localStorageService.isStudent;
 
-    initFlowbite();
-  }
-
-  private viewAdmin(): void {
-    this.loadProcess = true;
-    this.documentService.getAll().subscribe({
-      next: (data) => {
-        this.paymentsAll = data.payments;
-      },
-      complete: () => { this.loadProcess = false;},
-      error: () => { this.loadProcess = false;}
-    });
-  }
-
-  private viewStudent(): void {
-    this.loadProcess = true;
-    this.documentService.getByUser().subscribe({
-      next: (data) => {
-        if (data.status) {
-          this.payment = data.document;
-        }
-      },
-      complete: () => { this.loadProcess = false;},
-      error: () => { this.loadProcess = false;}
-    });
-  }
-
-  uploadDocument(document): void {
-    const config: MatDialogConfig<any> = {
-      width: '50%',
-      disableClose: true,
-      data: {
-        title: 'Cargar Archivo de Pago',
-        dialogData: {
-          action: 'upload',
-          item: ''
-        }
-      }
-    };
-
-    const dialogRef = this.dialogService.open(UploadPaymentComponent, config);
-    dialogRef.afterClosed().subscribe(result => {
-      if (Utils.isObject(result)) {
-        this.payment = result.data
-      }
-    });
-  }
-
-  showTestViewerPDF(document): void {
-    if (document.hasOwnProperty('not_file')){
-      return
-    }
-    const nameFile = document.name ?? document.name_file;
-    let dialogConfig = new MatDialogConfig();
-    dialogConfig.disableClose = false;
-    dialogConfig.autoFocus = true;
-    dialogConfig.width = '90%';
-    dialogConfig.data = {
-      title: 'Ver Archivo de Pago de ' + nameFile,
-      dialogData: {
-        action: 'payments',
-        item: document
-      }
-    };
-    this.dialogService.open(PdfViewerComponent, dialogConfig);
   }
 
 }
