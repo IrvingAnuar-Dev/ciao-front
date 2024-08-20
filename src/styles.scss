@@ -60,3 +60,7 @@
 .cdk-global-scrollblock {
   overflow-y: auto !important;
 }
+
+.mat-stepper-vertical, .mat-stepper-horizontal {
+  background: transparent !important;
+}

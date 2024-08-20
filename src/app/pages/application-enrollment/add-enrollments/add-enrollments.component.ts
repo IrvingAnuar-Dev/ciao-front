@@ -42,8 +42,8 @@ import { DiplomaService, EnrollmentStudentsService } from '@services';
   styleUrl: './add-enrollments.component.scss'
 })
 export class AddEnrollmentsComponent implements OnInit {
-  @ViewChild('stepper') stepper: MatStepper;
   @ViewChild('alertBanner') alertBanner: AlertBannerComponent;
+  @ViewChild('stepper') stepper: MatStepper;
 
   @Input() dialogData: any;
   loadProcess: boolean = false;
@@ -95,15 +95,10 @@ export class AddEnrollmentsComponent implements OnInit {
           if (response.status) {
             this.loadProcess = false;
             this.dialogRef.close(response);
-            return this.alertBanner.setMessage(response.message, 'success');
           }
-
-          this.alertBanner.setMessage(response.message, 'error');
         },
         error: () => {
           this.loadProcess = false;
-          this.alertBanner.setMessage('Error al realizar el solicitud', 'error'
-          );
         }
       });
     } else {

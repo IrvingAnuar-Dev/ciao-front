@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
 import { FilterPipe } from '../../_core/pipes/filter.pipe';
 import { FormsModule } from '@angular/forms';
@@ -13,10 +13,11 @@ import { Utils } from '../../_core/utils/Utils';
 import { Modal } from '../../_core/utils/Modal';
 import { Router } from '@angular/router';
 import { ActionDiplomaComponent } from './action-diploma/action-diploma.component';
+import { AlertBannerComponent } from '../../_shared/alert-banner/alert-banner.component';
 
 @Component({
-  selector: 'app-diploma',
-  standalone: true,
+    selector: 'app-diploma',
+    standalone: true,
     imports: [
         BtnColorDirective,
         FilterPipe,
@@ -25,12 +26,15 @@ import { ActionDiplomaComponent } from './action-diploma/action-diploma.componen
         MatProgressBar,
         NgIf,
         NgClass,
-        MatMenuTrigger
+        MatMenuTrigger,
+        AlertBannerComponent
     ],
-  templateUrl: './diploma.component.html',
-  styleUrl: './diploma.component.scss'
+    templateUrl: './diploma.component.html',
+    styleUrl: './diploma.component.scss'
 })
 export class DiplomaComponent {
+    @ViewChild('alertBannerComponent') alertBannerComponent: AlertBannerComponent;
+
     groups: any[] = [];
     searchText: string;
     viewTable: boolean = true;
@@ -45,7 +49,6 @@ export class DiplomaComponent {
             private DiplomaService: DiplomaService,
             public dialog: MatDialog,
             private localStorageService: LocalStorageService, private router: Router
-
     ) { }
 
     ngOnInit(): void {
@@ -62,8 +65,8 @@ export class DiplomaComponent {
             next: (data) => {
                 this.groups = data;
             },
-            complete: () => {   this.loadProcess = false; },
-            error: () => {   this.loadProcess = false; }
+            complete: () => { this.loadProcess = false; },
+            error: () => { this.loadProcess = false; }
         });
     }
 
@@ -81,7 +84,6 @@ export class DiplomaComponent {
 
         const config: MatDialogConfig<any> = {
             width: '50%',
-            disableClose: true,
             data: {
                 title: title,
                 dialogData: {
@@ -97,14 +99,18 @@ export class DiplomaComponent {
                 if (result.status) {
                     if (action === this.actions.add) {
                         this.groups.push(result.data);
-                    } else { // edit
-                        const { name, description, id } = result.data;
-                        const index = this.groups.findIndex(teacher => teacher.id === id);
-                        if (index !== -1) {
-                            this.selectItem.name = name;
-                            this.selectItem.description = description;
-                            this.groups[index] = this.selectItem;
-                        }
+                        this.alertBannerComponent.setMessage('Diplomado Agregado con Exito', 'success');
+                        return;
+                    }
+
+                    const { name, description, id } = result.data;
+                    const index = this.groups.findIndex(teacher => teacher.id === id);
+                    if (index !== -1) {
+                        this.selectItem.name = name;
+                        this.selectItem.description = description;
+                        this.groups[index] = this.selectItem;
+
+                        this.alertBannerComponent.setMessage('Diplomado Actualizado con Exito', 'success');
                     }
                 }
             }
@@ -119,7 +125,7 @@ export class DiplomaComponent {
 
         // Asumiendo que item tiene una propiedad id
         const itemId = item.id;
-        this.router.navigate([`layout/diploma/groups/`, itemId]);
+        this.router.navigate([ `layout/diploma/groups/`, itemId ]);
     }
 
     deleteItem(): void {

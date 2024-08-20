@@ -80,7 +80,6 @@ export class LayoutComponent implements OnInit {
   actionNote(action: string): void {
     const config: MatDialogConfig<any> = {
       width: '50%',
-      disableClose: true,
       data: {
         title: 'Nueva Nota',
         dialogData: {

@@ -2,13 +2,17 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { BtnColorDirective } from '../../../_core/directives/btn-color.directive';
 import { MAT_DIALOG_DATA, MatDialogClose, MatDialogRef } from '@angular/material/dialog';
 import { EnrollmentStudentsService } from '@services';
+import { NgIf } from '@angular/common';
+import { MatProgressBar } from '@angular/material/progress-bar';
 
 @Component({
   selector: 'app-verify-enrollment',
   standalone: true,
   imports: [
     BtnColorDirective,
-    MatDialogClose
+    MatDialogClose,
+    NgIf,
+    MatProgressBar
   ],
   templateUrl: './verify-enrollment.component.html',
   styleUrl: './verify-enrollment.component.scss'

@@ -1,13 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatTooltip } from '@angular/material/tooltip';
 import { NgClass } from '@angular/common';
-import { DialogService } from '../../../_shared/modal/dialog.service';
+import { DialogService } from '../../_shared/modal/dialog.service';
 import { MatDialogConfig } from '@angular/material/dialog';
 import { UploadDocumentComponent } from './upload-document/upload-document.component';
-import { Utils } from '../../../_core/utils/Utils';
+import { Utils } from '../../_core/utils/Utils';
 import { DocumentService, LocalStorageService } from '@services';
-import { PdfViewerComponent } from '../../../_view/pdf-viewer/pdf-viewer.component';
-import { BtnColorDirective } from '../../../_core/directives/btn-color.directive';
+import { PdfViewerComponent } from '../../_view/pdf-viewer/pdf-viewer.component';
+import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
+import { AlertBannerComponent } from '../../_shared/alert-banner/alert-banner.component';
 
 @Component({
   selector: 'app-documents',
@@ -15,12 +16,15 @@ import { BtnColorDirective } from '../../../_core/directives/btn-color.directive
   imports: [
     MatTooltip,
     NgClass,
-    BtnColorDirective
+    BtnColorDirective,
+    AlertBannerComponent
   ],
   templateUrl: './documents.component.html',
   styleUrl: './documents.component.scss'
 })
 export class DocumentsComponent implements OnInit {
+  @ViewChild('alertBannerComponent') alertBannerComponent: AlertBannerComponent;
+
   documents: any[] = [
     { name: 'Cedula', type: 'Cedula', upload: '' },
     { name: 'Curp', type: 'Curp', upload: '', },
@@ -31,7 +35,7 @@ export class DocumentsComponent implements OnInit {
 
   viewTable: boolean = true;
   loadProcess: boolean = false;
-  documentsAll = [];
+  documentsAll: any[] = [];
   isAdmin: boolean = false;
   isStudent: boolean = false;
 
@@ -85,7 +89,6 @@ export class DocumentsComponent implements OnInit {
   uploadDocument(document): void {
     const config: MatDialogConfig<any> = {
       width: '50%',
-      disableClose: true,
       data: {
         title: 'Cargar Archivo ' + document.type,
         dialogData: {
@@ -110,11 +113,18 @@ export class DocumentsComponent implements OnInit {
           val.upload = search;
           return { ...val };
         });
+
+        this.alertBannerComponent.setMessage('Documento cargado con exito', 'success');
       }
     });
   }
 
   showTestViewerPDF(document): void {
+    if (!document.upload) {
+      this.alertBannerComponent.setMessage('Aún no se ha cargado el archivo', 'error');
+      return;
+    }
+
     let dialogConfig = new MatDialogConfig();
     dialogConfig.disableClose = false;
     dialogConfig.autoFocus = true;

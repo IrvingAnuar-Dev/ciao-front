@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { NgClass, NgIf } from '@angular/common';
 import { FilterPipe } from '../../_core/pipes/filter.pipe';
 import { FormsModule } from '@angular/forms';
@@ -17,6 +17,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ModuleComponent } from './module/module.component';
 import { MatAnchor } from '@angular/material/button';
 import { STUDENT } from '../../_core/constants/Roles.constants';
+import { AlertBannerComponent } from '../../_shared/alert-banner/alert-banner.component';
 
 @Component({
   selector: 'app-groups',
@@ -30,12 +31,15 @@ import { STUDENT } from '../../_core/constants/Roles.constants';
     MatMenuTrigger,
     MatProgressBar,
     NgIf,
-    MatAnchor
+    MatAnchor,
+    AlertBannerComponent
   ],
   templateUrl: './groups.component.html',
   styleUrl: './groups.component.scss'
 })
 export class GroupsComponent {
+  @ViewChild('alertBannerComponent') alertBannerComponent: AlertBannerComponent;
+
   groups: any[] = [];
   searchText: string;
   viewTable: boolean = true;
@@ -73,12 +77,12 @@ export class GroupsComponent {
     this.loadProcess = true;
     this.groupService.getByDiploma(this.id).subscribe({
       next: (data) => {
-        if (data.status){
+        if (data.status) {
           this.groups = data.data;
         }
       },
-      complete: () => {   this.loadProcess = false; },
-      error: () => {   this.loadProcess = false; }
+      complete: () => { this.loadProcess = false; },
+      error: () => { this.loadProcess = false; }
     });
   }
 
@@ -88,8 +92,8 @@ export class GroupsComponent {
       next: (data) => {
         this.groups = data.data;
       },
-      complete: () => {   this.loadProcess = false; },
-      error: () => {   this.loadProcess = false; }
+      complete: () => { this.loadProcess = false; },
+      error: () => { this.loadProcess = false; }
     });
   }
 
@@ -107,7 +111,6 @@ export class GroupsComponent {
 
     const config: MatDialogConfig<any> = {
       width: '50%',
-      disableClose: true,
       data: {
         title: title,
         dialogData: {
@@ -124,16 +127,21 @@ export class GroupsComponent {
         if (result.status) {
           if (action === this.actions.add) {
             this.groups.push(result.data);
-          } else { // edit
-            const { name, description, id, limit } = result.data;
-            const index = this.groups.findIndex(teacher => teacher.id === id);
-            if (index !== -1) {
-              this.selectItem.name = name;
-              this.selectItem.description = description;
-              this.selectItem.limit = limit;
-              this.groups[index] = this.selectItem;
-            }
+            this.alertBannerComponent.setMessage('Grupo Agregado con Exito', 'success');
+            return;
           }
+
+          const { name, description, id, limit } = result.data;
+          const index = this.groups.findIndex(teacher => teacher.id === id);
+          if (index !== -1) {
+            this.selectItem.name = name;
+            this.selectItem.description = description;
+            this.selectItem.limit = limit;
+            this.groups[index] = this.selectItem;
+
+            this.alertBannerComponent.setMessage('Diplomado Actualizado con Exito', 'success');
+          }
+
         }
       }
     });
@@ -147,7 +155,6 @@ export class GroupsComponent {
 
     const config: MatDialogConfig<any> = {
       width: '50%',
-      disableClose: true,
       data: {
         title: 'Modulos del Grupo: ' + this.selectItem.name,
         dialogData: {
@@ -169,7 +176,6 @@ export class GroupsComponent {
     const message = type === STUDENT ? 'Estudiantes':'Maestros';
     const config: MatDialogConfig<any> = {
       width: '50%',
-      disableClose: true,
       data: {
         title: 'Ver ' + message,
         dialogData: {
@@ -210,7 +216,7 @@ export class GroupsComponent {
   }
 
   backRoute(): void {
-    this.router.navigate([`layout/diploma`]);
+    this.router.navigate([ `layout/diploma` ]);
   }
 
 }

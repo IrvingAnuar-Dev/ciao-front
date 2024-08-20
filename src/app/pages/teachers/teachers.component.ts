@@ -76,7 +76,7 @@ export class TeachersComponent implements OnInit {
 
     const config: MatDialogConfig<any> = {
       width: '50%',
-      disableClose: true,
+      
       data: {
         title: title,
         dialogData: {
@@ -108,7 +108,7 @@ export class TeachersComponent implements OnInit {
   viewStudents(): void {
     const config: MatDialogConfig<any> = {
       width: '50%',
-      disableClose: true,
+      
       data: {
         title: 'Ver Estudiantes',
         dialogData: {

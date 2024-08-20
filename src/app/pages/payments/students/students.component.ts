@@ -52,7 +52,6 @@ export class StudentsComponent implements OnInit {
           this.payment = data.document.map((val, index) => {
             return { ...val, isOpen: index === 0 }; // El primer elemento tendrá isOpen: true
           });
-          console.log(this.payment);
         }
       },
       complete: () => { this.loadProcess = false;},
@@ -63,7 +62,7 @@ export class StudentsComponent implements OnInit {
   uploadDocument(document, indexGroup, indexPayment): void {
     const config: MatDialogConfig<any> = {
       width: '50%',
-      disableClose: true,
+      
       data: {
         title: 'Cargar Archivo de Pago: ' + document.type_payment,
         dialogData: {

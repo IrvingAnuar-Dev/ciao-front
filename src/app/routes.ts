@@ -82,7 +82,7 @@ export const routes: Routes = [
             },
             {
                 path: 'documents',
-                loadComponent: () => import('./pages/registration/documents/documents.component')
+                loadComponent: () => import('./pages/documents/documents.component')
                 .then(m => m.DocumentsComponent),
             },
             {

@@ -78,7 +78,7 @@ export class GroupsTeacherComponent implements OnInit{
 
         const config: MatDialogConfig<any> = {
             width: '50%',
-            disableClose: true,
+            
             data: {
                 title: 'Modulos del Grupo: ' + this.selectItem.name,
                 dialogData: {
@@ -95,7 +95,7 @@ export class GroupsTeacherComponent implements OnInit{
         const message = type === STUDENT ? 'Estudiantes':'Maestros';
         const config: MatDialogConfig<any> = {
             width: '50%',
-            disableClose: true,
+            
             data: {
                 title: 'Ver ' + message,
                 dialogData: {

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { TableActions } from '../../../_shared/table/TableActions';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DialogService } from '../../../_shared/modal/dialog.service';
@@ -13,6 +13,7 @@ import { MatProgressBar } from '@angular/material/progress-bar';
 import { NgClass, NgIf } from '@angular/common';
 import { Modal } from '../../../_core/utils/Modal';
 import { ADMIN } from '../../../_core/constants/Roles.constants';
+import { AlertBannerComponent } from '../../../_shared/alert-banner/alert-banner.component';
 
 @Component({
   selector: 'app-view-module',
@@ -27,12 +28,14 @@ import { ADMIN } from '../../../_core/constants/Roles.constants';
     ReactiveFormsModule,
     FormsModule,
     NgClass,
-    MatMenuTrigger
+    MatMenuTrigger,
+    AlertBannerComponent
   ],
   templateUrl: './module.component.html',
   styleUrl: './module.component.scss'
 })
-export class ModuleComponent implements OnInit{
+export class ModuleComponent implements OnInit {
+  @ViewChild('alertBannerComponent') alertBannerComponent: AlertBannerComponent;
   modules: any[] = [];
   searchText: string;
   viewTable: boolean = true;
@@ -44,6 +47,7 @@ export class ModuleComponent implements OnInit{
   formGroup: FormGroup;
   loadProcess: boolean = false;
   isAdmin: boolean = false;
+
   constructor(
           private dialogService: DialogService,
           private courseModuleService: CourseModuleService,
@@ -74,11 +78,11 @@ export class ModuleComponent implements OnInit{
 
   actionModule(action: string): void {
     if (action === TableActions.edit && this.selectItem === undefined) return;
-    const title: string = action === TableActions.add ? 'Nuevo Modulo' : 'Editar Modulo ' + this.selectItem.nombre;
+    const title: string = action === TableActions.add ? 'Nuevo Modulo':'Editar Modulo ' + this.selectItem.nombre;
 
     const config: MatDialogConfig<any> = {
       width: '50%',
-      disableClose: true,
+
       data: {
         title: title,
         dialogData: {
@@ -95,14 +99,18 @@ export class ModuleComponent implements OnInit{
         if (result.status) {
           if (action === this.actions.add) {
             this.modules.push(result.data);
-          } else { // edit
-            const { name, description, id } = result.data;
-            const index = this.modules.findIndex(teacher => teacher.id === id);
-            if (index !== -1) {
-              this.selectItem.name = name;
-              this.selectItem.description = description;
-              this.modules[index] = this.selectItem;
-            }
+            this.alertBannerComponent.setMessage('Modulo Agregado con Exito', 'success');
+            return;
+          }
+
+          const { name, description, id } = result.data;
+          const index = this.modules.findIndex(teacher => teacher.id === id);
+          if (index !== -1) {
+            this.selectItem.name = name;
+            this.selectItem.description = description;
+            this.modules[index] = this.selectItem;
+
+            this.alertBannerComponent.setMessage('Modulo Actualizado con Exito', 'success');
           }
         }
       }

@@ -70,7 +70,7 @@ export class UsersComponent implements OnInit {
 
     const config: MatDialogConfig<any> = {
       width: '50%',
-      disableClose: true,
+      
       data: {
         title: title,
         dialogData: {

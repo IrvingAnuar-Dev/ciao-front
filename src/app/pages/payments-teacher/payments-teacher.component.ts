@@ -46,7 +46,7 @@ export class PaymentsTeacherComponent implements OnInit {
   addPayment(): void {
     const config: MatDialogConfig<any> = {
       width: '50%',
-      disableClose: true,
+      
       data: {
         title: 'Realizar Pago',
         dialogData: {

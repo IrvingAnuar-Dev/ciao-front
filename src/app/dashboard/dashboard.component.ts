@@ -52,8 +52,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
       return;
     }
     if (this.localStorageService.isStudent) {
-      const labelStudents = [ 'payment_students', 'document_registration', 'application_enrollment', 'group_student' ];
-      this.menuItems = Menu.filter(val => labelStudents.includes(val.code));
+      const labelStudents = [ 'application_enrollment', 'document_registration', 'payment_students', 'group_student' ];
+      this.menuItems = Menu.filter(val => labelStudents.includes(val.code))
+      .sort((a, b) => labelStudents.indexOf(a.code) - labelStudents.indexOf(b.code));
       return;
     }
   }

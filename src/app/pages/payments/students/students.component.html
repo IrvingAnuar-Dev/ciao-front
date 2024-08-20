@@ -25,7 +25,7 @@
 
 <mat-progress-bar mode="indeterminate" *ngIf="loadProcess"></mat-progress-bar>
 
-<div class="my-3">
+<div class="my-3" *ngIf="payment.length !== 0">
     <input type="text" placeholder="Search..." [(ngModel)]="searchText"
            class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-800 dark:border-gray-100 dark:text-white">
 </div>
@@ -55,7 +55,8 @@
                      [attr.aria-labelledby]="'accordion-collapse-heading-' + group.group_id">
                     <div class="p-5 border border-t-0 border-gray-200 dark:border-gray-100 bg-gray-50 dark:bg-gray-800 rounded-b-lg">
                         <div class="space-y-2">
-                            <div *ngFor="let payment of group.payments; let indexPayment = index" class="bg-gray-50 bg-item  p-4 rounded-lg">
+                            <div *ngFor="let payment of group.payments; let indexPayment = index"
+                                 class="bg-gray-50 bg-item  p-4 rounded-lg">
                                 <div class="flex justify-between items-center">
                                     <div>
                                         <p class="text-lg font-medium text-gray-900 dark:text-white">{{ payment.type_payment }}</p>
@@ -81,5 +82,17 @@
         </div>
     </div>
 </div>
+
+<ng-container *ngIf="payment.length === 0">
+    <div class="container flex flex-col gap-16 justify-center items-center mt-5">
+        <p class="text-2xl font-bold leading-5">
+            Aún no puede realizar pagos, espere a que se acepte su solicitud de inscripción
+            para realizar los pagos
+            correspondientes
+        </p>
+
+        <img src="assets/img/payment.svg" alt="Payment Empty" class="max-w-3xl h-auto">
+    </div>
+</ng-container>
 
 <app-alert-banner #alertBannerComponent></app-alert-banner>

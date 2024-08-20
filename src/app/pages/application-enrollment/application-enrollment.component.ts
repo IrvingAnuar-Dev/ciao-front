@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { LocalStorageService, EnrollmentStudentsService } from '@services';
 import { BtnColorDirective } from '../../_core/directives/btn-color.directive';
 import { FilterPipe } from '../../_core/pipes/filter.pipe';
@@ -8,6 +8,7 @@ import { Utils } from '../../_core/utils/Utils';
 import { AddEnrollmentsComponent } from './add-enrollments/add-enrollments.component';
 import { DialogService } from '../../_shared/modal/dialog.service';
 import { VerifyEnrollmentComponent } from './verify-enrollment/verify-enrollment.component';
+import { AlertBannerComponent } from '../../_shared/alert-banner/alert-banner.component';
 
 @Component({
   selector: 'app-application-enrollment',
@@ -16,12 +17,15 @@ import { VerifyEnrollmentComponent } from './verify-enrollment/verify-enrollment
     BtnColorDirective,
     FilterPipe,
     MatMenuTrigger,
-    MatMenu
+    MatMenu,
+    AlertBannerComponent
   ],
   templateUrl: './application-enrollment.component.html',
   styleUrl: './application-enrollment.component.scss'
 })
 export class ApplicationEnrollmentComponent implements OnInit {
+  @ViewChild('alertBanner') alertBanner: AlertBannerComponent;
+
   isAdmin: boolean = false;
   loadProcess: boolean = false;
   enrollments: any[] = [];
@@ -74,7 +78,6 @@ export class ApplicationEnrollmentComponent implements OnInit {
   addEnrollment(): void {
     const config: MatDialogConfig<any> = {
       width: '50%',
-      disableClose: true,
       data: {
         title: 'Realizar Soliciutd',
         dialogData: {
@@ -87,7 +90,12 @@ export class ApplicationEnrollmentComponent implements OnInit {
     const dialogRef = this.dialogService.open(AddEnrollmentsComponent, config);
     dialogRef.afterClosed().subscribe(result => {
       if (Utils.isObject(result)) {
-        this.enrollments.push(result.data);
+        if (result.status) {
+          this.enrollments.push(result.data);
+          return this.alertBanner.setMessage(result.message, 'success');
+        }
+
+        this.alertBanner.setMessage(result.message, 'error');
       }
     });
   }
@@ -102,7 +110,6 @@ export class ApplicationEnrollmentComponent implements OnInit {
 
     const config: MatDialogConfig<any> = {
       width: '30%',
-      disableClose: true,
       data: this.selectItem
     };
 

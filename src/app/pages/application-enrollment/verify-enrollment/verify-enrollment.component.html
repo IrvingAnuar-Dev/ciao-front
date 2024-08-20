@@ -3,6 +3,7 @@
         <div class="relative bg-white dark:bg-gray-800 rounded-lg w-80">
             <!-- Contenido del modal -->
             <div class="p-4">
+
                 <!-- Encabezado del modal -->
                 <div class="flex items-center justify-end">
                     <!-- Botón para cerrar el modal -->
@@ -15,6 +16,11 @@
                         </svg>
                     </button>
                 </div>
+
+                <div class="my-6" *ngIf="loadProcess">
+                    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+                </div>
+
                 <!-- Contenido del modal (título, descripción, icono) -->
                 <div class="mt-4">
                     <div class="flex items-center justify-center">
@@ -33,11 +39,12 @@
                         </p>
                     </div>
                 </div>
+
                 <!-- Botones de confirmación -->
-                <div class="mt-6 flex justify-end space-x-2">
+                <div class="mt-6 flex justify-end space-x-2" *ngIf="!loadProcess">
                     <!-- Botón de cancelar -->
                     <button (click)="verifyEnrollment(false)" btn-color color="danger" [disabled]="loadProcess">
-                        {{ verify.status ? 'Denegar' : 'Cerrar' }}
+                        {{ verify.status ? 'Denegar': 'Cerrar' }}
                     </button>
                     @if (verify.status) {
                         <!-- Botón de confirmar -->

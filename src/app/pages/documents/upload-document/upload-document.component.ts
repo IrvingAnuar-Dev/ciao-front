@@ -1,8 +1,9 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { BtnColorDirective } from '../../../../_core/directives/btn-color.directive';
+import { BtnColorDirective } from '../../../_core/directives/btn-color.directive';
 import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
-import { UploadFileComponent } from '../../../../_shared/upload-file/upload-file.component';
+import { UploadFileComponent } from '../../../_shared/upload-file/upload-file.component';
 import { DocumentService } from '@services';
+import { AlertBannerComponent } from '../../../_shared/alert-banner/alert-banner.component';
 
 @Component({
   selector: 'app-upload-document',
@@ -10,13 +11,15 @@ import { DocumentService } from '@services';
   imports: [
     BtnColorDirective,
     MatDialogClose,
-    UploadFileComponent
+    UploadFileComponent,
+    AlertBannerComponent
   ],
   templateUrl: './upload-document.component.html',
   styleUrl: './upload-document.component.scss'
 })
 export class UploadDocumentComponent implements OnInit {
   @ViewChild('uploadFileComponent', { static: true }) uploadFileComponent: UploadFileComponent;
+  @ViewChild('alertBannerComponent') alertBannerComponent: AlertBannerComponent;
 
   @Input() dialogData: any;
   loadProcess: boolean = false;
@@ -42,11 +45,16 @@ export class UploadDocumentComponent implements OnInit {
     this.documentService.create(params).subscribe({
       next: (data) => {
         if (data.status) {
-          this.dialogRef.close(data);
+          return this.dialogRef.close(data);
         }
+
+        this.alertBannerComponent.setMessage(data.message, 'error');
       },
       complete: () => { this.loadProcess = false;},
-      error: () => { this.loadProcess = false;}
+      error: () => {
+        this.loadProcess = false;
+        this.alertBannerComponent.setMessage('Ocurrio un Error Inesperado, Intente mas tarde', 'error');
+      }
     });
   }
 }
