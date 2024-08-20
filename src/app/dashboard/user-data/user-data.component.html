@@ -1,7 +1,11 @@
 <div class="bg-primary-400 container-user-data">
     <div class="p-3 pt-5">
         <div class="flex items-center gap-3 mb-2">
-            <img class="w-15 h-15 rounded-full" [src]="profileUrl" alt="Profile photo">
+            <ngx-avatars size="50" class="cursor-pointer"
+                         (click)="uploadProfile()"
+                         [name]="localStorageService.getAvatarInitials(userData.name)"
+                         [src]="profileUrl">
+            </ngx-avatars>
 
             <div class="flex flex-col text-black">
                 <span class="me-2 font-bold">Hola! Sr. {{ userData.name }}</span>

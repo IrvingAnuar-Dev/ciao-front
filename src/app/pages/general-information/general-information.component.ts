@@ -9,16 +9,18 @@ import { ChangePasswordComponent } from './change-password/change-password.compo
 import { Utils } from '../../_core/utils/Utils';
 import { UserProfilePictureComponent } from '../users/user-profile-picture/user-profile-picture.component';
 import { environment } from '@environment';
+import { AvatarModule } from 'ngx-avatars';
 
 @Component({
   selector: 'app-general-information',
   standalone: true,
-  imports: [
-    NgIf,
-    CsInputDirective,
-    FormsModule,
-    ReactiveFormsModule
-  ],
+    imports: [
+        NgIf,
+        CsInputDirective,
+        FormsModule,
+        ReactiveFormsModule,
+        AvatarModule
+    ],
   templateUrl: './general-information.component.html',
   styleUrl: './general-information.component.scss'
 })
@@ -32,7 +34,7 @@ export class GeneralInformationComponent implements OnInit {
 
   constructor(
           private dialogService: DialogService,
-          private localStorageService: LocalStorageService
+          public localStorageService: LocalStorageService
   ) {}
 
   ngOnInit(): void {

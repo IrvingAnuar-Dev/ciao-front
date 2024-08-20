@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { LocalStorageService } from '../services';
+import { LocalStorageService } from '@services';
 
 export const authGuard: CanActivateFn = (): boolean => {
     const sessionStorage: LocalStorageService = inject(LocalStorageService);

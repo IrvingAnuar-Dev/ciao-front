@@ -53,4 +53,10 @@ export const Menu = [
         icon: 'fa-solid fa-file-contract',
         routerLink: [ '/layout/application-enrollment' ],
     },
+    {
+        label: 'Grupos',
+        code: 'group_student',
+        icon: 'fa-solid fa-people-group',
+        routerLink: [ '/layout/groups' ],
+    },
 ];

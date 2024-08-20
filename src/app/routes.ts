@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { loggedGuard } from './_core/guards/logged.guard';
 import { authGuard } from './_core/guards/auth.guard';
+import { teacherGuard } from './_core/guards/teacher.guard';
+import { studentGuard } from './_core/guards/student.guard';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'auth', pathMatch: 'full' },
@@ -49,9 +51,14 @@ export const routes: Routes = [
                 .then(m => m.TeachersComponent)
             },
             {
-                path: 'groups-teacher',
+                path: 'groups-teacher', canActivate: [ teacherGuard ],
                 loadComponent: () => import('./pages/groups-teacher/groups-teacher.component')
                 .then(m => m.GroupsTeacherComponent)
+            },
+            {
+                path: 'groups', canActivate: [ studentGuard ],
+                loadComponent: () => import('./pages/groups-student/groups-student.component')
+                .then(m => m.GroupsStudentComponent)
             },
             {
                 path: 'payment-teacher',

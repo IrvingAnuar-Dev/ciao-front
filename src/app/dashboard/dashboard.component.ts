@@ -38,7 +38,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (this.localStorageService.isAdmin) {
-      const labelTeacher = [ 'layout', 'users', 'teachers',
+      const labelTeacher = [
+        'layout', 'users', 'teachers',
         'diploma', 'payment_students',
         'payment_teacher', 'document_registration', 'application_enrollment'
       ];
@@ -51,7 +52,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       return;
     }
     if (this.localStorageService.isStudent) {
-      const labelStudents = [ 'payment_students', 'document_registration', 'application_enrollment' ];
+      const labelStudents = [ 'payment_students', 'document_registration', 'application_enrollment', 'group_student' ];
       this.menuItems = Menu.filter(val => labelStudents.includes(val.code));
       return;
     }

@@ -4,7 +4,11 @@
     </div>
 
     <div class="flex items-center space-x-4 mb-6 mt-5">
-        <img class="w-16 h-16 rounded-full" [src]="profileUrl" alt="Profile photo">
+        <ngx-avatars size="50" class="cursor-pointer"
+                     [name]="localStorageService.getAvatarInitials(userData.name)"
+                     [src]="profileUrl">
+        </ngx-avatars>
+
         <div>
             <h2 class="text-xl font-semibold text-gray-900 dark:text-white">{{ userData?.name }}</h2>
             <a class="text-sm text-primary-600 dark:text-primary-400 cursor-pointer" (click)="uploadProfile()">

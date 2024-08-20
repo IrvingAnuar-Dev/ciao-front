@@ -37,12 +37,12 @@
                 <div class="mt-6 flex justify-end space-x-2">
                     <!-- Botón de cancelar -->
                     <button (click)="verifyEnrollment(false)" btn-color color="danger" [disabled]="loadProcess">
-                        {{ verify.status ? 'Cancelar' : 'Cerrar' }}
+                        {{ verify.status ? 'Denegar' : 'Cerrar' }}
                     </button>
                     @if (verify.status) {
                         <!-- Botón de confirmar -->
                         <button (click)="verifyEnrollment(true)" btn-color color="primary" [disabled]="loadProcess">
-                            Confirmar
+                            Aceptar
                         </button>
                     }
                 </div>

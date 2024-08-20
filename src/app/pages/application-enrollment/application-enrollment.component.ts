@@ -48,6 +48,8 @@ export class ApplicationEnrollmentComponent implements OnInit {
     this.enrollmentStudentsService.getAll().subscribe({
       next: (data) => {
         this.enrollments = data.data;
+
+        console.log(this.enrollments);
       },
       complete: () => { this.loadProcess = false;},
       error: () => { this.loadProcess = false;}
@@ -93,6 +95,10 @@ export class ApplicationEnrollmentComponent implements OnInit {
   }
 
   verifyEnrollments(student): void {
+    if (student.status !== 'pending'){
+      return;
+    }
+
     this.selectItem = student;
     if (this.selectItem === undefined) return;
 

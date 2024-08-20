@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { UserService } from '@services';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 import { MatSlider, MatSliderThumb } from '@angular/material/slider';
 import { MatLabel } from '@angular/material/form-field';
@@ -13,7 +13,7 @@ import { ImageCroppedEvent, ImageCropperModule, ImageTransform } from 'ngx-image
   templateUrl: './user-profile-picture.component.html',
   styleUrls: [ './user-profile-picture.component.scss' ],
   standalone: true,
-  imports: [ CommonModule, MatSlider, MatLabel, MatDivider, MatButton, MatSliderThumb, ImageCropperModule ]
+    imports: [ CommonModule, MatSlider, MatLabel, MatDivider, MatButton, MatSliderThumb, ImageCropperModule, MatDialogClose ]
 })
 export class UserProfilePictureComponent implements OnInit {
   @Input() dialogData: any;
