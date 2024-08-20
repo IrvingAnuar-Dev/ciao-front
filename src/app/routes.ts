@@ -51,6 +51,11 @@ export const routes: Routes = [
                 .then(m => m.TeachersComponent)
             },
             {
+                path: 'tramit',
+                loadComponent: () => import('./pages/documents/tramit/transmit.component')
+                .then(m => m.TransmitComponent)
+            },
+            {
                 path: 'groups-teacher', canActivate: [ teacherGuard ],
                 loadComponent: () => import('./pages/groups-teacher/groups-teacher.component')
                 .then(m => m.GroupsTeacherComponent)

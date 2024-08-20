@@ -59,4 +59,10 @@ export const Menu = [
         icon: 'fa-solid fa-people-group',
         routerLink: [ '/layout/groups' ],
     },
+    {
+        label: 'Tramites',
+        code: 'trammit_student',
+        icon: 'fa-solid fa-file-alt',
+        routerLink: [ '/layout/tramit' ],
+    },
 ];
