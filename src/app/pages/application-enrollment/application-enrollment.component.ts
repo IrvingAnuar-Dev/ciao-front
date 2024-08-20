@@ -48,8 +48,6 @@ export class ApplicationEnrollmentComponent implements OnInit {
     this.enrollmentStudentsService.getAll().subscribe({
       next: (data) => {
         this.enrollments = data.data;
-
-        console.log(this.enrollments);
       },
       complete: () => { this.loadProcess = false;},
       error: () => { this.loadProcess = false;}

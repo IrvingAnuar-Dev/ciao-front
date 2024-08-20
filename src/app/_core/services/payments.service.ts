@@ -27,4 +27,8 @@ export class PaymentService {
     return this.http.post<any>(`${ this.baseUrl }`, data);
   }
 
+  updateStatus(data: any): Observable<any> {
+    return this.http.post<any>(`${ this.baseUrl }/updateStatus`, data);
+  }
+
 }

@@ -2,7 +2,7 @@ import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { PdfJsViewerComponent } from 'ng2-pdfjs-viewer/src/ng2-pdfjs-viewer.component';
 import { environment } from '@environment';
 import { MatButton } from '@angular/material/button';
-import { MatDialogActions, MatDialogClose } from '@angular/material/dialog';
+import { MatDialogActions, MatDialogClose, MatDialogRef } from '@angular/material/dialog';
 import { PdfJsViewerModule } from 'ng2-pdfjs-viewer';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { NgIf } from '@angular/common';
@@ -22,9 +22,12 @@ export class PdfViewerComponent implements OnInit {
   src: Uint8Array | any;
   pdfAssetsPath: string = environment.pdfjsAssetsPath;
   loading: boolean = true;
+  loadProcess: boolean = false;
   verifyPayment: boolean = false;
 
-  constructor(private documentService: DocumentService,
+  constructor(
+          private dialogRef: MatDialogRef<PdfViewerComponent>,
+          private documentService: DocumentService,
           private paymentService: PaymentService,
   ) { }
 
@@ -79,4 +82,25 @@ export class PdfViewerComponent implements OnInit {
       error: () => { this.loading = false;}
     });
   }
+
+  public approvePayment(type): void {
+    this.loadProcess = true;
+    const { student_id, id } = this.dialogData.item;
+    const params = {
+      payment_id: id,
+      status: type ? 'approve':'denied',
+      student_id: student_id
+    };
+
+    this.paymentService.updateStatus(params).subscribe({
+      next: (data) => {
+        if (data.status) {
+          this.dialogRef.close(data);
+        }
+      },
+      complete: () => { this.loading = false;},
+      error: () => { this.loading = false; }
+    });
+  }
+
 }

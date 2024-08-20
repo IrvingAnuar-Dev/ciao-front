@@ -25,7 +25,7 @@ export class DocumentsComponent implements OnInit {
     { name: 'Cedula', type: 'Cedula', upload: '' },
     { name: 'Curp', type: 'Curp', upload: '', },
     { name: 'Acta de Nacimiento', type: 'Acta de Nacimiento', upload: '' },
-    { name: 'INE', type: 'WINE', upload: '' },
+    { name: 'INE', type: 'INE', upload: '' },
     { name: 'Carta Pasante', type: 'Carta Pasante', upload: '', }
   ];
 
